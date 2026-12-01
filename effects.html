@@ -64,7 +64,7 @@ footer{max-width:1180px;margin:64px auto 0;border-top:1px solid var(--frame);pad
 <div class="eyebrow">COVER OS</div>
 <h1>Effects &amp; <em>atoms</em> v1</h1>
 <p class="lead">Live grounds, readouts, image treatments and motion for the cover editor. Every atom runs here in real time, takes its own controls, and copies its state out as tokens.</p>
-<div class="meta">CANVAS 948 &times; 1048 &middot; SAFE MARGIN 36 &middot; CAMERA KEEPOUT x&gt;500 y&gt;815 &middot; MOTION 30&ndash;80MS STAGGER &middot; EXPO / QUINT OUT &middot; NEVER LINEAR<span class="sws"><span class="lab">ACCENT</span><button class="sw on" style="--c:#FF5C30" data-sw="0" title="cempasuchil"></button><button class="sw" style="--c:#F2ECDE" data-sw="1" title="paper"></button><button class="sw" style="--c:#F5C33B" data-sw="2" title="sun"></button><button class="sw" style="--c:#6FA8DC" data-sw="3" title="sky"></button></span></div>
+<div class="meta">CANVAS 948 &times; 1048 &middot; SAFE MARGIN 36 &middot; CAMERA KEEPOUT x&gt;500 y&gt;815 &middot; MOTION 30&ndash;80MS STAGGER &middot; EXPO / QUINT OUT &middot; NEVER LINEAR<span class="sws"><span class="lab">ACCENT</span><button class="sw on" style="--c:#FF5C30" data-sw="0" title="cempasuchil"></button><button class="sw" style="--c:#F2ECDE" data-sw="1" title="paper"></button></span></div>
 </header>
 <main>
 <section><div class="shead"><span class="snum">01</span><h2>Grounds</h2><span class="sright">shader fills, shown in the Ink duotone</span></div><div class="grid" id="s-grounds"></div></section>
@@ -98,7 +98,7 @@ const REG=[],vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const a=REG.find(r=>r.cv===e.target);
 if(a){if(e.isIntersecting)vis.add(a);else vis.delete(a);}}),{rootMargin:'120px'});
 const ACC={hex:'#FF5C30',rgb:'255,92,48'};
-const SWATCH=[['#FF5C30','255,92,48'],['#F2ECDE','242,236,222'],['#F5C33B','245,195,59'],['#6FA8DC','111,168,220']];
+const SWATCH=[['#FF5C30','255,92,48'],['#F2ECDE','242,236,222']];
 function setAccent(i){const sw=SWATCH[i];if(!sw)return;ACC.hex=sw[0];ACC.rgb=sw[1];document.documentElement.style.setProperty('--accent',sw[0]);document.querySelectorAll('.sw').forEach((b,j)=>b.classList.toggle('on',j===i));}
 document.querySelectorAll('[data-sw]').forEach(b=>b.addEventListener('click',()=>setAccent(+b.dataset.sw)));
 function cardEl(a){const d=document.createElement('div');d.className='atom';let ctl='';
