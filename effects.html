@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cover OS · effects &amp; atoms v1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FF5C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -56,6 +57,15 @@ section{margin-top:60px}
 .trow button{background:none;border:1px solid var(--frame);color:var(--ink);border-radius:999px;padding:6px 9px;cursor:pointer;font:700 10px 'Space Mono',monospace}
 .trow button:hover{border-color:var(--accent);color:var(--accent)}
 footer{max-width:1180px;margin:64px auto 0;border-top:1px solid var(--frame);padding-top:14px;color:var(--dim);font:400 11px 'Space Mono',monospace;letter-spacing:.08em}
+/* touch floor: every interactive control hits 44x44; visual chrome unchanged */
+.nav a{padding:17px 14px;margin:-9px 0}
+.sw{position:relative}
+.sw::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.actl button.mini{padding:17px 26px;margin:-14px -14px}
+.copy{padding:16px 18px;margin:-8px -6px}
+.rst{padding:16px 17px;margin:-8px -7px}
+.trow button{padding:17px 19px;margin:-14px -10px}
+.trow input[type=text]{padding:15px 8px}
 </style>
 </head>
 <body>
