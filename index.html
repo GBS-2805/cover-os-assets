@@ -3,222 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cover OS · asset pack v1</title>
+<title>Cover OS · system v1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FF5C30'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0A0A0A; --panel:#131311; --frame:#26241F; --ink:#F2ECDE; --dim:#8A857B; --accent:#FF5C30;
-}
+:root{--bg:#0A0A0A;--panel:#131311;--frame:#26241F;--ink:#F2ECDE;--dim:#8A857B;--accent:#FF5C30}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;padding:52px 22px 90px}
-.mono{font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-.top,.foot,main{max-width:1180px;margin-left:auto;margin-right:auto}
-.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;
-  color:var(--accent);border:1px solid var(--frame);border-radius:999px;padding:5px 12px}
-h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;font-weight:600;margin:16px 0 12px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding:48px 22px 90px}
+a{color:inherit}
+header{max-width:1180px;margin:0 auto}
+.nav{display:flex;gap:12px;margin-bottom:26px}
+.nav a{color:var(--dim);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:8px 14px;font:600 11px 'Space Mono',monospace;letter-spacing:.1em}
+.nav a.on{color:var(--accent);border-color:var(--accent)}
+.eyebrow{display:inline-block;border:1px solid var(--frame);border-radius:999px;padding:6px 14px;font:700 11px 'Space Mono',monospace;letter-spacing:.2em;color:var(--accent)}
+h1{font-size:60px;line-height:1.03;margin:18px 0 0;font-weight:700;letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--accent)}
-.lead{color:var(--dim);font-size:15px;line-height:1.6;max-width:600px;margin:0 0 20px}
-.spec{font-size:10.5px;letter-spacing:.08em;color:var(--dim);border-top:1px solid var(--frame);
+.lead{max-width:620px;color:var(--dim);font-size:16px;line-height:1.5;margin:16px 0 0}
+.meta{max-width:1180px;margin:22px auto 0;border-top:1px solid var(--frame);border-bottom:1px solid var(--frame);padding:9px 0;font:400 12px 'Space Mono',monospace;letter-spacing:.05em;color:var(--dim)}
+main{max-width:1180px;margin:0 auto}
+section{margin-top:60px}
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--frame);padding-bottom:12px}
+.snum{color:var(--accent);font:700 12px 'Space Mono',monospace}
+.shead h2{margin:0;font-size:17px;font-weight:600}
+.sright{margin-left:auto;color:var(--dim);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;margin-top:18px}
+.atom{background:var(--panel);border:1px solid var(--frame);border-radius:16px;padding:12px;display:flex;flex-direction:column}
+.atom canvas{width:100%;display:block;border-radius:10px;background:#0A0A0A;cursor:pointer}
+.ahead{display:flex;align-items:baseline;gap:10px;margin:12px 4px 0}
+.ahead .num{color:var(--accent);font:700 11px 'Space Mono',monospace}
+.ahead h3{margin:0;font-size:15px;font-weight:600}
+.chip{margin-left:auto;color:var(--dim);font:400 10px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.adesc{margin:6px 4px 0;color:var(--dim);font-size:12.5px;line-height:1.5}
+.actl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 4px 0}
+.actl label{display:flex;align-items:center;gap:8px;font:400 10px 'Space Mono',monospace;letter-spacing:.08em;color:var(--dim)}
+.actl input[type=range]{width:100px;accent-color:var(--accent);height:3px}
+.actl .val{color:var(--ink);min-width:26px}
+.actl button.mini{background:none;border:1px solid var(--frame);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 10px 'Space Mono',monospace;letter-spacing:.12em;cursor:pointer}
+.actl button.mini:hover{border-color:var(--accent);color:var(--accent)}
+.afoot{display:flex;align-items:center;gap:10px;margin:12px 4px 2px;border-top:1px solid var(--frame);padding-top:10px}
+.params{color:var(--dim);font:400 10px 'Space Mono',monospace;letter-spacing:.05em;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{background:var(--accent);color:#0A0A0A;border:0;border-radius:8px;padding:8px 12px;font:700 10px 'Space Mono',monospace;letter-spacing:.1em;cursor:pointer}
+.sws{float:right;display:inline-flex;align-items:center;gap:32px}
+.sws .lab{letter-spacing:.14em}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--frame);cursor:pointer;background:var(--c);padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink)}
+.rst{background:none;border:1px solid var(--frame);color:var(--dim);border-radius:8px;padding:8px 10px;font:700 11px 'Space Mono',monospace;cursor:pointer}
+.rst:hover{border-color:var(--accent);color:var(--accent)}
+.trow{display:flex;align-items:center;gap:8px;flex:1 1 100%;margin-top:2px}
+.trow label{font:400 10px 'Space Mono',monospace;letter-spacing:.08em;color:var(--dim)}
+.trow input[type=text]{flex:1;background:none;border:1px solid var(--frame);color:var(--ink);font:400 11px 'Space Mono',monospace;letter-spacing:.06em;padding:6px 8px;border-radius:6px;min-width:0}
+.trow button{background:none;border:1px solid var(--frame);color:var(--ink);border-radius:999px;padding:6px 9px;cursor:pointer;font:700 10px 'Space Mono',monospace}
+.trow button:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1180px;margin:64px auto 0;border-top:1px solid var(--frame);padding-top:14px;color:var(--dim);font:400 11px 'Space Mono',monospace;letter-spacing:.08em}
+/* touch floor: every interactive control hits 44x44; visual chrome unchanged */
+.nav a{padding:17px 14px;margin:-9px 0}
+.sw{position:relative}
+.sw::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.actl button.mini{padding:17px 26px;margin:-14px -14px}
+.copy{padding:16px 18px;margin:-8px -6px}
+.rst{padding:16px 17px;margin:-8px -7px}
+.trow button{width:44px;height:44px;padding:0}
+.trow input[type=text]{padding:12px 8px;font-size:16px;width:0}
+</style>
+<style>
+#ap .mono{font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+#ap .top, #ap .foot, #ap main{max-width:1180px;margin-left:auto;margin-right:auto}
+#ap .tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;
+  color:var(--accent);border:1px solid var(--frame);border-radius:999px;padding:5px 12px}
+#ap h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;font-weight:600;margin:16px 0 12px}
+#ap h1 em{font-style:normal;color:var(--accent)}
+#ap .ap-lead{color:var(--dim);font-size:15px;line-height:1.6;max-width:600px;margin:0 0 20px}
+#ap .spec{font-size:10.5px;letter-spacing:.08em;color:var(--dim);border-top:1px solid var(--frame);
   padding-top:14px;line-height:1.9}
-section{margin:0 0 76px}
-.sechead{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--frame);
+#ap section{margin:0 0 76px}
+#ap .sechead{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--frame);
   padding-top:16px;margin:0 0 24px}
-.sechead .no{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.14em}
-.sechead h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0}
-.sechead .sub{color:var(--dim);font-size:12.5px;margin-left:auto;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--frame);border-radius:14px;overflow:hidden;
+#ap .sechead .no{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.14em}
+#ap .sechead h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0}
+#ap .sechead .sub{color:var(--dim);font-size:12.5px;margin-left:auto;text-align:right}
+#ap .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#ap .card{background:var(--panel);border:1px solid var(--frame);border-radius:14px;overflow:hidden;
   display:flex;flex-direction:column}
-.preview{padding:20px;display:flex;align-items:center;justify-content:center;background:#0D0D0C;min-height:120px}
-.cardinfo{padding:15px 17px 17px;border-top:1px solid var(--frame)}
-.namerow{display:flex;align-items:baseline;gap:10px}
-.name{font-weight:600;font-size:14.5px}
-.cat{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+#ap .preview{padding:20px;display:flex;align-items:center;justify-content:center;background:#0D0D0C;min-height:120px}
+#ap .cardinfo{padding:15px 17px 17px;border-top:1px solid var(--frame)}
+#ap .namerow{display:flex;align-items:baseline;gap:10px}
+#ap .name{font-weight:600;font-size:14.5px}
+#ap .cat{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--dim);margin-left:auto}
-.use{color:var(--dim);font-size:12.5px;line-height:1.5;margin:6px 0 0}
-.dots{display:flex;gap:7px;margin:12px 0 10px}
-.dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.chip{font-family:'Space Mono',monospace;font-size:10px;border:1px solid var(--frame);color:var(--dim);
+#ap .use{color:var(--dim);font-size:12.5px;line-height:1.5;margin:6px 0 0}
+#ap .dots{display:flex;gap:7px;margin:12px 0 10px}
+#ap .dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+#ap .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#ap .ap-chip{font-family:'Space Mono',monospace;font-size:10px;border:1px solid var(--frame);color:var(--dim);
   padding:4px 9px;border-radius:999px;letter-spacing:.06em}
-.btn{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;border:1px solid var(--frame);
+#ap .btn{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;border:1px solid var(--frame);
   background:transparent;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;
   transition:border-color .15s,color .15s;align-self:flex-start}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.on{border-color:var(--accent);color:var(--accent)}
-.covershell{width:100%;max-width:296px;aspect-ratio:948/1048;border-radius:24px;position:relative;
+#ap .btn:hover{border-color:var(--accent);color:var(--accent)}
+#ap .btn.on{border-color:var(--accent);color:var(--accent)}
+#ap .covershell{width:100%;max-width:296px;aspect-ratio:948/1048;border-radius:24px;position:relative;
   overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px rgba(0,0,0,.5)}
-
-/* ===== theme: ink ===== */
+#ap /* ===== theme: ink ===== */
 .cv{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px}
-.cv-ink{background:#121212;color:#ECEAE2}
-.cv-head{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+#ap .cv-ink{background:#121212;color:#ECEAE2}
+#ap .cv-head{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
   font-size:9px;letter-spacing:.12em;opacity:.85}
-.cv-ink .clockrow{display:flex;align-items:flex-start;justify-content:space-between;margin-top:10px}
-.cv-ink .clock{font-size:58px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.ringwrap{width:74px;height:74px;position:relative;flex:none}
-.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ringwrap .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+#ap .cv-ink .clockrow{display:flex;align-items:flex-start;justify-content:space-between;margin-top:10px}
+#ap .cv-ink .clock{font-size:58px;font-weight:600;letter-spacing:-.02em;line-height:1}
+#ap .ringwrap{width:74px;height:74px;position:relative;flex:none}
+#ap .ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ap .ringwrap .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:'Space Mono',monospace;font-size:13px}
-.cv-ink .duo{flex:1;margin-top:14px;border-radius:14px;overflow:hidden;min-height:60px}
-.cv-ink .duo canvas{width:100%;height:100%;display:block}
-.cv-dock{display:flex;gap:8px;margin-top:14px}
-.cv-dock span{flex:1;background:#ECEAE2;color:#121212;border-radius:999px;text-align:center;
+#ap .cv-ink .duo{flex:1;margin-top:14px;border-radius:14px;overflow:hidden;min-height:60px}
+#ap .cv-ink .duo canvas{width:100%;height:100%;display:block}
+#ap .cv-dock{display:flex;gap:8px;margin-top:14px}
+#ap .cv-dock span{flex:1;background:#ECEAE2;color:#121212;border-radius:999px;text-align:center;
   font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;padding:7px 0}
-
-/* ===== theme: aura ===== */
+#ap /* ===== theme: aura ===== */
 .cv-aura{background:
   radial-gradient(46% 26% at 70% 8%, rgba(201,184,232,.85), transparent 70%),
   radial-gradient(52% 30% at 18% 26%, rgba(242,169,184,.75), transparent 72%),
   radial-gradient(60% 38% at 58% 52%, rgba(246,195,154,.8), transparent 74%),
   #F2EFE9;color:#17161A}
-.cv-aura .cv-head{opacity:.75;color:#17161A}
-.cv-aura .dotword{margin:10px 0 0;height:74px}
-.cv-aura .dotword canvas{width:100%;height:100%;display:block}
-.acard{background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 5px 14px rgba(23,22,26,.08)}
-.acard .lbl{font-size:9.5px;color:#8B877E}
-.acard .big{font-size:14px;font-weight:600;color:#17161A;margin-top:2px}
-.toggle{width:38px;height:22px;border-radius:999px;background:#17161A;position:relative;cursor:pointer;
+#ap .cv-aura .cv-head{opacity:.75;color:#17161A}
+#ap .cv-aura .dotword{margin:10px 0 0;height:74px}
+#ap .cv-aura .dotword canvas{width:100%;height:100%;display:block}
+#ap .acard{background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 5px 14px rgba(23,22,26,.08)}
+#ap .acard .lbl{font-size:9.5px;color:#8B877E}
+#ap .acard .big{font-size:14px;font-weight:600;color:#17161A;margin-top:2px}
+#ap .toggle{width:38px;height:22px;border-radius:999px;background:#17161A;position:relative;cursor:pointer;
   flex:none;transition:background .2s}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+#ap .toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
   background:#FF4D14;transition:transform .2s}
-.toggle.off{background:#C9C4BA}
-.toggle.off::after{transform:translateX(16px);background:#fff}
-.remind{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.stepsrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
-.stepsrow .big{font-size:15px;font-weight:600}
-.ticks{margin-top:5px;height:11px;border-radius:3px;
+#ap .toggle.off{background:#C9C4BA}
+#ap .toggle.off::after{transform:translateX(16px);background:#fff}
+#ap .remind{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+#ap .stepsrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
+#ap .stepsrow .big{font-size:15px;font-weight:600}
+#ap .ticks{margin-top:5px;height:11px;border-radius:3px;
   background:repeating-linear-gradient(90deg,#17161A 0 2px,transparent 2px 8px)}
-.aurafoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:11px}
-.aurafoot svg{width:15px;height:15px;stroke:#17161A;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lens{width:34px;height:34px;border-radius:50%;background:#141414;position:relative;flex:none}
-.lens::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#23222A}
-.music{display:flex;align-items:center;gap:10px;margin-top:10px;background:#141414;border-radius:999px;
+#ap .aurafoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:11px}
+#ap .aurafoot svg{width:15px;height:15px;stroke:#17161A;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#ap .lens{width:34px;height:34px;border-radius:50%;background:#141414;position:relative;flex:none}
+#ap .lens::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#23222A}
+#ap .music{display:flex;align-items:center;gap:10px;margin-top:10px;background:#141414;border-radius:999px;
   padding:9px 11px;color:#F5F2EA}
-.music .ml{flex:1;min-width:0}
-.music .ml .lbl{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.14em;color:#8A857B}
-.music .ml .big{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.playbtn{width:30px;height:30px;border-radius:50%;background:#FF4D14;flex:none;display:flex;
+#ap .music .ml{flex:1;min-width:0}
+#ap .music .ml .lbl{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.14em;color:#8A857B}
+#ap .music .ml .big{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ap .playbtn{width:30px;height:30px;border-radius:50%;background:#FF4D14;flex:none;display:flex;
   align-items:center;justify-content:center;cursor:pointer}
-.playbtn svg{width:12px;height:12px;fill:#141414}
-
-/* ===== theme: tonal ===== */
+#ap .playbtn svg{width:12px;height:12px;fill:#141414}
+#ap /* ===== theme: tonal ===== */
 .cv-tonal{background:#26231D;color:#F0E9DC}
-.tcard{background:#37332A;border-radius:18px;padding:12px 14px}
-.tcard .clock{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.tcard .sub{font-size:9.5px;color:#A79E8C;margin-top:3px}
-.trow{display:flex;gap:8px;margin-top:8px}
-.tweather{flex:1.1;background:#C4D5A3;color:#2B3320;border-radius:18px;padding:12px 14px}
-.tweather .sun{font-size:16px}
-.tweather .t{font-size:26px;font-weight:600;margin-top:2px}
-.tweather .s{font-family:'Space Mono',monospace;font-size:8px;margin-top:6px;opacity:.75}
-.tnp{flex:1.4;background:#37332A;border-radius:18px;padding:10px 12px;display:flex;gap:9px}
-.alb{width:34px;height:34px;border-radius:9px;flex:none;
+#ap .tcard{background:#37332A;border-radius:18px;padding:12px 14px}
+#ap .tcard .clock{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
+#ap .tcard .sub{font-size:9.5px;color:#A79E8C;margin-top:3px}
+#ap .ap-trow{display:flex;gap:8px;margin-top:8px}
+#ap .tweather{flex:1.1;background:#C4D5A3;color:#2B3320;border-radius:18px;padding:12px 14px}
+#ap .tweather .sun{font-size:16px}
+#ap .tweather .t{font-size:26px;font-weight:600;margin-top:2px}
+#ap .tweather .s{font-family:'Space Mono',monospace;font-size:8px;margin-top:6px;opacity:.75}
+#ap .tnp{flex:1.4;background:#37332A;border-radius:18px;padding:10px 12px;display:flex;gap:9px}
+#ap .alb{width:34px;height:34px;border-radius:9px;flex:none;
   background:radial-gradient(80% 80% at 30% 25%, #F2D98A, #C77A3B 60%, #6B3A1F)}
-.tnp .tl{flex:1;min-width:0}
-.tnp .lbl{font-size:8px;color:#A79E8C}
-.tnp .big{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tnp .art{font-size:9px;color:#A79E8C}
-.tbar{height:3px;border-radius:99px;background:#57503F;margin-top:8px;position:relative}
-.tbar i{position:absolute;inset:0 45% 0 0;background:#F0BFAE;border-radius:99px}
-.ticons{display:flex;gap:8px;margin-top:10px}
-.ticons .sq{flex:1;aspect-ratio:1;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.ticons svg{width:15px;height:15px;stroke:#26231D;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-
-/* ===== theme: dot matrix ===== */
+#ap .tnp .tl{flex:1;min-width:0}
+#ap .tnp .lbl{font-size:8px;color:#A79E8C}
+#ap .tnp .big{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ap .tnp .art{font-size:9px;color:#A79E8C}
+#ap .tbar{height:3px;border-radius:99px;background:#57503F;margin-top:8px;position:relative}
+#ap .tbar i{position:absolute;inset:0 45% 0 0;background:#F0BFAE;border-radius:99px}
+#ap .ticons{display:flex;gap:8px;margin-top:10px}
+#ap .ticons .sq{flex:1;aspect-ratio:1;border-radius:13px;display:flex;align-items:center;justify-content:center}
+#ap .ticons svg{width:15px;height:15px;stroke:#26231D;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#ap /* ===== theme: dot matrix ===== */
 .cv-dot{background:#0A0A0A;color:#FAFAFA}
-.cv-dot .dotclock{height:92px;margin-top:10px}
-.cv-dot .dotclock canvas{width:100%;height:100%;display:block}
-.cv-dot .row{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+#ap .cv-dot .dotclock{height:92px;margin-top:10px}
+#ap .cv-dot .dotclock canvas{width:100%;height:100%;display:block}
+#ap .cv-dot .row{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
   font-size:8.5px;letter-spacing:.12em;color:#8C8C8C;border-bottom:1px solid #232323;padding:9px 0 10px}
-.rem{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;
+#ap .rem{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;
   letter-spacing:.12em;font-weight:700;margin-top:11px}
-.rem i{width:7px;height:7px;border-radius:50%;background:#FF3B30;flex:none}
-.rem .pin{font-weight:400;color:#6E6E6E;letter-spacing:.08em;margin-left:auto;font-size:8px}
-.dotpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.dotpills span{border:1px solid #3A3A3A;border-radius:999px;padding:6px 11px;font-family:'Space Mono',
+#ap .rem i{width:7px;height:7px;border-radius:50%;background:#FF3B30;flex:none}
+#ap .rem .pin{font-weight:400;color:#6E6E6E;letter-spacing:.08em;margin-left:auto;font-size:8px}
+#ap .dotpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#ap .dotpills span{border:1px solid #3A3A3A;border-radius:999px;padding:6px 11px;font-family:'Space Mono',
   monospace;font-size:8px;letter-spacing:.12em;color:#B4B4B4}
-.dotpills span.on{border-color:#FF3B30;color:#FF3B30}
-.batt{display:flex;align-items:center;gap:6px;margin-top:11px;font-family:'Space Mono',monospace;
+#ap .dotpills span.on{border-color:#FF3B30;color:#FF3B30}
+#ap .batt{display:flex;align-items:center;gap:6px;margin-top:11px;font-family:'Space Mono',monospace;
   font-size:8px;letter-spacing:.14em;color:#8C8C8C}
-.batt i{width:9px;height:9px;border-radius:50%;background:#FAFAFA}
-.batt i.o{background:#3A3A3A}
-
-/* ===== fills ===== */
+#ap .batt i{width:9px;height:9px;border-radius:50%;background:#FAFAFA}
+#ap .batt i.o{background:#3A3A3A}
+#ap /* ===== fills ===== */
 .meshwrap{width:100%}
-.meshwrap canvas{width:100%;height:190px;display:block;border-radius:12px}
-.sliders{margin-top:14px}
-.slrow{display:flex;align-items:center;gap:12px;margin-top:9px}
-.slrow label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);width:74px;flex:none}
-.slrow .val{font-family:'Space Mono',monospace;font-size:10px;width:34px;text-align:right;flex:none}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;border-radius:2px;
+#ap .meshwrap canvas{width:100%;height:190px;display:block;border-radius:12px}
+#ap .sliders{margin-top:14px}
+#ap .slrow{display:flex;align-items:center;gap:12px;margin-top:9px}
+#ap .slrow label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);width:74px;flex:none}
+#ap .slrow .ap-val{font-family:'Space Mono',monospace;font-size:10px;width:34px;text-align:right;flex:none}
+#ap input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;border-radius:2px;
   background:#2E2C27;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+#ap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
   background:#ECEAE2;border:none;cursor:grab}
-input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ECEAE2;border:none;cursor:grab}
-.swatches{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
-.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:1px solid rgba(255,255,255,.18);
+#ap input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ECEAE2;border:none;cursor:grab}
+#ap .swatches{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+#ap .sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:1px solid rgba(255,255,255,.18);
   position:relative;flex:none}
-.sw.sel::after{content:"";position:absolute;inset:-5px;border:1px solid var(--accent);border-radius:50%}
-.gbar{height:56px;border-radius:12px}
-.tilerow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
-.tile canvas{width:100%;height:96px;display:block}
-.tile .tn{position:absolute;left:8px;bottom:6px;font-family:'Space Mono',monospace;font-size:9px;
+#ap .sw.sel::after{content:"";position:absolute;inset:-5px;border:1px solid var(--accent);border-radius:50%}
+#ap .gbar{height:56px;border-radius:12px}
+#ap .tilerow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#ap .tile{border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+#ap .tile canvas{width:100%;height:96px;display:block}
+#ap .tile .tn{position:absolute;left:8px;bottom:6px;font-family:'Space Mono',monospace;font-size:9px;
   letter-spacing:.14em;color:#F2ECDE;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.tilehint{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--dim);letter-spacing:.1em;margin-top:10px}
-
-/* ===== type ===== */
+#ap .tilehint{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--dim);letter-spacing:.1em;margin-top:10px}
+#ap /* ===== type ===== */
 .typebig{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.typedate{font-size:14px;color:var(--dim);margin-top:6px}
-.typemono{font-family:'Space Mono',monospace;font-size:13px;line-height:2;letter-spacing:.08em;margin-top:14px}
-
-/* ===== icons ===== */
+#ap .typedate{font-size:14px;color:var(--dim);margin-top:6px}
+#ap .typemono{font-family:'Space Mono',monospace;font-size:13px;line-height:2;letter-spacing:.08em;margin-top:14px}
+#ap /* ===== icons ===== */
 .icongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-.iceil{background:#0D0D0C;border:1px solid var(--frame);border-radius:12px;aspect-ratio:1;
+#ap .iceil{background:#0D0D0C;border:1px solid var(--frame);border-radius:12px;aspect-ratio:1;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;
   transition:border-color .15s}
-.iceil:hover{border-color:#3A362C}
-.iceil svg{width:24px;height:24px;stroke:#F2ECDE;stroke-width:1.5;fill:none;stroke-linecap:round;
+#ap .iceil:hover{border-color:#3A362C}
+#ap .iceil svg{width:24px;height:24px;stroke:#F2ECDE;stroke-width:1.5;fill:none;stroke-linecap:round;
   stroke-linejoin:round;transition:stroke .15s}
-.iceil.act svg{stroke:var(--accent)}
-.iceil.act{border-color:var(--accent)}
-.iceil .lb{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.18em;color:var(--dim)}
-
-/* ===== photo treatment ===== */
+#ap .iceil.act svg{stroke:var(--accent)}
+#ap .iceil.act{border-color:var(--accent)}
+#ap .iceil .lb{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.18em;color:var(--dim)}
+#ap /* ===== photo treatment ===== */
 .photowrap{width:100%}
-.photowrap canvas{width:100%;height:150px;display:block;border-radius:12px}
-.photorow{display:flex;gap:10px;margin-top:12px;align-items:center}
-.treatment-note{color:var(--dim);font-size:12.5px;line-height:1.55;margin:10px 0 0}
-
-.wide{grid-column:1/-1}
-.foot{color:#57534A;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
+#ap .photowrap canvas{width:100%;height:150px;display:block;border-radius:12px}
+#ap .photorow{display:flex;gap:10px;margin-top:12px;align-items:center}
+#ap .treatment-note{color:var(--dim);font-size:12.5px;line-height:1.55;margin:10px 0 0}
+#ap .wide{grid-column:1/-1}
+#ap .foot{color:#57534A;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
   border-top:1px solid var(--frame);padding-top:18px;line-height:2}
-@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+@media (prefers-reduced-motion: reduce){}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <span class="tag">COVER OS</span>
-  <h1>Asset pack <em>v1</em></h1>
-  <p class="lead">Art direction and tokens for the Z Flip 7 cover editor: four themes, live fill presets,
-    type, icons and photo treatments. Built to hand freebuff buildable tokens, not code.</p>
-  <div class="spec mono">CANVAS 948 × 1048 · GRID 6 × 6 · CELL 134 × 116 · GAP 14 · SAFE MARGIN 36 ·
-    CAMERA KEEPOUT x&gt;500 y&gt;815 · DOCK BOTTOM-LEFT 4 SLOTS</div>
-<div class="nav" style="display:flex;gap:12px;margin:14px auto 0;max-width:1180px"><a href="effects.html" style="color:#FF5C30;border:1px solid #26241F;border-radius:999px;padding:8px 14px;text-decoration:none;font:600 11px 'Space Mono',monospace;letter-spacing:.1em">EFFECTS &amp; ATOMS &#8594;</a></div>
+<header>
+<div class="eyebrow">COVER OS</div>
+<h1>The <em>system</em> v1</h1>
+<p class="lead">Themes, type, grounds, readouts, image treatments, motion and icons for the Z Flip 7 cover editor. Every atom runs here in real time, takes its own controls, and copies its state out as tokens.</p>
+<div class="meta">CANVAS 948 &times; 1048 &middot; SAFE MARGIN 36 &middot; CAMERA KEEPOUT x&gt;500 y&gt;815 &middot; MOTION 30&ndash;80MS STAGGER &middot; EXPO / QUINT OUT &middot; NEVER LINEAR<span class="sws"><span class="lab">ACCENT</span><button class="sw on" style="--c:#FF5C30" data-sw="0" title="cempasuchil"></button><button class="sw" style="--c:#F2ECDE" data-sw="1" title="paper"></button></span></div>
 </header>
-
 <main>
-
-<section>
+<div id="ap"><section>
   <div class="sechead"><span class="no">01</span><h2>Themes</h2>
     <div class="sub">each card is a live face at 948:1048 · copy the tokens</div></div>
-  <div class="grid" id="themegrid">
+  <div class="ap-grid" id="themegrid">
 
     <div class="card">
       <div class="preview"><div class="covershell cv-ink-shell"><div class="cv cv-ink">
@@ -236,8 +274,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
         <div class="namerow"><span class="name">Ink</span><span class="cat">default</span></div>
         <p class="use">The house theme. Black ground, paper pieces, orange only where something is on.</p>
         <div class="dots" data-dots="#121212,#ECEAE2,#FF5C30,#2A2A28"></div>
-        <div class="chips"><span class="chip">INTER · TEXT</span><span class="chip">SPACE MONO · LABELS</span>
-          <span class="chip">R 8/14/36/999</span><span class="chip">PHOTO DUOTONE</span></div>
+        <div class="chips"><span class="ap-chip">INTER · TEXT</span><span class="ap-chip">SPACE MONO · LABELS</span>
+          <span class="ap-chip">R 8/14/36/999</span><span class="ap-chip">PHOTO DUOTONE</span></div>
         <button class="btn" data-copy="ink">COPY TOKENS</button>
       </div>
     </div>
@@ -271,8 +309,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
         <div class="namerow"><span class="name">Aura</span><span class="cat">morning face</span></div>
         <p class="use">Paper ground with a slow pastel bloom, white cards, ink type. From your v1_aura render.</p>
         <div class="dots" data-dots="#F2EFE9,#C9B8E8,#F2A9B8,#F6C39A,#FF4D14,#17161A"></div>
-        <div class="chips"><span class="chip">BLOOM MESH BG</span><span class="chip">DOT-MATRIX ART</span>
-          <span class="chip">WHITE CARDS</span><span class="chip">ORANGE = ON</span></div>
+        <div class="chips"><span class="ap-chip">BLOOM MESH BG</span><span class="ap-chip">DOT-MATRIX ART</span>
+          <span class="ap-chip">WHITE CARDS</span><span class="ap-chip">ORANGE = ON</span></div>
         <button class="btn" data-copy="aura">COPY TOKENS</button>
       </div>
     </div>
@@ -281,7 +319,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
       <div class="preview"><div class="covershell"><div class="cv cv-tonal">
         <div class="tcard"><div class="clock">4:17</div>
           <div class="sub">Thursday, 19 November</div></div>
-        <div class="trow">
+        <div class="ap-trow">
           <div class="tweather"><div class="sun">☀</div><div class="t">11°</div>
             <div class="s">COVINGTON</div></div>
           <div class="tnp"><div class="alb"></div>
@@ -299,8 +337,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
         <div class="namerow"><span class="name">Tonal</span><span class="cat">main screen</span></div>
         <p class="use">Material You in earth tones: olive ground, one pastel per widget family. From n4_tonal.</p>
         <div class="dots" data-dots="#26231D,#37332A,#F0E9DC,#C4D5A3,#EFC7C7,#EFE3B0,#B9C7E0"></div>
-        <div class="chips"><span class="chip">RAISED CARDS</span><span class="chip">PASTEL FAMILY</span>
-          <span class="chip">INTER 600</span></div>
+        <div class="chips"><span class="ap-chip">RAISED CARDS</span><span class="ap-chip">PASTEL FAMILY</span>
+          <span class="ap-chip">INTER 600</span></div>
         <button class="btn" data-copy="tonal">COPY TOKENS</button>
       </div>
     </div>
@@ -319,76 +357,17 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
         <div class="namerow"><span class="name">Dot Matrix</span><span class="cat">night glance</span></div>
         <p class="use">Halftone everything: the clock is dots, mono type only, one red accent. From m3_dotmatrix.</p>
         <div class="dots" data-dots="#0A0A0A,#FAFAFA,#2E2E2E,#3A3A3A,#FF3B30"></div>
-        <div class="chips"><span class="chip">SPACE MONO ONLY</span><span class="chip">OUTLINED PILLS</span>
-          <span class="chip">RED = ACTIVE</span></div>
+        <div class="chips"><span class="ap-chip">SPACE MONO ONLY</span><span class="ap-chip">OUTLINED PILLS</span>
+          <span class="ap-chip">RED = ACTIVE</span></div>
         <button class="btn" data-copy="dotmatrix">COPY TOKENS</button>
       </div>
     </div>
 
   </div>
-</section>
-
-<section>
-  <div class="sechead"><span class="no">02</span><h2>Fills</h2>
-    <div class="sub">solid · gradient · mesh · noise · image — every fill works on any piece</div></div>
-  <div class="grid">
-
-    <div class="card wide">
-      <div class="preview" style="display:block">
-        <div class="meshwrap">
-          <canvas id="meshCanvas" width="1100" height="380"></canvas>
-          <div class="swatches" id="meshSwatches"></div>
-          <div class="sliders">
-            <div class="slrow"><label>SOFTNESS</label><input type="range" id="mSoft" min="0" max="100" value="62"><span class="val" id="mSoftV">62</span></div>
-            <div class="slrow"><label>GRAIN</label><input type="range" id="mGrain" min="0" max="100" value="25"><span class="val" id="mGrainV">25</span></div>
-            <div class="slrow"><label>DRIFT</label><input type="range" id="mDrift" min="0" max="100" value="30"><span class="val" id="mDriftV">30</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="cardinfo">
-        <div class="namerow"><span class="name">Mesh composer</span><span class="cat">2–4 points · live</span></div>
-        <p class="use">Matches the editor's Style tab: drag Softness, Grain and Drift, pick a preset.
-          Drift is the slow animated movement, nothing tacky.</p>
-        <button class="btn" data-copy="meshState">COPY MESH STATE</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="preview" style="display:block">
-        <div class="gbar" style="background:linear-gradient(90deg,#121212 0%,#FF5C30 70%,#FFB38A 100%)"></div>
-        <div class="gbar" style="margin-top:10px;background:radial-gradient(90% 130% at 30% 20%,#FF5C30 0%,#7A2E16 55%,#121212 100%)"></div>
-        <div class="gbar" style="margin-top:10px;background:conic-gradient(from 210deg at 50% 50%,#121212,#FF5C30,#121212)"></div>
-      </div>
-      <div class="cardinfo">
-        <div class="namerow"><span class="name">Gradient</span><span class="cat">linear · radial · sweep</span></div>
-        <p class="use">Three grounds shown in Ink tokens. Angle and grain stay editable in the editor.</p>
-        <div class="dots" data-dots="#121212,#FF5C30,#FFB38A,#7A2E16"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="preview" style="display:block">
-        <div class="tilerow">
-          <div class="tile"><canvas id="noiseFbm" width="300" height="192"></canvas><span class="tn">FBM</span></div>
-          <div class="tile"><canvas id="noiseTurb" width="300" height="192"></canvas><span class="tn">TURBULENCE</span></div>
-          <div class="tile"><canvas id="noiseDents" width="300" height="192"></canvas><span class="tn">DENTS</span></div>
-          <div class="tile"><canvas id="noiseMod" width="300" height="192"></canvas><span class="tn">MOD</span></div>
-        </div>
-        <div class="tilehint">TAP A TILE TO REROLL · SCALE AND CONTRAST LIVE IN THE EDITOR</div>
-      </div>
-      <div class="cardinfo">
-        <div class="namerow"><span class="name">Noise</span><span class="cat">shader tiles</span></div>
-        <p class="use">Four animated shader grounds, here as stills. In the editor they run as AGSL at 120 Hz.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section>
-  <div class="sechead"><span class="no">03</span><h2>Type</h2>
+</section><section>
+  <div class="sechead"><span class="no">02</span><h2>Type</h2>
     <div class="sub">one display family, one label family, nothing else</div></div>
-  <div class="grid">
+  <div class="ap-grid">
     <div class="card">
       <div class="preview" style="display:block;background:#121212">
         <div style="color:#ECEAE2">
@@ -401,8 +380,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
         <div class="namerow"><span class="name">Specimens</span><span class="cat">inter + space mono</span></div>
         <p class="use">Inter carries values and dates. Space Mono carries small caps labels, docks and readouts.
           Tabular figures on everywhere numbers tick.</p>
-        <div class="chips"><span class="chip">INTER 400/500/600</span><span class="chip">SPACE MONO 400/700</span>
-          <span class="chip">TABULAR NUMERALS</span></div>
+        <div class="chips"><span class="ap-chip">INTER 400/500/600</span><span class="ap-chip">SPACE MONO 400/700</span>
+          <span class="ap-chip">TABULAR NUMERALS</span></div>
       </div>
     </div>
     <div class="card">
@@ -422,12 +401,47 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
       </div>
     </div>
   </div>
-</section>
-
-<section>
-  <div class="sechead"><span class="no">04</span><h2>Icons</h2>
+</section></div>
+<section><div class="shead"><span class="snum">03</span><h2>Grounds</h2><span class="sright">shader fills, shown in the Ink duotone</span></div><div class="grid" id="s-grounds"></div>
+<div id="ap" class="ap-grid"><div class="card wide">
+      <div class="preview" style="display:block">
+        <div class="meshwrap">
+          <canvas id="meshCanvas" width="1100" height="380"></canvas>
+          <div class="swatches" id="meshSwatches"></div>
+          <div class="sliders">
+            <div class="slrow"><label>SOFTNESS</label><input type="range" id="mSoft" min="0" max="100" value="62"><span class="ap-val" id="mSoftV">62</span></div>
+            <div class="slrow"><label>GRAIN</label><input type="range" id="mGrain" min="0" max="100" value="25"><span class="ap-val" id="mGrainV">25</span></div>
+            <div class="slrow"><label>DRIFT</label><input type="range" id="mDrift" min="0" max="100" value="30"><span class="ap-val" id="mDriftV">30</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Mesh composer</span><span class="cat">2–4 points · live</span></div>
+        <p class="use">Matches the editor's Style tab: drag Softness, Grain and Drift, pick a preset.
+          Drift is the slow animated movement, nothing tacky.</p>
+        <button class="btn" data-copy="meshState">COPY MESH STATE</button>
+      </div>
+    </div><div class="card">
+      <div class="preview" style="display:block">
+        <div class="gbar" style="background:linear-gradient(90deg,#121212 0%,#FF5C30 70%,#FFB38A 100%)"></div>
+        <div class="gbar" style="margin-top:10px;background:radial-gradient(90% 130% at 30% 20%,#FF5C30 0%,#7A2E16 55%,#121212 100%)"></div>
+        <div class="gbar" style="margin-top:10px;background:conic-gradient(from 210deg at 50% 50%,#121212,#FF5C30,#121212)"></div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Gradient</span><span class="cat">linear · radial · sweep</span></div>
+        <p class="use">Three grounds shown in Ink tokens. Angle and grain stay editable in the editor.</p>
+        <div class="dots" data-dots="#121212,#FF5C30,#FFB38A,#7A2E16"></div>
+      </div>
+    </div></div></section>
+<section><div class="shead"><span class="snum">04</span><h2>Readouts</h2><span class="sright">type atoms that carry values</span></div><div class="grid" id="s-readouts"></div></section>
+<section><div class="shead"><span class="snum">05</span><h2>Image FX</h2><span class="sright">how a photo becomes a cover asset</span></div><div class="grid" id="s-imgfx"></div></section>
+<section><div class="shead"><span class="snum">06</span><h2>Goo &amp; motion</h2><span class="sright">springs, never linear</span></div><div class="grid" id="s-goo"></div></section>
+<section><div class="shead"><span class="snum">07</span><h2>Ecosystems</h2><span class="sright">compositions built only from the atoms above</span></div><div class="grid" id="s-eco"></div></section>
+<section><div class="shead"><span class="snum">08</span><h2>Bencho imports</h2><span class="sright">41 free blocks, MIT &middot; bencho.dev &mdash; rebuilt on these tokens, for fun</span></div><div class="grid" id="s-bencho"></div></section>
+<div id="ap"><section>
+  <div class="sechead"><span class="no">09</span><h2>Icons</h2>
     <div class="sub">hairline 1.5 stroke · 24 grid · tap to flip the accent</div></div>
-  <div class="grid">
+  <div class="ap-grid">
     <div class="card wide">
       <div class="preview">
         <div class="icongrid" id="icongrid"></div>
@@ -439,49 +453,12 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
       </div>
     </div>
   </div>
-</section>
-
-<section>
-  <div class="sechead"><span class="no">05</span><h2>Photo treatment</h2>
-    <div class="sub">a theme owns how photos look, not a filter row</div></div>
-  <div class="grid">
-    <div class="card">
-      <div class="preview" style="display:block">
-        <div class="photowrap"><canvas id="duoBig" width="640" height="300"></canvas></div>
-        <div class="photorow">
-          <button class="btn on" id="duoBtn">DUOTONE INK</button>
-          <button class="btn" id="plainBtn">PLAIN</button>
-        </div>
-        <p class="treatment-note">Ink maps every photo to its two inks, black to orange, so images sit inside
-          the palette instead of fighting it. Whites go orange, blacks stay ground.</p>
-      </div>
-      <div class="cardinfo">
-        <div class="namerow"><span class="name">Duotone</span><span class="cat">ink theme</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="preview" style="display:block">
-        <div class="photowrap"><canvas id="halftone" width="640" height="300"></canvas></div>
-        <div class="photorow">
-          <span class="chip">DOT PITCH FOLLOWS LUMINANCE</span>
-          <span class="chip">DOTS #FAFAFA ON #0A0A0A</span>
-        </div>
-        <p class="treatment-note">Dot Matrix turns photos into halftone dot fields, the same system the clock
-          uses, so a photo and a readout read as one surface.</p>
-      </div>
-      <div class="cardinfo">
-        <div class="namerow"><span class="name">Halftone</span><span class="cat">dot matrix theme</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
+</section></div>
 </main>
-
-<footer class="foot">COVER OS ASSET PACK V1 · BUILT FROM THE READ ME + THEME RENDERS ·
-  TOKENS ARE THE CONTRACT, CODE IS FREEBUFF'S · REVISIONS EDIT THIS FILE IN PLACE</footer>
-
+<footer>COVER OS SYSTEM V1 &middot; TOKENS ARE THE CONTRACT, WIRING IS FREEBUFF'S &middot; REVISIONS EDIT THIS FILE IN PLACE</footer>
 <script>
+(function(){
+
 'use strict';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -582,22 +559,6 @@ function halftoneCanvas(dst,src){
 const duoMini=document.getElementById('duoMini');
 renderClouds(duoMini,7,44); duotoneCanvas(duoMini,[18,18,18],[255,92,48]);
 
-/* big duotone card */
-const duoBig=document.getElementById('duoBig');
-renderClouds(duoBig,21,60);
-const plainData=duoBig.getContext('2d').getImageData(0,0,duoBig.width,duoBig.height);
-function setDuo(){duoBig.getContext('2d').putImageData(plainData,0,0);duotoneCanvas(duoBig,[18,18,18],[255,92,48]);}
-function setPlain(){duoBig.getContext('2d').putImageData(plainData,0,0);}
-setDuo();
-const duoBtn=document.getElementById('duoBtn'), plainBtn=document.getElementById('plainBtn');
-duoBtn.onclick=()=>{setDuo();duoBtn.classList.add('on');plainBtn.classList.remove('on')};
-plainBtn.onclick=()=>{setPlain();plainBtn.classList.add('on');duoBtn.classList.remove('on')};
-
-/* halftone card */
-const halfSrc=document.createElement('canvas'); halfSrc.width=640; halfSrc.height=300;
-renderClouds(halfSrc,33,58);
-halftoneCanvas(document.getElementById('halftone'),halfSrc);
-
 /* aura dot word + dot clock */
 drawDots(document.getElementById('auraWord'),'SEA',{base:'rgba(23,22,26,.10)',ink:'#17161A',gap:9,r:3.1});
 drawDots(document.getElementById('dotClock'),'4:17',{base:'#242424',ink:'#FAFAFA',gap:7,r:2.7});
@@ -671,28 +632,6 @@ function bindSlider(id,vid,key){
 }
 bindSlider('mSoft','mSoftV','soft'); bindSlider('mGrain','mGrainV','grain'); bindSlider('mDrift','mDriftV','drift');
 
-/* ---------- noise tiles ---------- */
-function renderNoise(id,seed,mode){
-  const cv=document.getElementById(id), ctx=cv.getContext('2d'), W=cv.width,H=cv.height;
-  const noise=makeNoise(seed), img=ctx.createImageData(W,H), d=img.data;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    let v;
-    const nx=x/34, ny=y/34;
-    if(mode==='fbm') v=fbm(noise,nx,ny,5)*1.35;
-    else if(mode==='turb'){let s=0,amp=.5,f=1;for(let i=0;i<5;i++){s+=amp*Math.abs(noise(x/40*f,y/40*f)-.5)*2;f*=2;amp*=.5} v=s*1.2;}
-    else if(mode==='dents'){const n=fbm(noise,nx,ny,4); v=n>.52?1:(n>.48?.5:.06);}
-    else {const n=fbm(noise,nx,ny,4); const st=Math.sin(x*.9+y*3.1)*.5+.5; v=clamp(n*st*2.1,0,1);}
-    v=clamp(v,0,1);
-    const i=(y*W+x)*4, c=Math.round(v*236);
-    d[i]=d[i+1]=d[i+2]=c; d[i+3]=255;
-  }
-  ctx.putImageData(img,0,0);
-  cv.parentElement.onclick=()=>{const s=(Math.random()*1e6)|0;
-    renderNoise(id,mode==='fbm'?s:seed+13,mode);};
-}
-renderNoise('noiseFbm',11,'fbm'); renderNoise('noiseTurb',12,'turb');
-renderNoise('noiseDents',13,'dents'); renderNoise('noiseMod',14,'mod');
-
 /* ---------- icons ---------- */
 const ICONS=[
  ['ME','<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/>'],
@@ -752,6 +691,589 @@ document.querySelectorAll('[data-copy]').forEach(btn=>{
     setTimeout(()=>{btn.textContent=old; btn.classList.remove('on')},1100);
   };
 });
+
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function h3f(x,y,z){const n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n);}
+function vn(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
+const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf),L=(a,b,t)=>a+(b-a)*t;
+return L(L(L(h3f(xi,yi,zi),h3f(xi+1,yi,zi),u),L(h3f(xi,yi+1,zi),h3f(xi+1,yi+1,zi),u),v),
+L(L(h3f(xi,yi,zi+1),h3f(xi+1,yi,zi+1),u),L(h3f(xi,yi+1,zi+1),h3f(xi+1,yi+1,zi+1),u),v),w);}
+function fbm(x,y,z,o){let a=.5,f=1,s=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);f*=2;a*=.5;}return s;}
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+function easeOutQuint(x){return 1-Math.pow(1-x,5);}
+function inkRamp(v){v=clamp(v,0,1);return[10+v*245,10+v*82,10+v*38];}
+function Field(){this.cache={};}
+Field.prototype.blit=function(ctx,w,h,lw,lh,pixel,smooth){const k=lw+'_'+lh;let o=this.cache[k];
+if(!o){const c=document.createElement('canvas');c.width=lw;c.height=lh;const x=c.getContext('2d');
+o={c,x,img:x.createImageData(lw,lh)};this.cache[k]=o;}
+const d=o.img.data;let i=0;
+for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){const c=pixel(x,y);d[i++]=c[0];d[i++]=c[1];d[i++]=c[2];d[i++]=255;}
+o.x.putImageData(o.img,0,0);ctx.imageSmoothingEnabled=smooth!==false;ctx.drawImage(o.c,0,0,w,h);};
+const REG=[],vis=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{const a=REG.find(r=>r.cv===e.target);
+if(a){if(e.isIntersecting)vis.add(a);else vis.delete(a);}}),{rootMargin:'120px'});
+const ACC={hex:'#FF5C30',rgb:'255,92,48'};
+const SWATCH=[['#FF5C30','255,92,48'],['#F2ECDE','242,236,222']];
+function setAccent(i){const sw=SWATCH[i];if(!sw)return;ACC.hex=sw[0];ACC.rgb=sw[1];document.documentElement.style.setProperty('--accent',sw[0]);document.querySelectorAll('.sw').forEach((b,j)=>b.classList.toggle('on',j===i));}
+document.querySelectorAll('[data-sw]').forEach(b=>b.addEventListener('click',()=>setAccent(+b.dataset.sw)));
+function cardEl(a){const d=document.createElement('div');d.className='atom';let ctl='';
+(a.ctl||[]).forEach(c=>{if(c.btn)ctl+='<button class="mini" data-btn="'+c.btn+'">'+c.btn+'</button>';
+else if(c.k)ctl+='<label>'+c.label+'<input type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.val+'" data-k="'+c.k+'"><span class="val" data-v="'+c.k+'">'+(c.fmt?c.fmt(c.val):c.val)+'</span></label>';});
+if(a.txt)ctl+='<div class="trow"><label>TEXT</label><input type="text" data-txt maxlength="48" spellcheck="false"><button data-tp="-1" title="previous preset">&lsaquo;</button><button data-tp="1" title="next preset">&rsaquo;</button></div>';
+d.innerHTML='<canvas id="c-'+a.id+'" width="640" height="'+(a.h||400)+'"></canvas>'
++'<div class="ahead"><span class="num">'+a.num+'</span><h3>'+a.name+'</h3><span class="chip">'+a.chip+'</span></div>'
++'<p class="adesc">'+a.desc+'</p><div class="actl">'+ctl+'</div>'
++'<div class="afoot"><span class="params" id="par-'+a.id+'"></span><button class="rst" data-rst title="reset atom">&#8634;</button><button class="copy" data-cp="'+a.id+'">COPY STATE</button></div>';
+return d;}
+function addAtom(a){a.state=a.state||{};(a.ctl||[]).forEach(c=>{if(c.k&&a.state[c.k]===undefined)a.state[c.k]=c.val;});if(a.txt&&a.state.txt===undefined)a.state.txt=a.txt.def;
+const el=cardEl(a);$('s-'+a.sec).appendChild(el);
+el.querySelectorAll('input[type=range]').forEach(inp=>{inp.addEventListener('input',()=>{
+const v=+inp.value;a.state[inp.dataset.k]=v;
+const f=(a.ctl||[]).find(c=>c.k===inp.dataset.k);
+el.querySelector('[data-v="'+inp.dataset.k+'"]').textContent=f.fmt?f.fmt(v):v;parText(a);});});
+el.querySelectorAll('[data-btn]').forEach(b=>{b.addEventListener('click',()=>{
+(a.ctl||[]).find(c=>c.btn===b.dataset.btn).fn(a.state);parText(a);});});
+el.querySelector('[data-cp]').addEventListener('click',ev=>{
+const json=JSON.stringify(a.json?a.json(a.state):{atom:a.id,params:a.state});
+const bt=ev.currentTarget;try{navigator.clipboard.writeText(json).catch(function(){});}catch(e){}
+const t=bt.textContent;bt.textContent='COPIED';setTimeout(()=>bt.textContent=t,1100);});
+const ti=el.querySelector('[data-txt]');
+if(ti){ti.value=a.state.txt;
+ti.addEventListener('input',()=>{a.state.txt=ti.value;parText(a);});
+el.querySelectorAll('[data-tp]').forEach(b=>b.addEventListener('click',()=>{const ps=a.txt.presets;let i=ps.indexOf(a.state.txt);i=(i+(+b.dataset.tp))%ps.length;if(i<0)i=ps.length-1;if(i>=ps.length)i=0;a.state.txt=ps[i];ti.value=ps[i];parText(a);}));}
+el.querySelector('[data-rst]').addEventListener('click',()=>{
+(a.ctl||[]).forEach(c=>{if(c.k)a.state[c.k]=c.val;});
+if(a.txt)a.state.txt=a.txt.def;
+if(a.init)a.init(a.state);
+el.querySelectorAll('input[type=range]').forEach(inp=>{const f=(a.ctl||[]).find(c=>c.k===inp.dataset.k);inp.value=f.val;const vs=el.querySelector('[data-v="'+f.k+'"]');if(vs)vs.textContent=f.fmt?f.fmt(f.val):f.val;});
+const tx=el.querySelector('[data-txt]');if(tx)tx.value=a.txt.def;
+parText(a);});
+const cv=$('c-'+a.id);
+if(a.click)cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+a.click(a.state,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);parText(a);});
+a.cv=cv;a.ctx=cv.getContext('2d');a.field=a.field||new Field();if(a.bind)a.bind(a);
+if(a.init)a.init(a.state);
+REG.push(a);io.observe(cv);parText(a);}
+function parText(a){$('par-'+a.id).textContent=a.par(a.state);}
+let last=0;
+function loop(ms){requestAnimationFrame(loop);if(ms-last<33)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
+const t=ms/1000;vis.forEach(a=>{try{a.draw(a.ctx,a.cv.width,a.cv.height,t,a.state,dt);}catch(e){console.warn('atom',a.id,e);}});}
+requestAnimationFrame(loop);
+const ATOMS=[];
+ATOMS.push(
+{id:'fbm',sec:'grounds',num:'01',name:'FBM field',chip:'ground',h:400,
+desc:'Three-octave value noise drifting on z. The default warm ground for Ink; keep scale low so it reads as weather, not static.',
+ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},{k:'drift',label:'DRIFT',min:0,max:3,step:.05,val:.6,fmt:v=>v.toFixed(2)}],
+par:s=>'scale '+s.scale.toFixed(1)+' · drift '+s.drift.toFixed(2)+' · octaves 3',
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+let n=fbm(x/128*s.scale,y/80*s.scale*.85+3.7,t*s.drift*.07,3);
+const c=inkRamp(clamp((n-.35)*1.9,0,1));
+const gx=x/128-.5+.35*Math.sin(t*.11),gy=y/80-.5+.35*Math.cos(t*.085);
+const g=Math.min(.55,Math.max(0,1-Math.hypot(gx,gy)*2.6)*Math.max(0,n-.55)*2.2);
+return[c[0]+g*(255-c[0]),c[1]+g*(92-c[1]),c[2]+g*(30-c[2])];});}},
+{id:'turb',sec:'grounds',num:'02',name:'Turbulence',chip:'ground',h:400,
+desc:'Ridged noise: the same field with its valleys folded up. Sharp dark veins, good under glassy UI cards.',
+ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.8,fmt:v=>v.toFixed(1)},{k:'contrast',label:'CONTRAST',min:.5,max:4,step:.05,val:2,fmt:v=>v.toFixed(1)}],
+par:s=>'scale '+s.scale.toFixed(1)+' · contrast '+s.contrast.toFixed(1)+' · ridged',
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*s.scale,y/80*s.scale+7.3,t*.06,4);
+const r=1-Math.abs(n*2-1);
+return inkRamp(Math.pow(clamp(r,0,1),2.2)*s.contrast);});
+ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22*Math.min(1,s.contrast/2);
+ctx.filter='blur(9px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);ctx.restore();ctx.filter='none';}},
+{id:'dents',sec:'grounds',num:'03',name:'Dents',chip:'ground',h:400,
+desc:'Noise pushed through a steep power. Craters and highlights only, most of the frame stays ground. Reads pressed, not painted.',
+ctl:[{k:'depth',label:'DEPTH',min:1,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},{k:'scale',label:'SCALE',min:.5,max:5,step:.1,val:3.1,fmt:v=>v.toFixed(1)}],
+par:s=>'depth '+s.depth.toFixed(1)+' · scale '+s.scale.toFixed(1),
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*s.scale,y/80*s.scale+11.9,t*.05,3);
+const v=Math.pow(clamp((n-.44)*2.0,0,1),s.depth);
+return inkRamp(v*1.7);});}},
+{id:'mod',sec:'grounds',num:'04',name:'Mod bands',chip:'ground',h:400,
+desc:'Noise modulated by a slow sine. Horizontal pressure bands, like a contour scan. Pitch changes the band spacing.',
+ctl:[{k:'pitch',label:'PITCH',min:.2,max:2.5,step:.05,val:.8,fmt:v=>v.toFixed(2)},{k:'drift',label:'DRIFT',min:0,max:3,step:.05,val:.8,fmt:v=>v.toFixed(2)}],
+par:s=>'pitch '+s.pitch.toFixed(2)+' · drift '+s.drift.toFixed(2),
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*2.4,y/80*2.4+21.1,t*s.drift*.05,3);
+const m=n+.4*Math.sin(y/80*40*s.pitch+n*7+t*s.drift*1.6);
+const v=clamp((m-.42)*1.7,0,1);const c=inkRamp(v);
+const a=Math.max(0,v-.8)*3;return[c[0]+a*(255-c[0]),c[1]+a*(92-c[1]),c[2]+a*(30-c[2])];});}},
+{id:'embers',sec:'grounds',num:'05',name:'Ember drift',chip:'ground',h:400,
+desc:'Sparse particles rising on black. The only ground that moves as objects, not fields. Keep them few or it reads as rain.',
+ctl:[{k:'density',label:'DENSITY',min:20,max:140,step:1,val:70},{k:'wind',label:'WIND',min:-1,max:1,step:.05,val:.2,fmt:v=>v.toFixed(2)}],
+par:s=>'n '+s.density+' · wind '+s.wind.toFixed(2)+' · r 1–2px',
+init(s){s.pts=[];},
+draw(ctx,w,h,t,s,dt){
+while(s.pts.length<s.density)s.pts.push({x:Math.random()*w,y:Math.random()*h,v:14+Math.random()*30,ph:Math.random()*7,r:.8+Math.random()*1.6});
+s.pts.length=s.density;
+ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+ctx.save();
+for(const p of s.pts){p.y-=p.v*dt;p.x+=s.wind*22*dt;
+if(p.y<-4){p.y=h+4;p.x=Math.random()*w;}
+const a=.25+.75*Math.abs(Math.sin(t*1.7+p.ph));
+ctx.globalAlpha=a*.9;ctx.fillStyle=ACC.hex;
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+ctx.globalAlpha=a*.16;ctx.beginPath();ctx.arc(p.x,p.y,p.r*3,0,7);ctx.fill();}
+ctx.restore();ctx.globalAlpha=1;}},
+{id:'grain',sec:'grounds',num:'06',name:'Grain',chip:'overlay',h:400,
+desc:'Animated monochrome speckle, the finish pass on every piece. Amount is what you see, size keeps it fine at cover pixel density.',
+ctl:[{k:'amount',label:'AMOUNT',min:4,max:60,step:1,val:24},{k:'size',label:'SIZE',min:1,max:3,step:1,val:1}],
+par:s=>'amount '+s.amount+' · size '+s.size+'px',
+draw(ctx,w,h,t,s){const lw=Math.max(20,Math.round(160/s.size)),lh=Math.max(13,Math.round(100/s.size));
+const key='g'+s.size;const o=this.field.cache[key]||(this.field.cache[key]=(()=>{const c=document.createElement('canvas');c.width=lw;c.height=lh;const x=c.getContext('2d');return{c:c,x:x,img:x.createImageData(lw,lh)};})());
+const d=o.img.data;let i=0;
+for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){
+const v=(Math.random()*2-1)*s.amount*2.2;
+d[i++]=clamp(26+v,0,255);d[i++]=clamp(25+v*.96,0,255);d[i++]=clamp(21+v*.9,0,255);d[i++]=255;}
+o.x.putImageData(o.img,0,0);ctx.imageSmoothingEnabled=false;
+ctx.drawImage(o.c,0,0,w,h);}});ATOMS.push(
+{id:'dotclock',sec:'readouts',num:'07',name:'Dot matrix clock',chip:'readout',h:400,
+desc:'The Dot Matrix clock as an atom: a 3×5 dot glyph set, pitch as the only knob. Colon holds the single accent.',
+ctl:[{k:'pitch',label:'PITCH',min:8,max:20,step:1,val:13}],
+par:s=>'glyph 3×5 · pitch '+s.pitch+'px',
+draw(ctx,w,h,t,s){const d=new Date();
+const hh=String((d.getHours()%12)||12),mm=String(d.getMinutes()).padStart(2,'0');
+const str=hh+':'+mm;const P=s.pitch,g=P*2.4;
+let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*P+g-P;
+tw-=g;let x=(w-tw)/2;const y=h/2-2.5*P;
+ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const DG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001011001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
+for(const ch of str){const on=(ch===':')&&((t%1)<.6);
+ctx.fillStyle=ch===':'?ACC.hex:'#F2ECDE';ctx.globalAlpha=ch===':'?(on?1:.25):1;
+const m=DG[ch];const cw=(ch===':'?2.4:4)*P;
+for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(m[r*3+c]==='1'){
+ctx.beginPath();ctx.arc(x+c*P+P/2,y+r*P+P/2,P*.42,0,7);ctx.fill();}
+x+=cw+g;}
+ctx.globalAlpha=1;}},
+{id:'heatword',sec:'readouts',num:'08',name:'Heat word',chip:'readout',h:400,
+txt:{def:'COVER OS',presets:['COVER OS','BENCHO','GOOD MORNING','DO NOT DISTURB']},
+desc:'Kinetic emphasis: the active character blooms through pink rim, blue, yellow band into a red core, then cools off. One active at a time.',
+ctl:[{k:'heat',label:'HEAT',min:.2,max:1,step:.05,val:1,fmt:v=>v.toFixed(2)},{k:'speed',label:'SPEED',min:.2,max:2,step:.05,val:1,fmt:v=>v.toFixed(2)}],
+par:s=>'ramp pink>blue>yellow>red · heat '+s.heat.toFixed(2)+' · speed '+s.speed.toFixed(2),
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const word=(s.txt||'COVER OS').toUpperCase();
+let fs=92;ctx.font='700 '+fs+'px "Space Mono",monospace';ctx.textBaseline='middle';
+let cw=ctx.measureText('M').width;let tw=word.length*cw;
+if(tw>w-36){fs=Math.max(16,fs*(w-36)/tw);ctx.font='700 '+fs+'px "Space Mono",monospace';cw=ctx.measureText('M').width;tw=word.length*cw;}
+let x=(w-tw)/2+cw/2;const y=h/2;
+const cyc=(t*.55*s.speed)%word.length;
+for(let i=0;i<word.length;i++){const ch=word[i];
+const d=Math.min(Math.abs(cyc-i),Math.abs(cyc-i-word.length),Math.abs(cyc-i+word.length));
+const heat=clamp(1-d*.9,0,1)*s.heat;
+if(heat<=0.02){ctx.fillStyle='#3A3833';ctx.fillText(ch,x,y);}
+else{const R=heat*95;
+let g=ctx.createRadialGradient(x,y,0,x,y,R);
+g.addColorStop(0,'rgba(255,61,31,'+(.85*heat)+')');
+g.addColorStop(.35,'rgba(245,195,59,'+(.5*heat)+')');
+g.addColorStop(.62,'rgba(111,168,220,'+(.32*heat)+')');
+g.addColorStop(.85,'rgba(232,160,160,'+(.18*heat)+')');
+g.addColorStop(1,'rgba(232,160,160,0)');
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+ctx.fillStyle=heat>.6?'#FFF6E8':'#F2ECDE';ctx.fillText(ch,x,y);}
+x+=cw;}}}
+,
+{id:'marquee',sec:'readouts',num:'09',name:'Marquee ticker',chip:'readout',h:400,
+txt:{def:'NOW PLAYING · NINTH WAVE — HOLD · OCEAN EYES · ',presets:['NOW PLAYING · NINTH WAVE — HOLD · OCEAN EYES · ','INCOMING TRANSMISSION — STAND BY · ','SIGNAL FOUND · 34.0522N 118.2437W · ','BREAKING: CAT SITS ON KEYBOARD · ']},
+desc:'One-line ticker for titles that will not fit. Mono caps, wide tracking, hard wrap without a fade: it should read like a readout, not a banner ad.',
+ctl:[{k:'speed',label:'SPEED',min:20,max:200,step:5,val:80}],
+par:s=>'speed '+s.speed+'px/s · mono caps',
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const txt=(s.txt||'NOW PLAYING · NINTH WAVE — HOLD · OCEAN EYES · ').toUpperCase();
+ctx.font='400 26px "Space Mono",monospace';ctx.textBaseline='middle';
+const tw=ctx.measureText(txt).width;let x=-((t*s.speed)%tw);
+ctx.fillStyle='#F2ECDE';
+while(x<w){ctx.fillText(txt,x,h/2);x+=tw;}
+ctx.fillStyle='rgba(10,10,10,.7)';ctx.fillRect(0,0,26,h);ctx.fillRect(w-26,0,26,h);}},
+{id:'odo',sec:'readouts',num:'10',name:'Odometer',chip:'readout',h:400,
+desc:'Rolling counter for steps, focus minutes, anything that ticks up. Digits travel the short way with a quint-out settle, no linear spins.',
+ctl:[{btn:'TICK',fn:s=>{const cur=Math.floor(s.val);const nx=cur+1+Math.floor(Math.random()*9);
+s.from=cur;s.val=nx;s.t0=performance.now();}}],
+par:s=>'value '+String(Math.floor(s.val)).padStart(4,'0')+' · quint out 600ms',
+init(s){s.val=6204;s.from=6204;s.t0=-1e9;},
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const p=clamp((performance.now()-s.t0)/600,0,1),e=1-Math.pow(1-p,5);
+const disp=s.from+(Math.floor(s.val)-s.from)*e;
+ctx.font='700 130px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+const str=String(Math.floor(disp)).padStart(4,'0');const cw=ctx.measureText('8').width;
+const total=cw*4;let x=w/2-total/2+cw/2;
+for(let i=0;i<4;i++){ctx.fillStyle='#F2ECDE';ctx.fillText(str[i],x+i*cw,h/2);}
+if(p<1){ctx.fillStyle='rgba('+ACC.rgb+','+(1-p)*.9+')';
+ctx.fillRect(w/2-total/2,h/2+58,total*(1-p),3);}
+ctx.textAlign='left';}},
+{id:'wipe',sec:'readouts',num:'11',name:'Scan wipe',chip:'transition',h:400,
+desc:'Diagonal reveal with an orange scan edge. The one transition the cover gets; runs once per tap, then rests.',
+ctl:[{btn:'RUN',fn:s=>{s.p=0;}}],
+par:s=>s.p<0?'idle · tap RUN':'p '+s.p.toFixed(2),
+init(s){s.p=-1;},
+click(s){s.p=0;},
+draw(ctx,w,h,t,s,dt){ctx.fillStyle='#121110';ctx.fillRect(0,0,w,h);
+const lines=['01 OVERTURE','02 NINTH WAVE','03 HOLD','04 EBB','05 SOUND','06 RETURN'];
+ctx.font='400 24px "Space Mono",monospace';ctx.textBaseline='middle';
+lines.forEach((L,i)=>{ctx.fillStyle='#4A473F';ctx.fillText(L,64,84+i*44);});
+if(s.p>=0){s.p=Math.min(1,s.p+dt*1.1);
+const e=easeOutQuint(s.p);const edge=-80+e*(w+200);
+ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(edge,0);ctx.lineTo(edge-120,h);ctx.lineTo(0,h);ctx.closePath();ctx.clip();
+ctx.fillStyle='#1A1917';ctx.fillRect(0,0,w,h);
+lines.forEach((L,i)=>{ctx.fillStyle=i===2?ACC.hex:'#F2ECDE';ctx.fillText(L,64,84+i*44);});
+ctx.restore();
+const gr=ctx.createLinearGradient(edge,0,edge-120,h);
+gr.addColorStop(0,'rgba('+ACC.rgb+',.9)');gr.addColorStop(1,'rgba('+ACC.rgb+',0)');
+ctx.strokeStyle=gr;ctx.lineWidth=5;ctx.beginPath();
+ctx.moveTo(edge,0);ctx.lineTo(edge-120,h);ctx.stroke();
+if(s.p>=1&&t%3<1)s.p=-1;}}}
+,
+{id:'duotone',sec:'imgfx',num:'12',name:'Duotone',chip:'image',h:400,
+desc:'The Ink photo treatment: two inks, black to orange. Threshold sets where ground starts, gain sets how fast it climbs. Whites stay paper, never blown.',
+ctl:[{k:'lo',label:'THRESHOLD',min:.2,max:.9,step:.02,val:.45,fmt:v=>v.toFixed(2)},{k:'gain',label:'GAIN',min:.5,max:4,step:.05,val:2.6,fmt:v=>v.toFixed(1)}],
+par:s=>'lo '+s.lo.toFixed(2)+' · gain '+s.gain.toFixed(1)+' · inks #0A0A0A>#FF5C30',
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*1.6,y/80*1.6+31.7,t*.04,4);
+return inkRamp((n-s.lo)*s.gain);});}},
+{id:'halftone',sec:'imgfx',num:'13',name:'Halftone',chip:'image',h:400,
+desc:'Photo as a dot field, same dot system as the clock. Dot pitch follows luminance; nothing else. This is how Dot Matrix swallows an image.',
+ctl:[{k:'cell',label:'PITCH',min:5,max:16,step:1,val:9},{k:'gain',label:'GAIN',min:.5,max:3.5,step:.05,val:1,fmt:v=>v.toFixed(2)}],
+par:s=>'cell '+s.cell+'px · dots #FAFAFA on #0A0A0A',
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const c=s.cell;ctx.fillStyle='#FAFAFA';
+for(let y=c/2;y<h;y+=c)for(let x=c/2;x<w;x+=c){
+const n=fbm(x/640*2.2,y/400*2.2+41.3,t*.03,4);
+const v=clamp((n-.42)*1.9,0,1)*s.gain;
+const r=v*c*.55;
+if(r>.4){ctx.fillStyle=v>.8?ACC.hex:'#FAFAFA';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}}},
+{id:'ascii',sec:'imgfx',num:'14',name:'ASCII field',chip:'image',h:400,
+desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Aspect-corrected cells, a tone curve that spreads the midtones, ordered dithering so gradients never band. Ink on black; the top of the ramp carries the accent.',
+ctl:[{k:'cell',label:'DENSITY',min:8,max:20,step:1,val:12},{k:'gain',label:'GAIN',min:.5,max:4.5,step:.05,val:1,fmt:v=>v.toFixed(2)}],
+par:s=>'ramp " .:-=+*#%@" · cell '+s.cell+'px · gain '+s.gain.toFixed(2),
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const CH=' .:-=+*#%@';const LV=CH.length;const c=s.cell;
+const px=c*.66, py=c*.94;                    // aspect-corrected: Space Mono advance .6em
+ctx.font='400 '+c+'px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+const SHADE=[];for(let i=0;i<LV;i++){const k=i/(LV-1);
+SHADE.push('rgb('+Math.round(87+98*k)+','+Math.round(83+96*k)+','+Math.round(74+92*k)+')');}
+SHADE[LV-1]=ACC.hex;
+const BAY=[[0,2],[3,1]];
+let row=0;
+for(let y=py*.55;y<h;y+=py,row++){for(let x=px*.55;x<w;x+=px){
+let acc=0;
+for(let sy=-1;sy<=1;sy++)for(let sx=-1;sx<=1;sx++)
+acc+=fbm((x+sx*px*.3)/640*2.4,(y+sy*py*.3)/400*2.4+51.9,t*.02,4);
+let v=clamp((acc/9-.4)*2*s.gain,0,1);
+v=Math.pow(v,.85);
+v=clamp(v+(BAY[row&1][(Math.floor(x/px))&1]/4-.375)/LV*1.5,0,1);
+const idx=Math.min(LV-1,Math.floor(v*LV));
+ctx.fillStyle=SHADE[idx];
+ctx.fillText(CH[idx],x,y);}}
+ctx.textAlign='left';}},
+{id:'scanlines',sec:'imgfx',num:'15',name:'Scanlines',chip:'image',h:400,
+desc:'CRT roll over a duotone. Lines every N px, drifting slowly. Use at low contrast or the cover reads as a TikTok filter.',
+ctl:[{k:'gap',label:'SPACING',min:3,max:14,step:1,val:7},{k:'roll',label:'ROLL',min:0,max:30,step:1,val:12}],
+par:s=>'gap '+s.gap+'px · roll '+s.roll+'px/s',
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*1.8,y/80*1.8+61.1,t*.04,4);
+return inkRamp((n-.45)*2.4);});
+ctx.fillStyle='rgba(5,5,5,.55)';
+const off=(t*s.roll)%s.gap;
+for(let y=-s.gap+off;y<h;y+=s.gap)ctx.fillRect(0,y,w,Math.max(1,s.gap*.38));}},
+{id:'bloom',sec:'imgfx',num:'16',name:'Bloom pass',chip:'image',h:400,
+desc:'Soft glow on everything above the threshold. One blur pass in screen space, additive. This is the warm air over embers and heat words.',
+ctl:[{k:'glow',label:'GLOW',min:0,max:1,step:.05,val:.45,fmt:v=>v.toFixed(2)},{k:'radius',label:'RADIUS',min:2,max:24,step:1,val:10}],
+par:s=>'radius '+s.radius+'px · alpha '+s.glow.toFixed(2),
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
+const n=fbm(x/128*1.7,y/80*1.7+71.5,t*.05,4);
+const v=clamp((n-.52)*3,0,1);return inkRamp(v*1.4);});
+ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.glow;
+ctx.filter='blur('+s.radius+'px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);
+ctx.restore();ctx.filter='none';}}
+,
+{id:'goo',sec:'goo',num:'17',name:'Metaball goo',chip:'motion',h:400,
+desc:'The editor wheels in miniature: blobs necking and leaning toward the active one, which heats through pink, blue, yellow into a red core while the far blobs stay grey. Tap to move the heat.',
+ctl:[{k:'tension',label:'TENSION',min:.05,max:1,step:.05,val:.5,fmt:v=>v.toFixed(2)},{k:'heat',label:'HEAT',min:.2,max:1,step:.05,val:1,fmt:v=>v.toFixed(2)}],
+par:s=>'4 blobs · tension '+s.tension.toFixed(2)+' · heat '+s.heat.toFixed(2)+' · tap to move',
+init(s){s.act=1;s.t0=0;},
+click(s){s.act=(s.act+1)%4;s.t0=performance.now();},
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,160,100,(x,y)=>{
+const px=x/160*w,py=y/100*h;
+const now=performance.now();const k=clamp((now-s.t0)/450,0,1),e=1-Math.pow(1-k,3);
+const anchors=[[.22,.62],[.44,.44],[.66,.5],[.86,.6]];
+const A=anchors[s.act];
+let f=0;
+for(let i=0;i<4;i++){const a=anchors[i];
+let bx=a[0]*w,by=a[1]*h;
+const pull=(i===s.act?0:.12+s.tension*.4)*e;
+bx=bx+(A[0]*w-bx)*pull;by=by+(A[1]*h-by)*pull;
+const r=(i===s.act?74:60)*(1+(i===s.act?.2*e:0));
+const dx=px-bx,dy=py-by;
+f+=r*r/(dx*dx+dy*dy+1);}
+if(f<.55)return[26,25,22];
+const g=clamp((f-.55)*1.15,0,1)*s.heat;
+if(g<.2)return[42,40,36];
+if(g<.4)return[232,160,160];
+if(g<.62)return[111,168,220];
+if(g<.82)return[245,195,59];
+return[255,61,31];});}},
+{id:'wave',sec:'goo',num:'18',name:'Waveform',chip:'motion',h:400,
+desc:'Playback bars: thin strokes, orange up to the playhead, grey past it. Never filled blocks; the bar height carries the beat.',
+ctl:[{k:'speed',label:'SPEED',min:.2,max:3,step:.05,val:1.2,fmt:v=>v.toFixed(2)}],
+par:s=>'26 bars · speed '+s.speed.toFixed(2)+' · accent to playhead',
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const n=26,bw=w/(n*1.6),gap=bw*.6,play=12;
+for(let i=0;i<n;i++){
+const a=Math.abs(Math.sin(t*2.1*s.speed+i*.55));
+const b=.6+.4*Math.sin(t*.7*s.speed+i*1.3);
+const hh=(0.18+0.72*a*b)*(h*.5);
+const x=40+i*(bw+gap);const on=i<=play;
+ctx.strokeStyle=on?ACC.hex:'#3A3833';ctx.lineWidth=bw;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(x,h/2-hh);ctx.lineTo(x,h/2+hh);ctx.stroke();}}},
+{id:'spring',sec:'goo',num:'19',name:'Spring dot',chip:'motion',h:400,
+desc:'The one easing law: spring with settle. Tap anywhere and the dot throws itself there with overshoot, leaves a short trail, lands dead.',
+ctl:[{k:'tension',label:'TENSION',min:60,max:260,step:10,val:150}],
+par:s=>'k '+s.tension+' · ζ .55 · tap the canvas',
+init(s){s.x=.3;s.y=.5;s.vx=0;s.vy=0;s.trail=[];},
+click(s,nx,ny){s.tx=nx;s.ty=ny;},
+draw(ctx,w,h,t,s,dt){if(s.tx===undefined){s.tx=.62;s.ty=.42;}
+ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const k=s.tension,c=2*Math.sqrt(k)*.55;
+s.vx+=((s.tx-s.x)*k-s.vx*c)*dt;s.vy+=((s.ty-s.y)*k-s.vy*c)*dt;
+s.x+=s.vx*dt;s.y+=s.vy*dt;
+s.trail.push([s.x,s.y]);if(s.trail.length>10)s.trail.shift();
+s.trail.forEach((p,i)=>{ctx.globalAlpha=i/10*.25;
+ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.arc(p[0]*w,p[1]*h,9,0,7);ctx.fill();});
+ctx.globalAlpha=1;ctx.beginPath();ctx.arc(s.x*w,s.y*h,13,0,7);
+ctx.fillStyle=ACC.hex;ctx.fill();
+ctx.beginPath();ctx.arc(s.x*w,s.y*h,26,0,7);ctx.strokeStyle='rgba('+ACC.rgb+',.35)';ctx.stroke();}}
+,
+{id:'eco1',sec:'eco',num:'20',name:'Ink night face',chip:'ecosystem',h:704,
+desc:'A cover face assembled from atoms only: FBM ground, dot-matrix clock, battery dots, grain pass, dock pills. Nothing here is a mockup; every layer is a token above.',
+ctl:[],
+par:()=>'atoms: fbm + dotclock + grain',
+draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,110,121,(x,y)=>{
+const n=fbm(x/110*2.6,y/121*2.6+3.7,t*.05,3);
+const v=clamp((n-.5)*1.1,0,1)*.34;
+const dg=10+v*70;return[dg,dg*.92,dg*.8];});
+const vg=ctx.createRadialGradient(w/2,h*.45,40,w/2,h/2,h*.75);
+vg.addColorStop(0,'rgba(10,10,10,0)');vg.addColorStop(1,'rgba(10,10,10,.55)');
+ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+ctx.font='400 15px "Space Mono",monospace';ctx.textBaseline='alphabetic';
+ctx.fillStyle='#8A857B';ctx.fillText('THU 19.11',44,52);
+ctx.textAlign='right';ctx.fillText('11°',w-44,52);ctx.textAlign='left';
+const DG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001011001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
+const d=new Date();const str=((d.getHours()%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');
+const P=17,g=P*2.2;let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*P+g-P;tw-=g;
+let x=(w-tw)/2;const y0=h*.22;
+for(const ch of str){ctx.fillStyle=ch===':'?ACC.hex:'#F2ECDE';
+const m=DG[ch],cw=(ch===':'?2.4:4)*P;
+for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(m[r*3+c]==='1'){ctx.beginPath();ctx.arc(x+c*P+P/2,y0+r*P+P/2,P*.42,0,7);ctx.fill();}
+x+=cw+g;}
+ctx.fillStyle='#8A857B';ctx.font='400 13px "Space Mono",monospace';
+ctx.fillText('BATT',44,h*.44);let bx=110;
+for(let i=0;i<8;i++){ctx.fillStyle=i<4?ACC.hex:'#26241F';
+ctx.beginPath();ctx.arc(bx+i*20,h*.44-4,4.5,0,7);ctx.fill();bx+=8;}
+ctx.fillStyle='#57534A';ctx.fillText('DOCK 26U · LABELS 22U',44,h*.49);
+const dock=['ME','MAP','FIT','SET'];const dw=118,gap=14;
+dock.forEach((L,i)=>{const dx=44+i*(dw+gap),dy=h-150;
+ctx.fillStyle=i===0?ACC.hex:'#EFE9DC';
+ctx.beginPath();ctx.roundRect(dx,dy,dw,58,29);ctx.fill();
+ctx.fillStyle=i===0?'#0A0A0A':'#141210';
+ctx.font='400 15px "Space Mono",monospace';ctx.textAlign='center';
+ctx.fillText(L,dx+dw/2,dy+37);ctx.textAlign='left';});
+ctx.fillStyle='rgba(250,250,250,.05)';
+for(let i=0;i<70;i++)ctx.fillRect(Math.random()*w,Math.random()*h,1,1);}},
+{id:'eco2',sec:'eco',num:'21',name:'Now playing card',chip:'ecosystem',h:704,
+desc:'The media card from atoms: duotone album crop, marquee title, waveform with playhead, orange play. The card is the atoms; nothing is drawn bespoke.',
+ctl:[],
+par:()=>'atoms: duotone + marquee + waveform',
+draw(ctx,w,h,t,s){ctx.fillStyle='#131110';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
+this.field.blit(ctx,w,h,96,96,(x,y)=>{
+const n=fbm(x/96*2.2+83.1,y/96*2.2+3.3,t*.05,4);
+return inkRamp(clamp((n-.42)*2.4,0,1));});
+ctx.save();ctx.beginPath();ctx.roundRect(44,44,260,260,14);ctx.clip();
+ctx.drawImage(this.field.cache['96_96'].c,44,44,260,260);ctx.restore();
+ctx.font='400 13px "Space Mono",monospace';ctx.fillStyle='#8A857B';
+ctx.fillText('NOW PLAYING',330,74);
+ctx.font='600 30px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
+ctx.fillText('Ninth Wave',330,116);
+ctx.font='400 16px Inter,sans-serif';ctx.fillStyle='#8A857B';
+ctx.fillText('Hold',330,146);
+ctx.strokeStyle=ACC.hex;ctx.lineWidth=2;ctx.lineCap='round';
+for(let i=0;i<5;i++){const hh=6+i*5;
+ctx.beginPath();ctx.moveTo(334+i*9,196-hh/2);ctx.lineTo(334+i*9,196+hh/2);ctx.stroke();}
+ctx.font='400 13px "Space Mono",monospace';
+ctx.fillStyle='#8A857B';ctx.fillText('01:14',44,384);
+ctx.textAlign='right';ctx.fillText('03:20',w-44,384);ctx.textAlign='left';
+ctx.fillStyle='#26241F';ctx.beginPath();ctx.roundRect(44,370,w-88,3,2);ctx.fill();
+ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.roundRect(44,370,(w-88)*.38,3,2);ctx.fill();
+ctx.beginPath();ctx.arc(44+(w-88)*.38,371,6,0,7);ctx.fill();
+ctx.beginPath();ctx.arc(70,448,30,0,7);ctx.fillStyle='#3A3833';ctx.fill();
+ctx.fillStyle='#8A857B';
+ctx.beginPath();ctx.moveTo(62,436);ctx.lineTo(62,460);ctx.lineTo(80,448);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.arc(w-70,448,34,0,7);ctx.fillStyle=ACC.hex;ctx.fill();
+ctx.fillStyle='#0A0A0A';
+ctx.fillRect(w-80,436,6,24);ctx.fillRect(w-66,436,6,24);
+const n=26,bw=(w-88)/(n*1.6),gap=bw*.6;
+for(let i=0;i<n;i++){const a=Math.abs(Math.sin(t*2.1+i*.55));
+const b=.6+.4*Math.sin(t*.7+i*1.3);
+const hh=(0.18+0.72*a*b)*90;const x=44+i*(bw+gap);const on=i<=9;
+ctx.strokeStyle=on?ACC.hex:'#3A3833';ctx.lineWidth=bw;
+ctx.beginPath();ctx.moveTo(x,h-96-hh);ctx.lineTo(x,h-96+hh);ctx.stroke();}}},
+{id:'eco3',sec:'eco',num:'22',name:'Glance card',chip:'ecosystem',h:704,
+desc:'The night-glance card: halftone sun, tabular temp, NEXT readout. Every value here is a live atom pushed into a composition.',
+ctl:[],
+par:()=>'atoms: halftone + tabular numerals',
+draw(ctx,w,h,t,s){ctx.fillStyle='#0F0E0C';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
+ctx.fillStyle='#FAFAFA';
+const cx=150,cy=170,R=76,cell=15;
+for(let y=cy-R;y<=cy+R;y+=cell)for(let x=cx-R;x<=cx+R;x+=cell){
+const d=Math.hypot(x-cx,y-cy);if(d>R)continue;
+const v=clamp(1.15-d/R,0,1);
+const r=v*cell*.55;if(r>.4){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}
+ctx.font='700 92px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
+ctx.fillText('11°',270,150);
+ctx.font='400 15px "Space Mono",monospace';ctx.fillStyle='#8A857B';
+ctx.fillText('COVINGTON',274,186);
+ctx.strokeStyle='#26241F';ctx.beginPath();ctx.moveTo(44,300);ctx.lineTo(w-44,300);ctx.stroke();
+ctx.fillStyle='#8A857B';ctx.font='400 14px "Space Mono",monospace';
+ctx.fillText('REMINDERS',44,340);
+ctx.font='600 26px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
+ctx.fillText('Remember the sea.',44,380);
+ctx.font='400 13px "Space Mono",monospace';ctx.fillStyle='#57534A';
+ctx.fillText('pinned · 09:12',44,406);
+ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.roundRect(w-104,336,58,32,16);ctx.fill();
+ctx.fillStyle='#0A0A0A';ctx.beginPath();ctx.arc(w-88,352,8,0,7);ctx.fill();
+ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.arc(w-72,352,8,0,7);ctx.fill();
+ctx.strokeStyle='#26241F';ctx.beginPath();ctx.moveTo(44,470);ctx.lineTo(w-44,470);ctx.stroke();
+ctx.fillStyle='#F2ECDE';ctx.font='400 17px "Space Mono",monospace';
+ctx.fillText('NEXT > CLASS 6:00 PM',44,516);
+ctx.fillStyle='#57534A';ctx.fillText('02:14 / 03:20',44,548);
+ctx.fillStyle='#26241F';ctx.beginPath();ctx.roundRect(44,568,w-88,4,2);ctx.fill();
+ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.roundRect(44,568,(w-88)*.44,4,2);ctx.fill();
+ctx.fillStyle='#57534A';ctx.font='400 12px "Space Mono",monospace';
+ctx.fillText('BATT ●●●●○○○○',44,h-70);
+ctx.textAlign='right';ctx.fillText('THU 19.11.2026',w-44,h-70);ctx.textAlign='left';}}
+);
+/* ── Bencho sounds ── synthesised with the Web Audio API, ported from bencho.dev/sounds (MIT) */
+let ACX=null;
+function play(notes){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();
+const t0=ACX.currentTime+.005;notes.forEach(n=>{const at=t0+(n.at||0)/1000,end=at+n.ms/1000,vol=n.gain||.05;
+const g=ACX.createGain();g.connect(ACX.destination);
+if(n.atk){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+n.atk/1000);}else g.gain.setValueAtTime(vol,at);
+g.gain.exponentialRampToValueAtTime(.0001,end);
+if(n.noise){const len=Math.ceil(ACX.sampleRate*n.ms/1000),buf=ACX.createBuffer(1,len,ACX.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+const src=ACX.createBufferSource();src.buffer=buf;const f=ACX.createBiquadFilter();f.type=n.noise;f.frequency.value=n.hz;if(n.q)f.Q.value=n.q;
+src.connect(f);f.connect(g);src.start(at);src.stop(end);}
+else{const o=ACX.createOscillator();o.type=n.wave||'sine';o.frequency.setValueAtTime(n.hz,at);
+if(n.to)o.frequency.exponentialRampToValueAtTime(n.to,at+(n.glide||n.ms)/1000);
+const f=ACX.createBiquadFilter();f.type='lowpass';f.frequency.value=n.cut||12000;
+o.connect(f);f.connect(g);o.start(at);o.stop(end);}});}catch(e){}}
+const TICK=[{hz:196,to:130,ms:150,gain:.07,wave:'sine',cut:900}];
+const GLINT=[{hz:2270,to:2080,ms:30,gain:.04,atk:1,glide:10},{hz:3370,to:3100,ms:26,gain:.032,atk:1},{hz:4200,ms:18,gain:.04,noise:'bandpass',q:1.2,atk:1},{hz:520,to:420,ms:30,gain:.0096,atk:1}];
+ATOMS.push(
+{id:'like',sec:'bencho',num:'23',name:'Like burst',chip:'bencho',h:280,
+desc:'Bencho Like, rebuilt on these tokens: the disc blooms where the heart was, hollows into a ring, seven pairs of dots burst off it and the count rolls one place at a time. Tap the heart.',
+par:s=>(s.liked?'liked · ':'')+'count '+s.count.toLocaleString('en-US')+' · wheel 420ms',
+init(s){s.liked=0;s.count=1284;s.prev=1284;s.t0=-1e9;},
+click(s){s.prev=s.count;s.liked=s.liked?0:1;s.count+=s.liked?1:-1;s.t0=performance.now();play(s.liked?GLINT:TICK);},
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const now=performance.now();const e=clamp((now-s.t0)/420,0,1);
+const cx=w/2,cy=h/2-16,sz=44;
+if(s.liked===1&&s.t0>0){
+ctx.globalAlpha=(1-e)*.9;ctx.strokeStyle=ACC.hex;ctx.lineWidth=3-2*e;
+ctx.beginPath();ctx.arc(cx,cy,sz*.75+40*e,0,7);ctx.stroke();ctx.globalAlpha=1;
+const dist=44+96*(1-Math.pow(1-e,3));
+for(let i=0;i<7;i++){const base=i*Math.PI*2/7-Math.PI/2;
+for(let p=0;p<2;p++){const a=base+(p?.17:-.17);
+const dx=Math.cos(a)*dist,dy=Math.sin(a)*dist;
+ctx.globalAlpha=1-e;ctx.fillStyle=p?ACC.hex:'#F2ECDE';
+ctx.beginPath();ctx.arc(cx+dx,cy+dy,3.4*(1-e*.5),0,7);ctx.fill();}}
+ctx.globalAlpha=1;}
+const back=1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2);
+const sc=s.liked?back:1-.18*(1-e)*(s.t0>0?1:0);
+ctx.save();ctx.translate(cx,cy);ctx.scale(sc,sc);
+ctx.beginPath();ctx.moveTo(0,sz*.36);
+ctx.bezierCurveTo(sz*.58,-sz*.04,sz*.36,-sz*.46,0,-sz*.16);
+ctx.bezierCurveTo(-sz*.36,-sz*.46,-sz*.58,-sz*.04,0,sz*.36);
+if(s.liked){ctx.fillStyle=ACC.hex;ctx.fill();}
+else{ctx.strokeStyle='#F2ECDE';ctx.lineWidth=3;ctx.stroke();}
+ctx.restore();
+const fmtN=n=>n.toLocaleString('en-US');
+const A=fmtN(s.prev).split(''),B=fmtN(s.count).split('');const up=s.count>s.prev;
+ctx.font='700 30px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+const cw=ctx.measureText('0').width+2,H=34,cy2=h/2+64;
+if(A.length!==B.length){s.prev=s.count;}
+const total=B.length*cw;let x=cx-total/2+cw/2;
+for(let i=0;i<B.length;i++){
+if(A[i]===B[i]){ctx.fillStyle='#F2ECDE';ctx.fillText(B[i],x,cy2);}
+else{const place=B.length-1-i;const e2=clamp((now-s.t0-place*40)/420,0,1);
+ctx.save();ctx.beginPath();ctx.rect(x-cw/2-1,cy2-H/2-3,cw+2,H+6);ctx.clip();
+const off=(1-Math.pow(1-e2,3))*H;ctx.fillStyle='#F2ECDE';
+if(up){ctx.fillText(B[i],x,cy2-H/2+off);ctx.globalAlpha=1-e2;ctx.fillText(A[i],x,cy2+H/2+off);}
+else{ctx.fillText(B[i],x,cy2+H/2-off);ctx.globalAlpha=1-e2;ctx.fillText(A[i],x,cy2-H/2-off);}
+ctx.globalAlpha=1;ctx.restore();}
+x+=cw;}
+ctx.textAlign='left';}},
+{id:'dball',sec:'bencho',num:'24',name:'Drag ball',chip:'bencho',h:280,
+desc:'Bencho Drag ball: the ball is pinned to your finger with no lag at all, a straggler chases a beat behind, and the goo between them stretches into a tail. Let go and it springs home.',
+par:s=>s.drag?'dragging · goo move':'idle · drag the ball',
+init(s){s.x=.5;s.y=.5;s.sx=.5;s.sy=.5;s.drag=0;},
+bind(a){const cv=a.cv,st=a.state;cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+st.drag=1;st.x=clamp((e.clientX-r.left)/r.width,.08,.92);st.y=clamp((e.clientY-r.top)/r.height,.14,.86);
+try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(!st.drag)return;const r=cv.getBoundingClientRect();
+st.x=clamp((e.clientX-r.left)/r.width,.08,.92);st.y=clamp((e.clientY-r.top)/r.height,.14,.86);});
+const up=()=>{if(st.drag){st.drag=0;play(TICK);}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);},
+draw(ctx,w,h,t,s,dt){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+if(!s.drag){const k=1-Math.exp(-dt*7);s.x+=(.5-s.x)*k;s.y+=(.5-s.y)*k;}
+const c=1-Math.exp(-dt*10);s.sx+=(s.x-s.sx)*c;s.sy+=(s.y-s.sy)*c;
+const A=ACC.rgb.split(',').map(Number);
+this.field.blit(ctx,w,h,160,70,(x,y)=>{const px=x/160*w,py=y/70*h;
+const r1=s.drag?40:34,r2=28;let f=0;
+const d1x=px-s.x*w,d1y=py-s.y*h;f+=r1*r1/(d1x*d1x+d1y*d1y+1);
+const d2x=px-s.sx*w,d2y=py-s.sy*h;f+=r2*r2/(d2x*d2x+d2y*d2y+1);
+if(f<.55)return[26,25,22];
+const g=clamp((f-.55)*1.15,0,1);
+if(g<.45)return[242,236,222];
+return s.drag?[A[0],A[1],A[2]]:[242,236,222];});}},
+{id:'slide',sec:'bencho',num:'25',name:'Slide to confirm',chip:'bencho',h:280,
+desc:'Bencho Slide confirm: the knob drags the whole track, a short release springs back, and past the mark the track fills, ticks and resets.',
+par:s=>s.done?'confirmed · tick · resets':'drag the knob past the mark',
+init(s){s.k=0;s.done=0;s.t0=-1e9;s.k0=0;s.spring=0;s.drag=0;},
+bind(a){const cv=a.cv,st=a.state;cv.style.touchAction='none';
+const geom=r=>{const w=cv.width,h=cv.height;const tw=w-140,th=64,tx=70,ty=h/2-32,K=tw-56;
+return{tw,th,tx,ty,K,kx:tx+st.k*K,ky:ty+th/2};};
+cv.addEventListener('pointerdown',e=>{if(st.done)return;const r=cv.getBoundingClientRect(),g=geom(r);
+const px=e.clientX-r.left,py=e.clientY-r.top;
+if(Math.hypot(px-g.kx,py-g.ky)<34){st.drag=1;st.off=px-g.kx;try{cv.setPointerCapture(e.pointerId);}catch(err){}}});
+cv.addEventListener('pointermove',e=>{if(!st.drag)return;const r=cv.getBoundingClientRect(),g=geom(r);
+st.k=clamp((e.clientX-r.left-st.off-g.tx)/g.K,0,1);st.spring=0;});
+const up=()=>{if(!st.drag)return;st.drag=0;
+if(st.k>=.92){st.done=1;st.t0=performance.now();st.spring=0;play(TICK);}
+else{st.k0=st.k;st.t0=performance.now();st.spring=1;}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);},
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const now=performance.now();
+if(s.done&&now-s.t0>900){s.done=0;s.k=0;s.spring=0;}
+if(s.spring&&!s.drag){const e=clamp((now-s.t0)/300,0,1);s.k=s.k0*Math.pow(1-e,5);if(e>=1){s.spring=0;s.k=0;}}
+const tw=w-140,th=64,tx=70,ty=h/2-32,K=tw-56,kx=tx+s.k*K,ky=ty+th/2;
+ctx.beginPath();ctx.roundRect(tx,ty,tw,th,32);
+if(s.done){const e=clamp((now-s.t0)/240,0,1);
+ctx.fillStyle=ACC.hex;ctx.globalAlpha=.25+.75*e;ctx.fill();ctx.globalAlpha=1;}
+else{ctx.fillStyle='#131311';ctx.fill();ctx.strokeStyle='#26241F';ctx.lineWidth=2;ctx.stroke();}
+ctx.font='700 11px "Space Mono",monospace';ctx.textBaseline='middle';
+if(!s.done){ctx.fillStyle='#8A857B';ctx.globalAlpha=1-s.k*1.4;
+ctx.textAlign='center';ctx.fillText('S L I D E   T O   C O N F I R M',tx+tw/2+22,ky);ctx.globalAlpha=1;ctx.textAlign='left';}
+ctx.beginPath();ctx.arc(kx,ky,26,0,7);
+ctx.fillStyle=s.done?ACC.hex:'#F2ECDE';ctx.fill();
+ctx.strokeStyle='#0A0A0A';ctx.lineWidth=3.4;ctx.lineCap='round';ctx.lineJoin='round';
+if(s.done){ctx.beginPath();ctx.moveTo(kx-9,ky);ctx.lineTo(kx-2,ky+8);ctx.lineTo(kx+10,ky-7);ctx.stroke();}
+else{ctx.beginPath();ctx.moveTo(kx-6,ky-8);ctx.lineTo(kx+4,ky);ctx.lineTo(kx-6,ky+8);ctx.stroke();}}}
+);
+ATOMS.forEach(addAtom);
 </script>
 </body>
 </html>
