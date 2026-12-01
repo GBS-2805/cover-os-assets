@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover OS · asset pack v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A; --panel:#131311; --frame:#26241F; --ink:#F2ECDE; --dim:#8A857B; --accent:#FF5C30;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;padding:52px 22px 90px}
+.mono{font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+.top,.foot,main{max-width:1180px;margin-left:auto;margin-right:auto}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;
+  color:var(--accent);border:1px solid var(--frame);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;font-weight:600;margin:16px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--dim);font-size:15px;line-height:1.6;max-width:600px;margin:0 0 20px}
+.spec{font-size:10.5px;letter-spacing:.08em;color:var(--dim);border-top:1px solid var(--frame);
+  padding-top:14px;line-height:1.9}
+section{margin:0 0 76px}
+.sechead{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--frame);
+  padding-top:16px;margin:0 0 24px}
+.sechead .no{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.14em}
+.sechead h2{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0}
+.sechead .sub{color:var(--dim);font-size:12.5px;margin-left:auto;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--frame);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column}
+.preview{padding:20px;display:flex;align-items:center;justify-content:center;background:#0D0D0C;min-height:120px}
+.cardinfo{padding:15px 17px 17px;border-top:1px solid var(--frame)}
+.namerow{display:flex;align-items:baseline;gap:10px}
+.name{font-weight:600;font-size:14.5px}
+.cat{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);margin-left:auto}
+.use{color:var(--dim);font-size:12.5px;line-height:1.5;margin:6px 0 0}
+.dots{display:flex;gap:7px;margin:12px 0 10px}
+.dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{font-family:'Space Mono',monospace;font-size:10px;border:1px solid var(--frame);color:var(--dim);
+  padding:4px 9px;border-radius:999px;letter-spacing:.06em}
+.btn{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;border:1px solid var(--frame);
+  background:transparent;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;
+  transition:border-color .15s,color .15s;align-self:flex-start}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{border-color:var(--accent);color:var(--accent)}
+.covershell{width:100%;max-width:296px;aspect-ratio:948/1048;border-radius:24px;position:relative;
+  overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 50px rgba(0,0,0,.5)}
+
+/* ===== theme: ink ===== */
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px}
+.cv-ink{background:#121212;color:#ECEAE2}
+.cv-head{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:.12em;opacity:.85}
+.cv-ink .clockrow{display:flex;align-items:flex-start;justify-content:space-between;margin-top:10px}
+.cv-ink .clock{font-size:58px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.ringwrap{width:74px;height:74px;position:relative;flex:none}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-size:13px}
+.cv-ink .duo{flex:1;margin-top:14px;border-radius:14px;overflow:hidden;min-height:60px}
+.cv-ink .duo canvas{width:100%;height:100%;display:block}
+.cv-dock{display:flex;gap:8px;margin-top:14px}
+.cv-dock span{flex:1;background:#ECEAE2;color:#121212;border-radius:999px;text-align:center;
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.1em;padding:7px 0}
+
+/* ===== theme: aura ===== */
+.cv-aura{background:
+  radial-gradient(46% 26% at 70% 8%, rgba(201,184,232,.85), transparent 70%),
+  radial-gradient(52% 30% at 18% 26%, rgba(242,169,184,.75), transparent 72%),
+  radial-gradient(60% 38% at 58% 52%, rgba(246,195,154,.8), transparent 74%),
+  #F2EFE9;color:#17161A}
+.cv-aura .cv-head{opacity:.75;color:#17161A}
+.cv-aura .dotword{margin:10px 0 0;height:74px}
+.cv-aura .dotword canvas{width:100%;height:100%;display:block}
+.acard{background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 5px 14px rgba(23,22,26,.08)}
+.acard .lbl{font-size:9.5px;color:#8B877E}
+.acard .big{font-size:14px;font-weight:600;color:#17161A;margin-top:2px}
+.toggle{width:38px;height:22px;border-radius:999px;background:#17161A;position:relative;cursor:pointer;
+  flex:none;transition:background .2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;
+  background:#FF4D14;transition:transform .2s}
+.toggle.off{background:#C9C4BA}
+.toggle.off::after{transform:translateX(16px);background:#fff}
+.remind{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.stepsrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px}
+.stepsrow .big{font-size:15px;font-weight:600}
+.ticks{margin-top:5px;height:11px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,#17161A 0 2px,transparent 2px 8px)}
+.aurafoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:11px}
+.aurafoot svg{width:15px;height:15px;stroke:#17161A;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lens{width:34px;height:34px;border-radius:50%;background:#141414;position:relative;flex:none}
+.lens::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#23222A}
+.music{display:flex;align-items:center;gap:10px;margin-top:10px;background:#141414;border-radius:999px;
+  padding:9px 11px;color:#F5F2EA}
+.music .ml{flex:1;min-width:0}
+.music .ml .lbl{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.14em;color:#8A857B}
+.music .ml .big{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playbtn{width:30px;height:30px;border-radius:50%;background:#FF4D14;flex:none;display:flex;
+  align-items:center;justify-content:center;cursor:pointer}
+.playbtn svg{width:12px;height:12px;fill:#141414}
+
+/* ===== theme: tonal ===== */
+.cv-tonal{background:#26231D;color:#F0E9DC}
+.tcard{background:#37332A;border-radius:18px;padding:12px 14px}
+.tcard .clock{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.tcard .sub{font-size:9.5px;color:#A79E8C;margin-top:3px}
+.trow{display:flex;gap:8px;margin-top:8px}
+.tweather{flex:1.1;background:#C4D5A3;color:#2B3320;border-radius:18px;padding:12px 14px}
+.tweather .sun{font-size:16px}
+.tweather .t{font-size:26px;font-weight:600;margin-top:2px}
+.tweather .s{font-family:'Space Mono',monospace;font-size:8px;margin-top:6px;opacity:.75}
+.tnp{flex:1.4;background:#37332A;border-radius:18px;padding:10px 12px;display:flex;gap:9px}
+.alb{width:34px;height:34px;border-radius:9px;flex:none;
+  background:radial-gradient(80% 80% at 30% 25%, #F2D98A, #C77A3B 60%, #6B3A1F)}
+.tnp .tl{flex:1;min-width:0}
+.tnp .lbl{font-size:8px;color:#A79E8C}
+.tnp .big{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnp .art{font-size:9px;color:#A79E8C}
+.tbar{height:3px;border-radius:99px;background:#57503F;margin-top:8px;position:relative}
+.tbar i{position:absolute;inset:0 45% 0 0;background:#F0BFAE;border-radius:99px}
+.ticons{display:flex;gap:8px;margin-top:10px}
+.ticons .sq{flex:1;aspect-ratio:1;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.ticons svg{width:15px;height:15px;stroke:#26231D;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== theme: dot matrix ===== */
+.cv-dot{background:#0A0A0A;color:#FAFAFA}
+.cv-dot .dotclock{height:92px;margin-top:10px}
+.cv-dot .dotclock canvas{width:100%;height:100%;display:block}
+.cv-dot .row{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;
+  font-size:8.5px;letter-spacing:.12em;color:#8C8C8C;border-bottom:1px solid #232323;padding:9px 0 10px}
+.rem{display:flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:9.5px;
+  letter-spacing:.12em;font-weight:700;margin-top:11px}
+.rem i{width:7px;height:7px;border-radius:50%;background:#FF3B30;flex:none}
+.rem .pin{font-weight:400;color:#6E6E6E;letter-spacing:.08em;margin-left:auto;font-size:8px}
+.dotpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dotpills span{border:1px solid #3A3A3A;border-radius:999px;padding:6px 11px;font-family:'Space Mono',
+  monospace;font-size:8px;letter-spacing:.12em;color:#B4B4B4}
+.dotpills span.on{border-color:#FF3B30;color:#FF3B30}
+.batt{display:flex;align-items:center;gap:6px;margin-top:11px;font-family:'Space Mono',monospace;
+  font-size:8px;letter-spacing:.14em;color:#8C8C8C}
+.batt i{width:9px;height:9px;border-radius:50%;background:#FAFAFA}
+.batt i.o{background:#3A3A3A}
+
+/* ===== fills ===== */
+.meshwrap{width:100%}
+.meshwrap canvas{width:100%;height:190px;display:block;border-radius:12px}
+.sliders{margin-top:14px}
+.slrow{display:flex;align-items:center;gap:12px;margin-top:9px}
+.slrow label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--dim);width:74px;flex:none}
+.slrow .val{font-family:'Space Mono',monospace;font-size:10px;width:34px;text-align:right;flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;border-radius:2px;
+  background:#2E2C27;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#ECEAE2;border:none;cursor:grab}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ECEAE2;border:none;cursor:grab}
+.swatches{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:1px solid rgba(255,255,255,.18);
+  position:relative;flex:none}
+.sw.sel::after{content:"";position:absolute;inset:-5px;border:1px solid var(--accent);border-radius:50%}
+.gbar{height:56px;border-radius:12px}
+.tilerow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
+.tile canvas{width:100%;height:96px;display:block}
+.tile .tn{position:absolute;left:8px;bottom:6px;font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:.14em;color:#F2ECDE;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tilehint{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--dim);letter-spacing:.1em;margin-top:10px}
+
+/* ===== type ===== */
+.typebig{font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.typedate{font-size:14px;color:var(--dim);margin-top:6px}
+.typemono{font-family:'Space Mono',monospace;font-size:13px;line-height:2;letter-spacing:.08em;margin-top:14px}
+
+/* ===== icons ===== */
+.icongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.iceil{background:#0D0D0C;border:1px solid var(--frame);border-radius:12px;aspect-ratio:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  transition:border-color .15s}
+.iceil:hover{border-color:#3A362C}
+.iceil svg{width:24px;height:24px;stroke:#F2ECDE;stroke-width:1.5;fill:none;stroke-linecap:round;
+  stroke-linejoin:round;transition:stroke .15s}
+.iceil.act svg{stroke:var(--accent)}
+.iceil.act{border-color:var(--accent)}
+.iceil .lb{font-family:'Space Mono',monospace;font-size:7.5px;letter-spacing:.18em;color:var(--dim)}
+
+/* ===== photo treatment ===== */
+.photowrap{width:100%}
+.photowrap canvas{width:100%;height:150px;display:block;border-radius:12px}
+.photorow{display:flex;gap:10px;margin-top:12px;align-items:center}
+.treatment-note{color:var(--dim);font-size:12.5px;line-height:1.55;margin:10px 0 0}
+
+.wide{grid-column:1/-1}
+.foot{color:#57534A;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
+  border-top:1px solid var(--frame);padding-top:18px;line-height:2}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="tag">COVER OS</span>
+  <h1>Asset pack <em>v1</em></h1>
+  <p class="lead">Art direction and tokens for the Z Flip 7 cover editor: four themes, live fill presets,
+    type, icons and photo treatments. Built to hand freebuff buildable tokens, not code.</p>
+  <div class="spec mono">CANVAS 948 × 1048 · GRID 6 × 6 · CELL 134 × 116 · GAP 14 · SAFE MARGIN 36 ·
+    CAMERA KEEPOUT x&gt;500 y&gt;815 · DOCK BOTTOM-LEFT 4 SLOTS</div>
+</header>
+
+<main>
+
+<section>
+  <div class="sechead"><span class="no">01</span><h2>Themes</h2>
+    <div class="sub">each card is a live face at 948:1048 · copy the tokens</div></div>
+  <div class="grid" id="themegrid">
+
+    <div class="card">
+      <div class="preview"><div class="covershell cv-ink-shell"><div class="cv cv-ink">
+        <div class="cv-head"><span>THU 19.11</span><span>11°</span></div>
+        <div class="clockrow"><div class="clock">4:17</div>
+          <div class="ringwrap"><svg viewBox="0 0 74 74">
+            <circle cx="37" cy="37" r="31" stroke="#2A2A28" stroke-width="5" fill="none"/>
+            <circle cx="37" cy="37" r="31" stroke="#FF5C30" stroke-width="5" fill="none"
+              stroke-dasharray="152 195" stroke-linecap="round"/></svg>
+            <span class="rv">78</span></div></div>
+        <div class="duo"><canvas id="duoMini" width="264" height="120"></canvas></div>
+        <div class="cv-dock"><span>ME</span><span>MAP</span><span>FIT</span><span>SET</span></div>
+      </div></div></div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Ink</span><span class="cat">default</span></div>
+        <p class="use">The house theme. Black ground, paper pieces, orange only where something is on.</p>
+        <div class="dots" data-dots="#121212,#ECEAE2,#FF5C30,#2A2A28"></div>
+        <div class="chips"><span class="chip">INTER · TEXT</span><span class="chip">SPACE MONO · LABELS</span>
+          <span class="chip">R 8/14/36/999</span><span class="chip">PHOTO DUOTONE</span></div>
+        <button class="btn" data-copy="ink">COPY TOKENS</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview"><div class="covershell"><div class="cv cv-aura">
+        <div class="cv-head"><span>FRI 20 NOV</span><span>COVINGTON</span></div>
+        <div class="dotword"><canvas id="auraWord" width="264" height="88"></canvas></div>
+        <div class="acard remind">
+          <div><div class="lbl">Reminder</div><div class="big">Remember the sea.</div></div>
+          <div class="toggle" id="auraToggle"></div>
+        </div>
+        <div class="acard stepsrow">
+          <div><div class="lbl">Steps</div><div class="big">6,204</div></div>
+          <div class="lbl" style="font-family:'Space Mono',monospace">OF 8K</div>
+        </div>
+        <div class="ticks"></div>
+        <div class="music">
+          <div class="ml"><div class="lbl">NOW PLAYING</div><div class="big">Ninth Wave — Hold</div></div>
+          <div class="playbtn" id="auraPlay"><svg viewBox="0 0 12 12" id="auraPlayGlyph"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg></div>
+        </div>
+        <div class="aurafoot">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 21c3.5-4 6-6.8 6-10a6 6 0 1 0-12 0c0 3.2 2.5 6 6 10z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M9 18V6l8-2v12"/></svg>
+          <div style="display:flex;gap:8px;margin-left:auto"><div class="lens"></div><div class="lens"></div></div>
+        </div>
+      </div></div></div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Aura</span><span class="cat">morning face</span></div>
+        <p class="use">Paper ground with a slow pastel bloom, white cards, ink type. From your v1_aura render.</p>
+        <div class="dots" data-dots="#F2EFE9,#C9B8E8,#F2A9B8,#F6C39A,#FF4D14,#17161A"></div>
+        <div class="chips"><span class="chip">BLOOM MESH BG</span><span class="chip">DOT-MATRIX ART</span>
+          <span class="chip">WHITE CARDS</span><span class="chip">ORANGE = ON</span></div>
+        <button class="btn" data-copy="aura">COPY TOKENS</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview"><div class="covershell"><div class="cv cv-tonal">
+        <div class="tcard"><div class="clock">4:17</div>
+          <div class="sub">Thursday, 19 November</div></div>
+        <div class="trow">
+          <div class="tweather"><div class="sun">☀</div><div class="t">11°</div>
+            <div class="s">COVINGTON</div></div>
+          <div class="tnp"><div class="alb"></div>
+            <div class="tl"><div class="lbl">Now playing</div><div class="big">Ocean Eyes</div>
+              <div class="art">Billie Eilish</div><div class="tbar"><i></i></div></div></div>
+        </div>
+        <div class="ticons">
+          <div class="sq" style="background:#EFC7C7"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/></svg></div>
+          <div class="sq" style="background:#C4D5A3"><svg viewBox="0 0 24 24"><path d="M12 21c3.5-4 6-6.8 6-10a6 6 0 1 0-12 0c0 3.2 2.5 6 6 10z"/><circle cx="12" cy="11" r="2"/></svg></div>
+          <div class="sq" style="background:#B9C7E0"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
+          <div class="sq" style="background:#EFE3B0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></div>
+        </div>
+      </div></div></div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Tonal</span><span class="cat">main screen</span></div>
+        <p class="use">Material You in earth tones: olive ground, one pastel per widget family. From n4_tonal.</p>
+        <div class="dots" data-dots="#26231D,#37332A,#F0E9DC,#C4D5A3,#EFC7C7,#EFE3B0,#B9C7E0"></div>
+        <div class="chips"><span class="chip">RAISED CARDS</span><span class="chip">PASTEL FAMILY</span>
+          <span class="chip">INTER 600</span></div>
+        <button class="btn" data-copy="tonal">COPY TOKENS</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview"><div class="covershell"><div class="cv cv-dot">
+        <div class="dotclock"><canvas id="dotClock" width="264" height="92"></canvas></div>
+        <div class="row"><span>THU 19.11.2026</span><span>11°C CLOUDY</span></div>
+        <div class="rem"><i></i>REMEMBER THE SEA.<span class="pin">pinned · 09:12</span></div>
+        <div class="dotpills"><span>ME</span><span>MAP</span><span>FIT</span><span>TIPS</span>
+          <span class="on">TUNE</span><span>CAM</span><span>NOTE</span><span>SET</span></div>
+        <div class="batt"><span>BATT</span><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+        <div class="row" style="border-bottom:0;padding-top:10px"><span>NEXT &gt; CLASS 6:00 PM</span><span style="color:#FAFAFA">02:14 / 03:20</span></div>
+      </div></div></div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Dot Matrix</span><span class="cat">night glance</span></div>
+        <p class="use">Halftone everything: the clock is dots, mono type only, one red accent. From m3_dotmatrix.</p>
+        <div class="dots" data-dots="#0A0A0A,#FAFAFA,#2E2E2E,#3A3A3A,#FF3B30"></div>
+        <div class="chips"><span class="chip">SPACE MONO ONLY</span><span class="chip">OUTLINED PILLS</span>
+          <span class="chip">RED = ACTIVE</span></div>
+        <button class="btn" data-copy="dotmatrix">COPY TOKENS</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="no">02</span><h2>Fills</h2>
+    <div class="sub">solid · gradient · mesh · noise · image — every fill works on any piece</div></div>
+  <div class="grid">
+
+    <div class="card wide">
+      <div class="preview" style="display:block">
+        <div class="meshwrap">
+          <canvas id="meshCanvas" width="1100" height="380"></canvas>
+          <div class="swatches" id="meshSwatches"></div>
+          <div class="sliders">
+            <div class="slrow"><label>SOFTNESS</label><input type="range" id="mSoft" min="0" max="100" value="62"><span class="val" id="mSoftV">62</span></div>
+            <div class="slrow"><label>GRAIN</label><input type="range" id="mGrain" min="0" max="100" value="25"><span class="val" id="mGrainV">25</span></div>
+            <div class="slrow"><label>DRIFT</label><input type="range" id="mDrift" min="0" max="100" value="30"><span class="val" id="mDriftV">30</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Mesh composer</span><span class="cat">2–4 points · live</span></div>
+        <p class="use">Matches the editor's Style tab: drag Softness, Grain and Drift, pick a preset.
+          Drift is the slow animated movement, nothing tacky.</p>
+        <button class="btn" data-copy="meshState">COPY MESH STATE</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview" style="display:block">
+        <div class="gbar" style="background:linear-gradient(90deg,#121212 0%,#FF5C30 70%,#FFB38A 100%)"></div>
+        <div class="gbar" style="margin-top:10px;background:radial-gradient(90% 130% at 30% 20%,#FF5C30 0%,#7A2E16 55%,#121212 100%)"></div>
+        <div class="gbar" style="margin-top:10px;background:conic-gradient(from 210deg at 50% 50%,#121212,#FF5C30,#121212)"></div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Gradient</span><span class="cat">linear · radial · sweep</span></div>
+        <p class="use">Three grounds shown in Ink tokens. Angle and grain stay editable in the editor.</p>
+        <div class="dots" data-dots="#121212,#FF5C30,#FFB38A,#7A2E16"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="preview" style="display:block">
+        <div class="tilerow">
+          <div class="tile"><canvas id="noiseFbm" width="300" height="192"></canvas><span class="tn">FBM</span></div>
+          <div class="tile"><canvas id="noiseTurb" width="300" height="192"></canvas><span class="tn">TURBULENCE</span></div>
+          <div class="tile"><canvas id="noiseDents" width="300" height="192"></canvas><span class="tn">DENTS</span></div>
+          <div class="tile"><canvas id="noiseMod" width="300" height="192"></canvas><span class="tn">MOD</span></div>
+        </div>
+        <div class="tilehint">TAP A TILE TO REROLL · SCALE AND CONTRAST LIVE IN THE EDITOR</div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Noise</span><span class="cat">shader tiles</span></div>
+        <p class="use">Four animated shader grounds, here as stills. In the editor they run as AGSL at 120 Hz.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="no">03</span><h2>Type</h2>
+    <div class="sub">one display family, one label family, nothing else</div></div>
+  <div class="grid">
+    <div class="card">
+      <div class="preview" style="display:block;background:#121212">
+        <div style="color:#ECEAE2">
+          <div class="typebig">4:17</div>
+          <div class="typedate">Thursday, 19 November</div>
+          <div class="typemono">THU 19.11.2026<br>STEPS 6,204 OF 8K<br>DOCK 26U · LABELS 22U</div>
+        </div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Specimens</span><span class="cat">inter + space mono</span></div>
+        <p class="use">Inter carries values and dates. Space Mono carries small caps labels, docks and readouts.
+          Tabular figures on everywhere numbers tick.</p>
+        <div class="chips"><span class="chip">INTER 400/500/600</span><span class="chip">SPACE MONO 400/700</span>
+          <span class="chip">TABULAR NUMERALS</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="preview" style="display:block;background:#0A0A0A">
+        <div style="color:#FAFAFA;display:flex;flex-direction:column;gap:10px;width:100%">
+          <div class="mono" style="font-size:15px;letter-spacing:.1em">4:17</div>
+          <div class="mono" style="font-size:12px;letter-spacing:.14em;color:#8C8C8C">THU 19.11.2026</div>
+          <div class="mono" style="font-size:12px;letter-spacing:.14em;color:#8C8C8C">BATT ●●●●○○○○</div>
+          <div class="mono" style="font-size:12px;letter-spacing:.14em">REMEMBER THE SEA.</div>
+          <div class="mono" style="font-size:10px;letter-spacing:.18em;color:#FF3B30">NOW PLAYING</div>
+        </div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Mono-only faces</span><span class="cat">dot matrix rule</span></div>
+        <p class="use">In Dot Matrix everything is Space Mono, uppercase, wide tracking. Values keep their
+          punctuation dots; labels dim to #8C8C8C; the one accent color is reserved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="no">04</span><h2>Icons</h2>
+    <div class="sub">hairline 1.5 stroke · 24 grid · tap to flip the accent</div></div>
+  <div class="grid">
+    <div class="card wide">
+      <div class="preview">
+        <div class="icongrid" id="icongrid"></div>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Dock set</span><span class="cat">12 icons · currentcolor</span></div>
+        <p class="use">Drawn to read at a glance at 44 px on the cover. One stroke weight, no fills except
+          where a state is on: the orange fill marks active, never decoration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="no">05</span><h2>Photo treatment</h2>
+    <div class="sub">a theme owns how photos look, not a filter row</div></div>
+  <div class="grid">
+    <div class="card">
+      <div class="preview" style="display:block">
+        <div class="photowrap"><canvas id="duoBig" width="640" height="300"></canvas></div>
+        <div class="photorow">
+          <button class="btn on" id="duoBtn">DUOTONE INK</button>
+          <button class="btn" id="plainBtn">PLAIN</button>
+        </div>
+        <p class="treatment-note">Ink maps every photo to its two inks, black to orange, so images sit inside
+          the palette instead of fighting it. Whites go orange, blacks stay ground.</p>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Duotone</span><span class="cat">ink theme</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="preview" style="display:block">
+        <div class="photowrap"><canvas id="halftone" width="640" height="300"></canvas></div>
+        <div class="photorow">
+          <span class="chip">DOT PITCH FOLLOWS LUMINANCE</span>
+          <span class="chip">DOTS #FAFAFA ON #0A0A0A</span>
+        </div>
+        <p class="treatment-note">Dot Matrix turns photos into halftone dot fields, the same system the clock
+          uses, so a photo and a readout read as one surface.</p>
+      </div>
+      <div class="cardinfo">
+        <div class="namerow"><span class="name">Halftone</span><span class="cat">dot matrix theme</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">COVER OS ASSET PACK V1 · BUILT FROM THE READ ME + THEME RENDERS ·
+  TOKENS ARE THE CONTRACT, CODE IS FREEBUFF'S · REVISIONS EDIT THIS FILE IN PLACE</footer>
+
+<script>
+'use strict';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- prng + value noise ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function makeNoise(seed){
+  const rand=mulberry32(seed), g=new Float32Array(64*64);
+  for(let i=0;i<g.length;i++) g[i]=rand();
+  const sm=t=>t*t*(3-2*t);
+  const at=(x,y)=>g[((y&63)<<6)+(x&63)];
+  return (x,y)=>{
+    const xi=Math.floor(x),yi=Math.floor(y),u=sm(x-xi),v=sm(y-yi);
+    const a=at(xi,yi),b=at(xi+1,yi),c=at(xi,yi+1),d=at(xi+1,yi+1);
+    return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;
+  };
+}
+function fbm(noise,x,y,oct){let s=0,amp=.5,f=1;for(let i=0;i<oct;i++){s+=amp*noise(x*f,y*f);f*=2;amp*=.5}return s}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- dot glyphs ---------- */
+const GLYPH={
+'0':["01110","10001","10001","10001","10001","10001","01110"],
+'1':["00100","01100","00100","00100","00100","00100","01110"],
+'2':["01110","10001","00001","00110","01000","10000","11111"],
+'3':["11111","00010","00100","00010","00001","10001","01110"],
+'4':["00010","00110","01010","10010","11111","00010","00010"],
+'5':["11111","10000","11110","00001","00001","10001","01110"],
+'6':["00110","01000","10000","11110","10001","10001","01110"],
+'7':["11111","00001","00010","00100","01000","01000","01000"],
+'8':["01110","10001","10001","01110","10001","10001","01110"],
+'9':["01110","10001","10001","01111","00001","00010","01100"],
+':':["00000","00100","00000","00000","00000","00100","00000"],
+'S':["01111","10000","10000","01110","00001","00001","11110"],
+'E':["11111","10000","10000","11110","10000","10000","11111"],
+'A':["01110","10001","10001","11111","10001","10001","10001"]
+};
+function drawDots(cv,str,opt){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const gw=5, gh=7, gap=opt.gap||6, r=opt.r||2.6;
+  const wordW=str.length*(gw+1)*gap-gap;
+  const ox=(W-wordW)/2, oy=(H-gh*gap)/2;
+  ctx.clearRect(0,0,W,H);
+  const cols=Math.floor(W/gap), rows=Math.floor(H/gap);
+  ctx.fillStyle=opt.base;
+  for(let cx=0;cx<cols;cx++)for(let cy=0;cy<rows;cy++){
+    ctx.beginPath();ctx.arc(cx*gap+gap/2,cy*gap+gap/2,r*0.55,0,7);ctx.fill();
+  }
+  ctx.fillStyle=opt.ink;
+  for(let i=0;i<str.length;i++){
+    const gset=GLYPH[str[i]]; if(!gset) continue;
+    const bx=ox+i*(gw+1)*gap;
+    for(let ry=0;ry<gh;ry++)for(let rx=0;rx<gw;rx++){
+      if(gset[ry][rx]==='1'){
+        ctx.beginPath();ctx.arc(bx+rx*gap+gap/2,oy+ry*gap+gap/2,r,0,7);ctx.fill();
+      }
+    }
+  }
+}
+
+/* ---------- photo: clouds -> treatments ---------- */
+function renderClouds(cv,seed,scale){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  const noise=makeNoise(seed);
+  const img=ctx.createImageData(W,H), d=img.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const n=fbm(noise,x/scale,y/scale,5);
+    const v=clamp((n-.45)*2.6,0,1);
+    const i=(y*W+x)*4;
+    d[i]=d[i+1]=d[i+2]=Math.round(v*255); d[i+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  return cv;
+}
+function duotoneCanvas(cv,lo,hi){
+  const ctx=cv.getContext('2d'), img=ctx.getImageData(0,0,cv.width,cv.height), d=img.data;
+  const A=[lo[0],lo[1],lo[2]], B=[hi[0],hi[1],hi[2]];
+  for(let i=0;i<d.length;i+=4){
+    const t=d[i]/255;
+    d[i]=lerp(A[0],B[0],t); d[i+1]=lerp(A[1],B[1],t); d[i+2]=lerp(A[2],B[2],t);
+  }
+  ctx.putImageData(img,0,0);
+}
+function halftoneCanvas(dst,src){
+  const s=src.getContext('2d'), dctx=dst.getContext('2d');
+  const W=dst.width,H=dst.height, cols=64, gap=W/cols;
+  dctx.fillStyle='#0A0A0A'; dctx.fillRect(0,0,W,H);
+  dctx.fillStyle='#FAFAFA';
+  for(let cy=0;cy<Math.ceil(H/gap);cy++)for(let cx=0;cx<cols;cx++){
+    const px=cx*gap+gap/2, py=cy*gap+gap/2;
+    const v=s.getImageData(Math.floor(cx*gap*(src.width/W)),Math.floor(cy*gap*(src.height/H)),1,1).data[0]/255;
+    const r=clamp(v,0.06,1)*gap*0.52;
+    dctx.beginPath();dctx.arc(px,py,r,0,7);dctx.fill();
+  }
+}
+
+/* mini duotone inside ink theme card */
+const duoMini=document.getElementById('duoMini');
+renderClouds(duoMini,7,44); duotoneCanvas(duoMini,[18,18,18],[255,92,48]);
+
+/* big duotone card */
+const duoBig=document.getElementById('duoBig');
+renderClouds(duoBig,21,60);
+const plainData=duoBig.getContext('2d').getImageData(0,0,duoBig.width,duoBig.height);
+function setDuo(){duoBig.getContext('2d').putImageData(plainData,0,0);duotoneCanvas(duoBig,[18,18,18],[255,92,48]);}
+function setPlain(){duoBig.getContext('2d').putImageData(plainData,0,0);}
+setDuo();
+const duoBtn=document.getElementById('duoBtn'), plainBtn=document.getElementById('plainBtn');
+duoBtn.onclick=()=>{setDuo();duoBtn.classList.add('on');plainBtn.classList.remove('on')};
+plainBtn.onclick=()=>{setPlain();plainBtn.classList.add('on');duoBtn.classList.remove('on')};
+
+/* halftone card */
+const halfSrc=document.createElement('canvas'); halfSrc.width=640; halfSrc.height=300;
+renderClouds(halfSrc,33,58);
+halftoneCanvas(document.getElementById('halftone'),halfSrc);
+
+/* aura dot word + dot clock */
+drawDots(document.getElementById('auraWord'),'SEA',{base:'rgba(23,22,26,.10)',ink:'#17161A',gap:9,r:3.1});
+drawDots(document.getElementById('dotClock'),'4:17',{base:'#242424',ink:'#FAFAFA',gap:7,r:2.7});
+
+/* ---------- live toggles ---------- */
+const at=document.getElementById('auraToggle');
+at.onclick=()=>at.classList.toggle('off');
+const ap=document.getElementById('auraPlay'), ag=document.getElementById('auraPlayGlyph');
+let playing=false;
+ap.onclick=()=>{playing=!playing;
+  ag.innerHTML=playing?'<rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/>'
+                      :'<path d="M2 1.2 10.5 6 2 10.8z"/>';};
+
+/* ---------- mesh composer ---------- */
+const PRESETS=[
+ {name:'Ember', base:'#0E0D0C', pts:['#FF5C30','#B3301A','#5A2412']},
+ {name:'Aura', base:'#F2EFE9', pts:['#C9B8E8','#F2A9B8','#F6C39A']},
+ {name:'Moss', base:'#101210', pts:['#3E5C3E','#7A8F62','#23251F']},
+ {name:'Deep sea', base:'#0C1220', pts:['#2E4A8F','#3E8FB0','#182844']},
+ {name:'Blush', base:'#1A1216', pts:['#C2426E','#E88AA0','#4A1C2E']},
+ {name:'Bone', base:'#ECEAE2', pts:['#D8D2C4','#BFB3A0','#E4DECE']}
+];
+const mState={preset:0, soft:.62, grain:.25, drift:.30};
+const meshCv=document.getElementById('meshCanvas'), mctx=meshCv.getContext('2d');
+const grainTile=document.createElement('canvas'); grainTile.width=grainTile.height=96;
+{const g=grainTile.getContext('2d'),im=g.createImageData(96,96);
+ const r=mulberry32(99);
+ for(let i=0;i<im.data.length;i+=4){const v=110+r()*70;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+ g.putImageData(im,0,0);}
+function hexA(hex,a){
+  const n=parseInt(hex.slice(1),16);
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+function drawMesh(t){
+  const P=PRESETS[mState.preset], W=meshCv.width, H=meshCv.height;
+  mctx.globalCompositeOperation='source-over'; mctx.globalAlpha=1;
+  mctx.fillStyle=P.base; mctx.fillRect(0,0,W,H);
+  const rad=(0.22+0.5*mState.soft)*W;
+  P.pts.forEach((c,i)=>{
+    const fx=[.28,.66,.5,.82][i]||.5, fy=[.34,.24,.68,.6][i]||.4;
+    const dx=Math.sin(t*0.00021*(0.6+mState.drift*2)+i*2.1)*0.09*(0.3+mState.drift);
+    const dy=Math.cos(t*0.00017*(0.6+mState.drift*2)+i*1.7)*0.07*(0.3+mState.drift);
+    const x=(fx+dx)*W, y=(fy+dy)*H;
+    const g=mctx.createRadialGradient(x,y,0,x,y,rad);
+    g.addColorStop(0,hexA(c,.92)); g.addColorStop(1,hexA(c,0));
+    mctx.fillStyle=g; mctx.fillRect(0,0,W,H);
+  });
+  if(mState.grain>0){
+    mctx.globalCompositeOperation='overlay';
+    mctx.globalAlpha=mState.grain*0.55;
+    const pat=mctx.createPattern(grainTile,'repeat');
+    mctx.fillStyle=pat; mctx.fillRect(0,0,W,H);
+    mctx.globalCompositeOperation='source-over'; mctx.globalAlpha=1;
+  }
+}
+function meshLoop(t){drawMesh(t||0); if(!REDUCED) requestAnimationFrame(meshLoop);}
+drawMesh(0); if(!REDUCED) requestAnimationFrame(meshLoop);
+
+const swWrap=document.getElementById('meshSwatches');
+PRESETS.forEach((p,i)=>{
+  const el=document.createElement('div'); el.className='sw'+(i===0?' sel':'');
+  el.style.background='radial-gradient(80% 80% at 30% 30%,'+p.pts[0]+','+p.pts[1]+' 60%,'+p.pts[2]+')';
+  el.title=p.name;
+  el.onclick=()=>{mState.preset=i;
+    [...swWrap.children].forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); drawMesh(0);};
+  swWrap.appendChild(el);
+});
+function bindSlider(id,vid,key){
+  const el=document.getElementById(id), v=document.getElementById(vid);
+  el.addEventListener('input',()=>{mState[key]=el.value/100; v.textContent=el.value; if(REDUCED)drawMesh(0);});
+}
+bindSlider('mSoft','mSoftV','soft'); bindSlider('mGrain','mGrainV','grain'); bindSlider('mDrift','mDriftV','drift');
+
+/* ---------- noise tiles ---------- */
+function renderNoise(id,seed,mode){
+  const cv=document.getElementById(id), ctx=cv.getContext('2d'), W=cv.width,H=cv.height;
+  const noise=makeNoise(seed), img=ctx.createImageData(W,H), d=img.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v;
+    const nx=x/34, ny=y/34;
+    if(mode==='fbm') v=fbm(noise,nx,ny,5)*1.35;
+    else if(mode==='turb'){let s=0,amp=.5,f=1;for(let i=0;i<5;i++){s+=amp*Math.abs(noise(x/40*f,y/40*f)-.5)*2;f*=2;amp*=.5} v=s*1.2;}
+    else if(mode==='dents'){const n=fbm(noise,nx,ny,4); v=n>.52?1:(n>.48?.5:.06);}
+    else {const n=fbm(noise,nx,ny,4); const st=Math.sin(x*.9+y*3.1)*.5+.5; v=clamp(n*st*2.1,0,1);}
+    v=clamp(v,0,1);
+    const i=(y*W+x)*4, c=Math.round(v*236);
+    d[i]=d[i+1]=d[i+2]=c; d[i+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  cv.parentElement.onclick=()=>{const s=(Math.random()*1e6)|0;
+    renderNoise(id,mode==='fbm'?s:seed+13,mode);};
+}
+renderNoise('noiseFbm',11,'fbm'); renderNoise('noiseTurb',12,'turb');
+renderNoise('noiseDents',13,'dents'); renderNoise('noiseMod',14,'mod');
+
+/* ---------- icons ---------- */
+const ICONS=[
+ ['ME','<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/>'],
+ ['MAP','<path d="M12 21c3.5-4 6-6.8 6-10a6 6 0 1 0-12 0c0 3.2 2.5 6 6 10z"/><circle cx="12" cy="11" r="2"/>'],
+ ['FIT','<path d="M3 12h4l2-5 4 10 2-5h6"/>'],
+ ['TIPS','<path d="M12 3a6 6 0 0 1 3.5 10.8c-.8.6-1.2 1.3-1.3 2.2h-4.4c-.1-.9-.5-1.6-1.3-2.2A6 6 0 0 1 12 3z"/><path d="M9.5 19.5h5M10.5 21.5h3"/>'],
+ ['TUNE','<path d="M9 18V6l8-2v12"/><circle cx="7" cy="18" r="2.1"/><circle cx="15" cy="16" r="2.1"/>'],
+ ['CAM','<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><circle cx="12" cy="13" r="3.4"/><path d="M9 7l1.2-2h3.6L15 7"/>'],
+ ['NOTE','<path d="M5 7h14M5 12h14M5 17h9"/>'],
+ ['SET','<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'],
+ ['FLASH','<path d="M13 3 5.5 13H10l-1.5 8L17 10.5h-4.5L14 3z"/>'],
+ ['HOME','<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/>'],
+ ['BELL','<path d="M6 17h12l-1.5-2.5V10a4.5 4.5 0 1 0-9 0v4.5z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>'],
+ ['WAVE','<path d="M4 12h2M9 8v8M13 5.5v13M17 9v6M21 11h0"/>']
+];
+const ig=document.getElementById('icongrid');
+ICONS.forEach(([name,body],i)=>{
+  const el=document.createElement('div'); el.className='iceil'+(i===4?' act':'');
+  el.innerHTML='<svg viewBox="0 0 24 24">'+body+'</svg><span class="lb">'+String(i+1).padStart(2,'0')+' '+name+'</span>';
+  el.onclick=()=>el.classList.toggle('act');
+  ig.appendChild(el);
+});
+
+/* ---------- token dots ---------- */
+document.querySelectorAll('.dots').forEach(row=>{
+  (row.dataset.dots||'').split(',').forEach(c=>{
+    const d=document.createElement('span'); d.className='dot'; d.style.background=c; d.title=c;
+    row.appendChild(d);
+  });
+});
+
+/* ---------- copy tokens ---------- */
+const TOKENS={
+ ink:{theme:'ink',bg:'#121212',paper:'#ECEAE2',accent:'#FF5C30',dim:'rgba(236,234,226,.55)',
+  fonts:{text:'Inter',mono:'Space Mono'},radius:{control:8,button:14,card:36,pill:999},
+  photo:'duotone #121212 -> #FF5C30'},
+ aura:{theme:'aura',bg:'#F2EFE9',ink:'#17161A',card:'#FFFFFF',dark:'#141414',accent:'#FF4D14',
+  bloom:['#C9B8E8','#F2A9B8','#F6C39A'],fonts:{text:'Inter',mono:'Space Mono'},
+  radius:{control:8,button:14,card:18,pill:999},photo:'soft warm, keep original hue'},
+ tonal:{theme:'tonal',bg:'#26231D',card:'#37332A',ink:'#F0E9DC',dim:'#A79E8C',
+  pastel:{sage:'#C4D5A3',blush:'#EFC7C7',butter:'#EFE3B0',slate:'#B9C7E0'},accentSoft:'#F0BFAE',
+  fonts:{text:'Inter'},radius:{control:8,button:14,card:18,pill:999},photo:'soft, slight warm lift'},
+ dotmatrix:{theme:'dotmatrix',bg:'#0A0A0A',ink:'#FAFAFA',dotDim:'#2E2E2E',chip:'#3A3A3A',label:'#8C8C8C',
+  accent:'#FF3B30',fonts:{mono:'Space Mono'},radius:{card:36,pill:999},photo:'halftone dots #FAFAFA on #0A0A0A'},
+ meshState:{name:PRESETS[0].name,base:PRESETS[0].base,points:PRESETS[0].pts,
+  softness:0.62,grain:0.25,drift:0.30}
+};
+document.querySelectorAll('[data-copy]').forEach(btn=>{
+  btn.onclick=async()=>{
+    const key=btn.dataset.copy, text=JSON.stringify(TOKENS[key],null,2);
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){
+      const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    const old=btn.textContent; btn.textContent='COPIED'; btn.classList.add('on');
+    setTimeout(()=>{btn.textContent=old; btn.classList.remove('on')},1100);
+  };
+});
+</script>
+</body>
+</html>
