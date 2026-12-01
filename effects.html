@@ -293,17 +293,28 @@ const v=clamp((n-.42)*1.9,0,1)*s.gain;
 const r=v*c*.55;
 if(r>.4){ctx.fillStyle=v>.8?'#FF5C30':'#FAFAFA';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}}},
 {id:'ascii',sec:'imgfx',num:'14',name:'ASCII field',chip:'image',h:400,
-desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Ink on black; the top of the ramp carries the accent.',
-ctl:[{k:'cell',label:'DENSITY',min:8,max:20,step:1,val:12}],
-par:s=>'ramp " .:-=+*#%@" · cell '+s.cell+'px',
+desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Aspect-corrected cells, a tone curve that spreads the midtones, ordered dithering so gradients never band. Ink on black; the top of the ramp carries the accent.',
+ctl:[{k:'cell',label:'DENSITY',min:8,max:20,step:1,val:12},{k:'gain',label:'GAIN',min:.5,max:2,step:.05,val:1,fmt:v=>v.toFixed(2)}],
+par:s=>'ramp " .:-=+*#%@" · cell '+s.cell+'px · gain '+s.gain.toFixed(2),
 draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const CH=' .:-=+*#%@';const c=s.cell;
-ctx.font='400 '+(c+1)+'px "Space Mono",monospace';ctx.textBaseline='top';ctx.textAlign='center';
-for(let y=c/2;y<h;y+=c)for(let x=c/2;x<w;x+=c){
-const n=fbm(x/640*2.4,y/400*2.4+51.9,t*.02,4);
-const v=clamp((n-.4)*2,0,1);const idx=Math.min(9,Math.floor(v*9.99));
-ctx.fillStyle=idx>=8?'#FF5C30':idx>=5?'#B9B3A6':'#57534A';
-ctx.fillText(CH[idx],x,y);}
+const CH=' .:-=+*#%@';const LV=CH.length;const c=s.cell;
+const px=c*.66, py=c*.94;                    // aspect-corrected: Space Mono advance .6em
+ctx.font='400 '+c+'px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+const SHADE=[];for(let i=0;i<LV;i++){const k=i/(LV-1);
+SHADE.push('rgb('+Math.round(87+98*k)+','+Math.round(83+96*k)+','+Math.round(74+92*k)+')');}
+SHADE[LV-1]='#FF5C30';
+const BAY=[[0,2],[3,1]];
+let row=0;
+for(let y=py*.55;y<h;y+=py,row++){for(let x=px*.55;x<w;x+=px){
+let acc=0;
+for(let sy=-1;sy<=1;sy++)for(let sx=-1;sx<=1;sx++)
+acc+=fbm((x+sx*px*.3)/640*2.4,(y+sy*py*.3)/400*2.4+51.9,t*.02,4);
+let v=clamp((acc/9-.4)*2*s.gain,0,1);
+v=Math.pow(v,.85);
+v=clamp(v+(BAY[row&1][(Math.floor(x/px))&1]/4-.375)/LV*1.5,0,1);
+const idx=Math.min(LV-1,Math.floor(v*LV));
+ctx.fillStyle=SHADE[idx];
+ctx.fillText(CH[idx],x,y);}}
 ctx.textAlign='left';}},
 {id:'scanlines',sec:'imgfx',num:'15',name:'Scanlines',chip:'image',h:400,
 desc:'CRT roll over a duotone. Lines every N px, drifting slowly. Use at low contrast or the cover reads as a TikTok filter.',
