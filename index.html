@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cover OS · asset catalogue v2</title>
+<title>Cover OS · asset pack v1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
   --bg:#0A0A0A; --panel:#131311; --frame:#26241F; --ink:#F2ECDE; --dim:#8A857B; --accent:#FF5C30;
 }
 *{box-sizing:border-box}
-html,body{margin:0;overflow-x:clip}
+html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;padding:52px 22px 90px}
 .mono{font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -199,35 +199,15 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .foot{color:#57534A;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;
   border-top:1px solid var(--frame);padding-top:18px;line-height:2}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
-.card{transition:transform .3s cubic-bezier(.2,.9,.25,1),border-color .3s}
-.card:hover{transform:translateY(-3px);border-color:#3B382F}
-.tile{transition:transform .25s cubic-bezier(.2,.9,.25,1)}
-.tile:hover{transform:translateY(-2px)}
-.livelink{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);text-decoration:none;margin-top:8px}
-.livelink:hover{text-decoration:underline}
-.photowrap canvas,#meshCanvas{width:100%;height:auto}
-@media(max-width:720px){
- body{padding:26px 14px 70px}
- .grid{grid-template-columns:1fr;gap:14px}
- .sechead{flex-wrap:wrap;gap:8px 12px}
- .sechead .sub{margin-left:0;text-align:left;width:100%}
- .spec{font-size:10px;line-height:1.7}
- .covershell{max-width:100%}
- .tilerow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .tile canvas{width:100%;height:auto}
- main canvas{max-width:100%}
-}
 </style>
 </head>
 <body>
 
 <header class="top">
   <span class="tag">COVER OS</span>
-  <h1>Asset catalogue <em>v2</em></h1>
+  <h1>Asset pack <em>v1</em></h1>
   <p class="lead">Art direction and tokens for the Z Flip 7 cover editor: four themes, live fill presets,
-    type, icons and photo treatments. Built to hand freebuff buildable tokens, not code.
-    This page is the catalogue: what to pick. Every effect runs live, with its own
-    controls, on the effects page.</p>
+    type, icons and photo treatments. Built to hand freebuff buildable tokens, not code.</p>
   <div class="spec mono">CANVAS 948 × 1048 · GRID 6 × 6 · CELL 134 × 116 · GAP 14 · SAFE MARGIN 36 ·
     CAMERA KEEPOUT x&gt;500 y&gt;815 · DOCK BOTTOM-LEFT 4 SLOTS</div>
 <div class="nav" style="display:flex;gap:12px;margin:14px auto 0;max-width:1180px"><a href="effects.html" style="color:#FF5C30;border:1px solid #26241F;border-radius:999px;padding:8px 14px;text-decoration:none;font:600 11px 'Space Mono',monospace;letter-spacing:.1em">EFFECTS &amp; ATOMS &#8594;</a></div>
@@ -398,8 +378,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
       </div>
       <div class="cardinfo">
         <div class="namerow"><span class="name">Noise</span><span class="cat">shader tiles</span></div>
-        <p class="use">Four animated shader grounds, here as rerollable seeds. Hover a tile and it drifts; tap to reroll. In the editor they run as AGSL at 120 Hz.</p>
-        <a class="livelink" href="effects.html#c-fbm">RUNS LIVE WITH FULL CONTROLS ON THE EFFECTS PAGE →</a>
+        <p class="use">Four animated shader grounds, here as stills. In the editor they run as AGSL at 120 Hz.</p>
       </div>
     </div>
 
@@ -477,7 +456,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
           the palette instead of fighting it. Whites go orange, blacks stay ground.</p>
       </div>
       <div class="cardinfo">
-        <div class="namerow"><span class="name">Duotone</span><span class="cat">ink theme</span></div><a class="livelink" href="effects.html#c-duotone">RUNS LIVE · OPEN THE ATOM →</a>
+        <div class="namerow"><span class="name">Duotone</span><span class="cat">ink theme</span></div>
       </div>
     </div>
     <div class="card">
@@ -491,7 +470,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
           uses, so a photo and a readout read as one surface.</p>
       </div>
       <div class="cardinfo">
-        <div class="namerow"><span class="name">Halftone</span><span class="cat">dot matrix theme</span></div><a class="livelink" href="effects.html#c-halftone">RUNS LIVE · OPEN THE ATOM →</a>
+        <div class="namerow"><span class="name">Halftone</span><span class="cat">dot matrix theme</span></div>
       </div>
     </div>
   </div>
@@ -499,7 +478,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 
 </main>
 
-<footer class="foot">COVER OS ASSET CATALOGUE V2 · BUILT FROM THE READ ME + THEME RENDERS ·
+<footer class="foot">COVER OS ASSET PACK V1 · BUILT FROM THE READ ME + THEME RENDERS ·
   TOKENS ARE THE CONTRACT, CODE IS FREEBUFF'S · REVISIONS EDIT THIS FILE IN PLACE</footer>
 
 <script>
@@ -693,29 +672,24 @@ function bindSlider(id,vid,key){
 bindSlider('mSoft','mSoftV','soft'); bindSlider('mGrain','mGrainV','grain'); bindSlider('mDrift','mDriftV','drift');
 
 /* ---------- noise tiles ---------- */
-const TILES=[];
-function renderNoise(id,seed,mode,dz){
-  dz=dz||0;const ox=dz*34;
-  let te=TILES.find(t=>t.id===id);
-  if(te){te.seed=seed;te.mode=mode;te.dz=dz;}else TILES.push({id:id,seed:seed,mode:mode,dz:0});
+function renderNoise(id,seed,mode){
   const cv=document.getElementById(id), ctx=cv.getContext('2d'), W=cv.width,H=cv.height;
   const noise=makeNoise(seed), img=ctx.createImageData(W,H), d=img.data;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     let v;
-    const nx=(x+ox)/34, ny=(y+ox*.6)/34;
+    const nx=x/34, ny=y/34;
     if(mode==='fbm') v=fbm(noise,nx,ny,5)*1.35;
-    else if(mode==='turb'){let s=0,amp=.5,f=1;for(let i=0;i<5;i++){s+=amp*Math.abs(noise((x+ox)/40*f,(y+ox*.6)/40*f)-.5)*2;f*=2;amp*=.5} v=s*1.2;}
+    else if(mode==='turb'){let s=0,amp=.5,f=1;for(let i=0;i<5;i++){s+=amp*Math.abs(noise(x/40*f,y/40*f)-.5)*2;f*=2;amp*=.5} v=s*1.2;}
     else if(mode==='dents'){const n=fbm(noise,nx,ny,4); v=n>.52?1:(n>.48?.5:.06);}
-    else {const n=fbm(noise,nx,ny,4); const st=Math.sin((x+ox)*.9+(y+ox*.6)*3.1)*.5+.5; v=clamp(n*st*2.1,0,1);}
+    else {const n=fbm(noise,nx,ny,4); const st=Math.sin(x*.9+y*3.1)*.5+.5; v=clamp(n*st*2.1,0,1);}
     v=clamp(v,0,1);
     const i=(y*W+x)*4, c=Math.round(v*236);
     d[i]=d[i+1]=d[i+2]=c; d[i+3]=255;
   }
   ctx.putImageData(img,0,0);
   cv.parentElement.onclick=()=>{const s=(Math.random()*1e6)|0;
-    renderNoise(id,mode==='fbm'?s:seed+13,mode);};}
-let nti=0;
-setInterval(()=>{if(REDUCED)return;const e=TILES[nti%TILES.length];nti++;e.dz+=.5;renderNoise(e.id,e.seed,e.mode,e.dz);},70);
+    renderNoise(id,mode==='fbm'?s:seed+13,mode);};
+}
 renderNoise('noiseFbm',11,'fbm'); renderNoise('noiseTurb',12,'turb');
 renderNoise('noiseDents',13,'dents'); renderNoise('noiseMod',14,'mod');
 
