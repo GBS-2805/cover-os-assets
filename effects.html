@@ -176,7 +176,7 @@ for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){
 const v=(Math.random()*2-1)*s.amount*2.2;
 d[i++]=clamp(26+v,0,255);d[i++]=clamp(25+v*.96,0,255);d[i++]=clamp(21+v*.9,0,255);d[i++]=255;}
 ox.putImageData(img,0,0);ctx.imageSmoothingEnabled=false;
-ctx.drawImage(o,0,0,lw*s.size,lh*s.size,0,0,w,h);}},ATOMS.push(
+ctx.drawImage(o,0,0,lw*s.size,lh*s.size,0,0,w,h);}});ATOMS.push(
 {id:'dotclock',sec:'readouts',num:'07',name:'Dot matrix clock',chip:'readout',h:400,
 desc:'The Dot Matrix clock as an atom: a 3×5 dot glyph set, pitch as the only knob. Colon holds the single accent.',
 ctl:[{k:'pitch',label:'PITCH',min:8,max:20,step:1,val:13}],
@@ -314,7 +314,7 @@ draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
 const n=fbm(x/128*1.7,y/80*1.7+71.5,t*.05,4);
 const v=clamp((n-.52)*3,0,1);return inkRamp(v*1.4);});
 ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.glow;
-ctx.filter='blur('+s.radius+'px)';ctx.drawImage(this.field.cache['160_100']?this.field.cache['160_100'].c:this.cv,0,0,w,h);
+ctx.filter='blur('+s.radius+'px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);
 ctx.restore();ctx.filter='none';}}
 ,
 {id:'goo',sec:'goo',num:'17',name:'Metaball goo',chip:'motion',h:400,
