@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cover OS · effects &amp; atoms v1</title>
+<title>Cover OS · effects &amp; atoms v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0A;--panel:#131311;--frame:#26241F;--ink:#F2ECDE;--dim:#8A857B;--accent:#FF5C30}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding:48px 22px 90px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding:48px 22px 90px;overflow-x:clip}
 a{color:inherit}
 header{max-width:1180px;margin:0 auto}
-.nav{display:flex;gap:12px;margin-bottom:26px}
+.nav{display:flex;gap:12px;margin-bottom:26px;flex-wrap:wrap}
 .nav a{color:var(--dim);text-decoration:none;border:1px solid var(--frame);border-radius:999px;padding:8px 14px;font:600 11px 'Space Mono',monospace;letter-spacing:.1em}
 .nav a.on{color:var(--accent);border-color:var(--accent)}
 .eyebrow{display:inline-block;border:1px solid var(--frame);border-radius:999px;padding:6px 14px;font:700 11px 'Space Mono',monospace;letter-spacing:.2em;color:var(--accent)}
@@ -26,10 +26,14 @@ section{margin-top:60px}
 .shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--frame);padding-bottom:12px}
 .snum{color:var(--accent);font:700 12px 'Space Mono',monospace}
 .shead h2{margin:0;font-size:17px;font-weight:600}
-.sright{margin-left:auto;color:var(--dim);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:18px}
-.atom{background:var(--panel);border:1px solid var(--frame);border-radius:16px;padding:12px;display:flex;flex-direction:column}
-.atom canvas{width:100%;display:block;border-radius:10px;background:#0A0A0A;cursor:pointer}
+.sright{margin-left:auto;color:var(--dim);font-size:12px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
+.atom{background:var(--panel);border:1px solid var(--frame);border-radius:16px;padding:12px;display:flex;flex-direction:column;min-width:0;transition:transform .3s cubic-bezier(.2,.9,.25,1),border-color .3s}
+.atom:hover{transform:translateY(-2px);border-color:#3B382F}
+.atom canvas{width:100%;height:auto;display:block;border-radius:10px;background:#0A0A0A;touch-action:pan-y}
+.atom canvas[data-grab]{cursor:grab}
+.atom canvas[data-grab]:active{cursor:grabbing}
+.atom canvas:not([data-grab]){cursor:crosshair}
 .ahead{display:flex;align-items:baseline;gap:10px;margin:12px 4px 0}
 .ahead .num{color:var(--accent);font:700 11px 'Space Mono',monospace}
 .ahead h3{margin:0;font-size:15px;font-weight:600}
@@ -43,34 +47,47 @@ section{margin-top:60px}
 .actl button.mini:hover{border-color:var(--accent);color:var(--accent)}
 .afoot{display:flex;align-items:center;gap:10px;margin:12px 4px 2px;border-top:1px solid var(--frame);padding-top:10px}
 .params{color:var(--dim);font:400 10px 'Space Mono',monospace;letter-spacing:.05em;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.copy{background:var(--accent);color:#0A0A0A;border:0;border-radius:8px;padding:8px 12px;font:700 10px 'Space Mono',monospace;letter-spacing:.1em;cursor:pointer}
+.copy{background:var(--accent);color:#0A0A0A;border:0;border-radius:8px;padding:8px 12px;font:700 10px 'Space Mono',monospace;letter-spacing:.1em;cursor:pointer;flex:none}
 footer{max-width:1180px;margin:64px auto 0;border-top:1px solid var(--frame);padding-top:14px;color:var(--dim);font:400 11px 'Space Mono',monospace;letter-spacing:.08em}
+@media(max-width:720px){
+ body{padding:24px 14px 70px}
+ h1{font-size:clamp(34px,9.5vw,54px)}
+ .lead{font-size:14.5px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .atom{padding:10px}
+ .meta{font-size:10px}
+ .actl{gap:6px 12px}
+ .actl input[type=range]{width:88px}
+ .shead h2{font-size:15px}
+ .sright{display:none}
+ footer{font-size:9.5px;letter-spacing:.05em}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="nav"><a href="index.html">&#8592; ASSET PACK</a><a class="on" href="effects.html">EFFECTS &amp; ATOMS</a></div>
+<div class="nav"><a href="index.html">&#8592; ASSET CATALOGUE</a><a class="on" href="effects.html">EFFECTS &amp; ATOMS</a></div>
 <div class="eyebrow">COVER OS</div>
-<h1>Effects &amp; <em>atoms</em> v1</h1>
-<p class="lead">Live grounds, readouts, image treatments and motion for the cover editor. Every atom runs here in real time, takes its own controls, and copies its state out as tokens.</p>
-<div class="meta">CANVAS 948 &times; 1048 &middot; SAFE MARGIN 36 &middot; CAMERA KEEPOUT x&gt;500 y&gt;815 &middot; MOTION 30&ndash;80MS STAGGER &middot; EXPO / QUINT OUT &middot; NEVER LINEAR</div>
+<h1>Effects &amp; <em>atoms</em> v2</h1>
+<p class="lead">Every atom is live and takes touch: drag it, throw it, hover it. Grounds, readouts, image treatments and motion for the cover editor, each with its own controls, copying its state out as tokens.</p>
+<div class="meta">CANVAS 948 &times; 1048 &middot; SAFE MARGIN 36 &middot; CAMERA KEEPOUT x&gt;500 y&gt;815 &middot; MOTION 30&ndash;80MS STAGGER &middot; EXPO / QUINT OUT &middot; NEVER LINEAR &middot; EVERYTHING BELOW TAKES DRAG, THROW OR HOVER</div>
 </header>
 <main>
-<section><div class="shead"><span class="snum">01</span><h2>Grounds</h2><span class="sright">shader fills, shown in the Ink duotone</span></div><div class="grid" id="s-grounds"></div></section>
-<section><div class="shead"><span class="snum">02</span><h2>Readouts</h2><span class="sright">type atoms that carry values</span></div><div class="grid" id="s-readouts"></div></section>
-<section><div class="shead"><span class="snum">03</span><h2>Image FX</h2><span class="sright">how a photo becomes a cover asset</span></div><div class="grid" id="s-imgfx"></div></section>
-<section><div class="shead"><span class="snum">04</span><h2>Goo &amp; motion</h2><span class="sright">springs, never linear</span></div><div class="grid" id="s-goo"></div></section>
+<section><div class="shead"><span class="snum">01</span><h2>Grounds</h2><span class="sright">shader fills, shown in the Ink duotone &middot; drag to pan, hover to heat</span></div><div class="grid" id="s-grounds"></div></section>
+<section><div class="shead"><span class="snum">02</span><h2>Readouts</h2><span class="sright">type atoms that carry values &middot; draggable, throwable</span></div><div class="grid" id="s-readouts"></div></section>
+<section><div class="shead"><span class="snum">03</span><h2>Image FX</h2><span class="sright">how a photo becomes a cover asset &middot; the canvas is the control</span></div><div class="grid" id="s-imgfx"></div></section>
+<section><div class="shead"><span class="snum">04</span><h2>Goo &amp; motion</h2><span class="sright">springs, never linear &middot; grab and throw things</span></div><div class="grid" id="s-goo"></div></section>
 <section><div class="shead"><span class="snum">05</span><h2>Ecosystems</h2><span class="sright">compositions built only from the atoms above</span></div><div class="grid" id="s-eco"></div></section>
 </main>
-<footer>COVER OS EFFECTS &amp; ATOMS V1 &middot; COMPANION TO ASSET PACK V1 &middot; TOKENS ARE THE CONTRACT, WIRING IS FREEBUFF'S &middot; REVISIONS EDIT THIS FILE IN PLACE</footer>
+<footer>COVER OS EFFECTS &amp; ATOMS V2 &middot; COMPANION TO ASSET CATALOGUE &middot; TOKENS ARE THE CONTRACT, WIRING IS FREEBUFF'S &middot; REVISIONS EDIT THIS FILE IN PLACE</footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-function h3f(x,y,z){const n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n);}
+function ih(x,y,z){let n=(x|0)*374761393+(y|0)*668265263+(z|0)*1274126177;n=(n^(n>>>13))*1274126177;n=(n^(n>>>16))>>>0;return n/4294967295;}
 function vn(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
-const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf),L=(a,b,t)=>a+(b-a)*t;
-return L(L(L(h3f(xi,yi,zi),h3f(xi+1,yi,zi),u),L(h3f(xi,yi+1,zi),h3f(xi+1,yi+1,zi),u),v),
-L(L(h3f(xi,yi,zi+1),h3f(xi+1,yi,zi+1),u),L(h3f(xi,yi+1,zi+1),h3f(xi+1,yi+1,zi+1),u),v),w);}
+const u=xf*xf*xf*(xf*(xf*6-15)+10),v=yf*yf*yf*(yf*(yf*6-15)+10),w=zf*zf*zf*(zf*(zf*6-15)+10),L=(a,b,t)=>a+(b-a)*t;
+return L(L(L(ih(xi,yi,zi),ih(xi+1,yi,zi),u),L(ih(xi,yi+1,zi),ih(xi+1,yi+1,zi),u),v),
+L(L(ih(xi,yi,zi+1),ih(xi+1,yi,zi+1),u),L(ih(xi,yi+1,zi+1),ih(xi+1,yi+1,zi+1),u),v),w);}
 function fbm(x,y,z,o){let a=.5,f=1,s=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);f*=2;a*=.5;}return s;}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
 function easeOutQuint(x){return 1-Math.pow(1-x,5);}
@@ -82,7 +99,7 @@ o={c,x,img:x.createImageData(lw,lh)};this.cache[k]=o;}
 const d=o.img.data;let i=0;
 for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){const c=pixel(x,y);d[i++]=c[0];d[i++]=c[1];d[i++]=c[2];d[i++]=255;}
 o.x.putImageData(o.img,0,0);ctx.imageSmoothingEnabled=smooth!==false;ctx.drawImage(o.c,0,0,w,h);};
-const REG=[],vis=new Set();
+const REG=[],vis=new Set();let frameN=0;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const a=REG.find(r=>r.cv===e.target);
 if(a){if(e.isIntersecting)vis.add(a);else vis.delete(a);}}),{rootMargin:'120px'});
 function cardEl(a){const d=document.createElement('div');d.className='atom';let ctl='';
@@ -93,175 +110,260 @@ d.innerHTML='<canvas id="c-'+a.id+'" width="640" height="'+(a.h||400)+'"></canva
 +'<p class="adesc">'+a.desc+'</p><div class="actl">'+ctl+'</div>'
 +'<div class="afoot"><span class="params" id="par-'+a.id+'"></span><button class="copy" data-cp="'+a.id+'">COPY STATE</button></div>';
 return d;}
+function bindPtr(a,cv){
+const P={x:.5,y:.5,sx:.5,sy:.5,down:false,hover:false,dx:0,dy:0,lx:.5,ly:.5,vx:0,vy:0,downT:0,moved:0};
+a.ptr=P;
+const pos=e=>{const r=cv.getBoundingClientRect();P.x=clamp((e.clientX-r.left)/r.width,0,1);P.y=clamp((e.clientY-r.top)/r.height,0,1);};
+cv.addEventListener('pointerenter',()=>{P.hover=true;});
+cv.addEventListener('pointerleave',()=>{P.hover=false;P.down=false;if(a.abandon)a.abandon(a.state,P);});
+cv.addEventListener('pointerdown',e=>{pos(e);P.down=true;P.hover=true;P.dx=0;P.dy=0;P.vx=0;P.vy=0;P.moved=0;P.downT=performance.now();P.lx=P.x;P.ly=P.y;
+try{cv.setPointerCapture(e.pointerId);}catch(err){}
+if(a.press)a.press(a.state,P);});
+cv.addEventListener('pointermove',e=>{if(!P.down&&!P.hover)return;const ox=P.x,oy=P.y;pos(e);
+if(P.down){P.dx+=P.x-ox;P.dy+=P.y-oy;P.moved+=Math.abs(P.x-ox)+Math.abs(P.y-oy);
+const now=performance.now(),dtm=Math.max(8,now-(P.lt||P.downT));P.lt=now;
+P.vx=P.vx*.7+((P.x-P.lx)/dtm*1000)*.3;P.vy=P.vy*.7+((P.y-P.ly)/dtm*1000)*.3;P.lx=P.x;P.ly=P.y;}
+if(a.move)a.move(a.state,P);});
+const up=()=>{if(!P.down)return;P.down=false;
+if(P.moved<.05&&performance.now()-P.downT<420&&a.click)a.click(a.state,P.x,P.y);
+if(a.release)a.release(a.state,P);};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
 function addAtom(a){a.state=a.state||{};(a.ctl||[]).forEach(c=>{if(c.k&&a.state[c.k]===undefined)a.state[c.k]=c.val;});
-const el=cardEl(a);$('s-'+a.sec).appendChild(el);
+const el=cardEl(a);$('s-'+a.sec).appendChild(el);a.el=el;
+a.setCtl=(k,v)=>{const c=(a.ctl||[]).find(q=>q.k===k);if(!c)return;a.state[k]=v;
+const inp=el.querySelector('input[data-k="'+k+'"]');if(inp)inp.value=v;
+const sp=el.querySelector('[data-v="'+k+'"]');if(sp)sp.textContent=c.fmt?c.fmt(v):v;};
 el.querySelectorAll('input[type=range]').forEach(inp=>{inp.addEventListener('input',()=>{
-const v=+inp.value;a.state[inp.dataset.k]=v;
-const f=(a.ctl||[]).find(c=>c.k===inp.dataset.k);
-el.querySelector('[data-v="'+inp.dataset.k+'"]').textContent=f.fmt?f.fmt(v):v;parText(a);});});
+const v=+inp.value;a.state[inp.dataset.k]=v;parText(a);});});
 el.querySelectorAll('[data-btn]').forEach(b=>{b.addEventListener('click',()=>{
 (a.ctl||[]).find(c=>c.btn===b.dataset.btn).fn(a.state);parText(a);});});
 el.querySelector('[data-cp]').addEventListener('click',ev=>{
 const json=JSON.stringify(a.json?a.json(a.state):{atom:a.id,params:a.state});
 const bt=ev.currentTarget;try{navigator.clipboard.writeText(json).catch(function(){});}catch(e){}
 const t=bt.textContent;bt.textContent='COPIED';setTimeout(()=>bt.textContent=t,1100);});
-const cv=$('c-'+a.id);
-if(a.click)cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
-a.click(a.state,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);parText(a);});
+const cv=$('c-'+a.id);bindPtr(a,cv);if(a.grab)cv.setAttribute('data-grab','1');else cv.removeAttribute('data-grab');
 a.cv=cv;a.ctx=cv.getContext('2d');a.field=a.field||new Field();
+const sizeCv=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;
+const dpr=Math.min(2,window.devicePixelRatio||1);
+const W=Math.round(r.width*dpr),H=Math.round(r.width*(a.h/640)*dpr);
+if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}};
+if(window.ResizeObserver)new ResizeObserver(sizeCv).observe(cv);sizeCv();
 if(a.init)a.init(a.state);
 REG.push(a);io.observe(cv);parText(a);}
 function parText(a){$('par-'+a.id).textContent=a.par(a.state);}
 let last=0;
-function loop(ms){requestAnimationFrame(loop);if(ms-last<33)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
-const t=ms/1000;vis.forEach(a=>{try{a.draw(a.ctx,a.cv.width,a.cv.height,t,a.state,dt);}catch(e){console.warn('atom',a.id,e);}});}
+function loop(ms){requestAnimationFrame(loop);if(ms-last<33)return;
+const dt=Math.min(.05,(ms-last)/1000);last=ms;const t=ms/1000;frameN++;
+vis.forEach(a=>{if(a.heavy&&(frameN+a.foff)%2)return;
+const P=a.ptr;P.sx+=(P.x-P.sx)*Math.min(1,dt*9);P.sy+=(P.y-P.sy)*Math.min(1,dt*9);
+const s=a.cv.width/640||1;const ctx=a.ctx;ctx.setTransform(s,0,0,s,0,0);
+try{a.draw(ctx,640,a.h,t,a.state,dt,P);}catch(e){console.warn('atom',a.id,e);}});}
 requestAnimationFrame(loop);
 const ATOMS=[];
 ATOMS.push(
-{id:'fbm',sec:'grounds',num:'01',name:'FBM field',chip:'ground',h:400,
-desc:'Three-octave value noise drifting on z. The default warm ground for Ink; keep scale low so it reads as weather, not static.',
+{id:'fbm',sec:'grounds',num:'01',name:'FBM field',chip:'ground',h:400,heavy:true,foff:0,
+desc:'Four-octave value noise drifting on z. The default warm ground for Ink; keep scale low so it reads as weather, not static. Drag to pan, it springs home.',
 ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},{k:'drift',label:'DRIFT',min:0,max:3,step:.05,val:.6,fmt:v=>v.toFixed(2)}],
-par:s=>'scale '+s.scale.toFixed(1)+' · drift '+s.drift.toFixed(2)+' · octaves 3',
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-let n=fbm(x/128*s.scale,y/80*s.scale*.85+3.7,t*s.drift*.07,3);
+par:s=>'scale '+s.scale.toFixed(1)+' · drift '+s.drift.toFixed(2)+' · octaves 4 · drag to pan',
+init(s){s.ox=0;s.oy=0;s.vx=0;s.vy=0;},
+draw(ctx,w,h,t,s,dt,P){
+if(P.down){s.ox+=P.dx*640;s.oy+=P.dy*400;P.dx=0;P.dy=0;}
+else{const k=26,c=2*Math.sqrt(k)*.75;s.vx+=(-s.ox*k-s.vx*c)*dt;s.vy+=(-s.oy*k-s.vy*c)*dt;s.ox+=s.vx*dt;s.oy+=s.vy*dt;}
+const LW=208,LH=130,oxp=s.ox*LW/640,oyp=s.oy*LH/400;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm((x-oxp)/LW*s.scale,(y-oyp)/LH*s.scale*.85+3.7,t*s.drift*.07,4);
 const c=inkRamp(clamp((n-.35)*1.9,0,1));
-const gx=x/128-.5+.35*Math.sin(t*.11),gy=y/80-.5+.35*Math.cos(t*.085);
-const g=Math.min(.55,Math.max(0,1-Math.hypot(gx,gy)*2.6)*Math.max(0,n-.55)*2.2);
+const gx=x/LW-.5+.35*Math.sin(t*.11),gy=y/LH-.5+.35*Math.cos(t*.085);
+let g=Math.min(.55,Math.max(0,1-Math.hypot(gx,gy)*2.6)*Math.max(0,n-.55)*2.2);
+if(P.hover){const dd=Math.hypot(x/LW-P.sx,(y/LH-P.sy)*.8);g+=Math.exp(-dd*dd*16)*.5;}
+g=Math.min(.62,g);
 return[c[0]+g*(255-c[0]),c[1]+g*(92-c[1]),c[2]+g*(30-c[2])];});}},
-{id:'turb',sec:'grounds',num:'02',name:'Turbulence',chip:'ground',h:400,
-desc:'Ridged noise: the same field with its valleys folded up. Sharp dark veins, good under glassy UI cards.',
+{id:'turb',sec:'grounds',num:'02',name:'Turbulence',chip:'ground',h:400,heavy:true,foff:1,
+desc:'Ridged noise: the same field with its valleys folded up. Sharp dark veins, good under glassy UI cards. Hover to heat the veins under the cursor.',
 ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.8,fmt:v=>v.toFixed(1)},{k:'contrast',label:'CONTRAST',min:.5,max:4,step:.05,val:2,fmt:v=>v.toFixed(1)}],
-par:s=>'scale '+s.scale.toFixed(1)+' · contrast '+s.contrast.toFixed(1)+' · ridged',
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*s.scale,y/80*s.scale+7.3,t*.06,4);
+par:s=>'scale '+s.scale.toFixed(1)+' · contrast '+s.contrast.toFixed(1)+' · ridged · hover to heat',
+draw(ctx,w,h,t,s,dt,P){const LW=208,LH=130;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm(x/LW*s.scale,y/LH*s.scale+7.3,t*.06,4);
 const r=1-Math.abs(n*2-1);
-return inkRamp(Math.pow(clamp(r,0,1),2.2)*s.contrast);});
+let v=Math.pow(clamp(r,0,1),2.2)*s.contrast;
+if(P.hover){const dd=Math.hypot(x/LW-P.sx,(y/LH-P.sy)*.8);v+=Math.exp(-dd*dd*14)*.55;}
+return inkRamp(v);});
 ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22*Math.min(1,s.contrast/2);
-ctx.filter='blur(9px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);ctx.restore();ctx.filter='none';}},
-{id:'dents',sec:'grounds',num:'03',name:'Dents',chip:'ground',h:400,
-desc:'Noise pushed through a steep power. Craters and highlights only, most of the frame stays ground. Reads pressed, not painted.',
+ctx.filter='blur(9px)';ctx.drawImage(this.field.cache['208_130'].c,0,0,w,h);ctx.restore();ctx.filter='none';}},
+{id:'dents',sec:'grounds',num:'03',name:'Dents',chip:'ground',h:400,heavy:true,foff:2,
+desc:'Noise pushed through a steep power. Craters and highlights only, most of the frame stays ground. Drag to pan; press to press a dent into the surface.',
 ctl:[{k:'depth',label:'DEPTH',min:1,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},{k:'scale',label:'SCALE',min:.5,max:5,step:.1,val:3.1,fmt:v=>v.toFixed(1)}],
-par:s=>'depth '+s.depth.toFixed(1)+' · scale '+s.scale.toFixed(1),
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*s.scale,y/80*s.scale+11.9,t*.05,3);
+par:s=>'depth '+s.depth.toFixed(1)+' · scale '+s.scale.toFixed(1)+' · press to dent',
+init(s){s.ox=0;s.oy=0;s.vx=0;s.vy=0;},
+draw(ctx,w,h,t,s,dt,P){
+if(P.down){s.ox+=P.dx*640;s.oy+=P.dy*400;P.dx=0;P.dy=0;}
+else{const k=26,c=2*Math.sqrt(k)*.75;s.vx+=(-s.ox*k-s.vx*c)*dt;s.vy+=(-s.oy*k-s.vy*c)*dt;s.ox+=s.vx*dt;s.oy+=s.vy*dt;}
+const LW=208,LH=130,oxp=s.ox*LW/640,oyp=s.oy*LH/400;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+let n=fbm((x-oxp)/LW*s.scale,(y-oyp)/LH*s.scale+11.9,t*.05,3);
+if(P.down){const dd=Math.hypot(x/LW-P.x,(y/LH-P.y)*.8);n-=Math.exp(-dd*dd*22)*.3;}
 const v=Math.pow(clamp((n-.44)*2.0,0,1),s.depth);
 return inkRamp(v*1.7);});}},
-{id:'mod',sec:'grounds',num:'04',name:'Mod bands',chip:'ground',h:400,
-desc:'Noise modulated by a slow sine. Horizontal pressure bands, like a contour scan. Pitch changes the band spacing.',
+{id:'mod',sec:'grounds',num:'04',name:'Mod bands',chip:'ground',h:400,heavy:true,foff:3,
+desc:'Noise modulated by a slow sine. Horizontal pressure bands, like a contour scan. Pitch changes the band spacing; drag scrubs phase, hover lifts a band.',
 ctl:[{k:'pitch',label:'PITCH',min:.2,max:2.5,step:.05,val:.8,fmt:v=>v.toFixed(2)},{k:'drift',label:'DRIFT',min:0,max:3,step:.05,val:.8,fmt:v=>v.toFixed(2)}],
-par:s=>'pitch '+s.pitch.toFixed(2)+' · drift '+s.drift.toFixed(2),
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*2.4,y/80*2.4+21.1,t*s.drift*.05,3);
-const m=n+.4*Math.sin(y/80*40*s.pitch+n*7+t*s.drift*1.6);
-const v=clamp((m-.42)*1.7,0,1);const c=inkRamp(v);
+par:s=>'pitch '+s.pitch.toFixed(2)+' · drift '+s.drift.toFixed(2)+' · drag to scrub',
+init(s){s.ph=0;},
+draw(ctx,w,h,t,s,dt,P){
+if(P.down){s.ph+=P.dx*5;P.dx=0;}
+const LW=208,LH=130;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm(x/LW*2.4,y/LH*2.4+21.1,t*s.drift*.05,3);
+let m=n+.4*Math.sin(y/LH*40*s.pitch+n*7+t*s.drift*1.6+s.ph);
+let v=clamp((m-.42)*1.7,0,1);
+if(P.hover){const dd=Math.hypot(x/LW-P.sx,(y/LH-P.sy)*.8);v=clamp(v+Math.exp(-dd*dd*10)*.3,0,1);}
+const c=inkRamp(v);
 const a=Math.max(0,v-.8)*3;return[c[0]+a*(255-c[0]),c[1]+a*(92-c[1]),c[2]+a*(30-c[2])];});}},
 {id:'embers',sec:'grounds',num:'05',name:'Ember drift',chip:'ground',h:400,
-desc:'Sparse particles rising on black. The only ground that moves as objects, not fields. Keep them few or it reads as rain.',
+desc:'Sparse particles rising on black. The only ground that moves as objects, not fields. Keep them few or it reads as rain. Embers scatter off the cursor; drag to gust.',
 ctl:[{k:'density',label:'DENSITY',min:20,max:140,step:1,val:70},{k:'wind',label:'WIND',min:-1,max:1,step:.05,val:.2,fmt:v=>v.toFixed(2)}],
-par:s=>'n '+s.density+' · wind '+s.wind.toFixed(2)+' · r 1–2px',
-init(s){s.pts=[];},
-draw(ctx,w,h,t,s,dt){
+par:s=>'n '+s.density+' · wind '+s.wind.toFixed(2)+' · cursor scatters',
+init(s){s.pts=[];s.gust=0;},
+draw(ctx,w,h,t,s,dt,P){
 while(s.pts.length<s.density)s.pts.push({x:Math.random()*w,y:Math.random()*h,v:14+Math.random()*30,ph:Math.random()*7,r:.8+Math.random()*1.6});
 s.pts.length=s.density;
+s.gust+=((P.down?P.vx*260:0)-s.gust)*Math.min(1,dt*3);
+const px=P.sx*w,py=P.sy*h,pr=110;
 ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-ctx.save();
-for(const p of s.pts){p.y-=p.v*dt;p.x+=s.wind*22*dt;
+for(const p of s.pts){p.y-=p.v*dt;p.x+=(s.wind*22+s.gust)*dt;
+const dx=p.x-px,dy=p.y-py,d2=dx*dx+dy*dy;
+if(d2<pr*pr){const d=Math.sqrt(d2)+.01,f=1-d/pr;p.x+=dx/d*f*150*dt;p.y+=dy/d*f*70*dt;}
 if(p.y<-4){p.y=h+4;p.x=Math.random()*w;}
-const a=.25+.75*Math.abs(Math.sin(t*1.7+p.ph));
-ctx.globalAlpha=a*.9;ctx.fillStyle='#FF5C30';
+if(p.x<-4)p.x=w+4;if(p.x>w+4)p.x=-4;
+const al=.25+.75*Math.abs(Math.sin(t*1.7+p.ph));
+ctx.globalAlpha=al*.9;ctx.fillStyle='#FF5C30';
 ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
-ctx.globalAlpha=a*.16;ctx.beginPath();ctx.arc(p.x,p.y,p.r*3,0,7);ctx.fill();}
-ctx.restore();ctx.globalAlpha=1;}},
+ctx.globalAlpha=al*.16;ctx.beginPath();ctx.arc(p.x,p.y,p.r*3,0,7);ctx.fill();}
+ctx.globalAlpha=1;}},
 {id:'grain',sec:'grounds',num:'06',name:'Grain',chip:'overlay',h:400,
-desc:'Animated monochrome speckle, the finish pass on every piece. Amount is what you see, size keeps it fine at cover pixel density.',
+desc:'Animated monochrome speckle, the finish pass on every piece. Amount is what you see, size keeps it fine at cover pixel density. Hover wipes it clean; it rains back.',
 ctl:[{k:'amount',label:'AMOUNT',min:4,max:60,step:1,val:24},{k:'size',label:'SIZE',min:1,max:3,step:1,val:1}],
-par:s=>'amount '+s.amount+' · size '+s.size+'px',
-draw(ctx,w,h,t,s){const lw=Math.max(20,Math.round(160/s.size)),lh=Math.max(13,Math.round(100/s.size));
+par:s=>'amount '+s.amount+' · size '+s.size+'px · hover to wipe',
+draw(ctx,w,h,t,s,dt,P){const lw=Math.max(20,Math.round(160/s.size)),lh=Math.max(13,Math.round(100/s.size));
 const key='g'+s.size;const o=this.field.cache[key]||(this.field.cache[key]=(()=>{const c=document.createElement('canvas');c.width=lw;c.height=lh;const x=c.getContext('2d');return{c:c,x:x,img:x.createImageData(lw,lh)};})());
 const d=o.img.data;let i=0;
 for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){
-const v=(Math.random()*2-1)*s.amount*2.2;
+let v=(Math.random()*2-1)*s.amount*2.2;
+if(P.hover){const dd=Math.hypot(x/lw-P.sx,(y/lh-P.sy)*.8);v*=1-Math.exp(-dd*dd*10)*.92;}
 d[i++]=clamp(26+v,0,255);d[i++]=clamp(25+v*.96,0,255);d[i++]=clamp(21+v*.9,0,255);d[i++]=255;}
 o.x.putImageData(o.img,0,0);ctx.imageSmoothingEnabled=false;
-ctx.drawImage(o.c,0,0,w,h);}});ATOMS.push(
-{id:'dotclock',sec:'readouts',num:'07',name:'Dot matrix clock',chip:'readout',h:400,
-desc:'The Dot Matrix clock as an atom: a 3×5 dot glyph set, pitch as the only knob. Colon holds the single accent.',
+ctx.drawImage(o.c,0,0,w,h);}});
+ATOMS.push(
+{id:'dotclock',sec:'readouts',num:'07',name:'Dot matrix clock',chip:'readout',h:400,grab:true,
+desc:'The Dot Matrix clock as an atom: a 3×5 dot glyph set, pitch as the only knob. Colon holds the single accent. Drag sideways to size it; the slider follows your hand.',
 ctl:[{k:'pitch',label:'PITCH',min:8,max:20,step:1,val:13}],
-par:s=>'glyph 3×5 · pitch '+s.pitch+'px',
-draw(ctx,w,h,t,s){const d=new Date();
+par:s=>'glyph 3×5 · pitch '+Math.round(s.pitch)+'px · drag to size',
+init(s){s.p0=13;},
+press(s,P){s.p0=s.pitch;},
+move(s,P){const v=clamp(Math.round(s.p0+P.dx*36),8,20);if(v!==s.pitch)this.setCtl('pitch',v);},
+draw(ctx,w,h,t,s,dt,P){const d=new Date();
 const hh=String((d.getHours()%12)||12),mm=String(d.getMinutes()).padStart(2,'0');
-const str=hh+':'+mm;const P=s.pitch,g=P*2.4;
-let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*P+g-P;
-tw-=g;let x=(w-tw)/2;const y=h/2-2.5*P;
+const str=hh+':'+mm;const Q=s.pitch,g=Q*2.4;
+let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*Q+g-Q;tw-=g;
+let x=(w-tw)/2;const y=h/2-2.5*Q;
 ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
 const DG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001011001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 for(const ch of str){const on=(ch===':')&&((t%1)<.6);
-ctx.fillStyle=ch===':'?'#FF5C30':'#F2ECDE';ctx.globalAlpha=ch===':'?(on?1:.25):1;
-const m=DG[ch];const cw=(ch===':'?2.4:4)*P;
+const m=DG[ch];const cw=(ch===':'?2.4:4)*Q;
 for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(m[r*3+c]==='1'){
-ctx.beginPath();ctx.arc(x+c*P+P/2,y+r*P+P/2,P*.42,0,7);ctx.fill();}
+const dx=x+c*Q+Q/2,dy=y+r*Q+Q/2;
+let al=ch===':'?(on?1:.25):1;
+if(P.hover){const dd=Math.hypot(dx-P.sx*w,dy-P.sy*h)/(Q*5);al=clamp(al+Math.exp(-dd*dd*2)*.6,0,1);}
+ctx.globalAlpha=al;ctx.fillStyle=ch===':'?'#FF5C30':'#F2ECDE';
+ctx.beginPath();ctx.arc(dx,dy,Q*.42,0,7);ctx.fill();}
 x+=cw+g;}
 ctx.globalAlpha=1;}},
 {id:'heatword',sec:'readouts',num:'08',name:'Heat word',chip:'readout',h:400,
-desc:'Kinetic emphasis: the active character blooms through pink rim, blue, yellow band into a red core, then cools off. One active at a time.',
+desc:'Kinetic emphasis: the active character blooms through pink rim, blue, yellow band into a red core, then cools off. The heat follows your cursor across the word; press to flare.',
 ctl:[{k:'heat',label:'HEAT',min:.2,max:1,step:.05,val:1,fmt:v=>v.toFixed(2)},{k:'speed',label:'SPEED',min:.2,max:2,step:.05,val:1,fmt:v=>v.toFixed(2)}],
-par:s=>'ramp pink>blue>yellow>red · heat '+s.heat.toFixed(2)+' · speed '+s.speed.toFixed(2),
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+par:s=>'ramp pink>blue>yellow>red · heat '+s.heat.toFixed(2)+' · heat follows cursor',
+init(s){s.bend=0;s.burst=0;},
+press(s,P){s.burst=1;},
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
 const word='COVER OS';ctx.font='700 92px "Space Mono",monospace';ctx.textBaseline='middle';
-const cw=ctx.measureText('M').width;const tw=word.length*cw;let x=(w-tw)/2+cw/2;const y=h/2;
-const cyc=(t*.55*s.speed)%word.length;
+const cw=ctx.measureText('M').width;const tw=word.length*cw;const x0=(w-tw)/2+cw/2;const y=h/2;
+const auto=(t*.55*s.speed)%word.length;
+s.bend+=(((P.hover||P.down)?1:0)-s.bend)*Math.min(1,dt*6);
+s.burst*=Math.exp(-dt*2.2);
+const pidx=clamp((P.sx*w-x0)/cw,0,word.length-1);
+const cyc=mix(auto,pidx,s.bend*.92);
 for(let i=0;i<word.length;i++){const ch=word[i];
 const d=Math.min(Math.abs(cyc-i),Math.abs(cyc-i-word.length),Math.abs(cyc-i+word.length));
-const heat=clamp(1-d*.9,0,1)*s.heat;
-if(heat<=0.02){ctx.fillStyle='#3A3833';ctx.fillText(ch,x,y);}
+let heat=clamp(1-d*.9,0,1)*s.heat;
+heat=clamp(heat+s.burst*Math.exp(-Math.pow(i-pidx,2)*.8),0,1);
+const cx=x0+i*cw;
+if(heat<=0.02){ctx.fillStyle='#3A3833';ctx.fillText(ch,cx,y);}
 else{const R=heat*95;
-let g=ctx.createRadialGradient(x,y,0,x,y,R);
+let g=ctx.createRadialGradient(cx,y,0,cx,y,R);
 g.addColorStop(0,'rgba(255,61,31,'+(.85*heat)+')');
 g.addColorStop(.35,'rgba(245,195,59,'+(.5*heat)+')');
 g.addColorStop(.62,'rgba(111,168,220,'+(.32*heat)+')');
 g.addColorStop(.85,'rgba(232,160,160,'+(.18*heat)+')');
 g.addColorStop(1,'rgba(232,160,160,0)');
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
-ctx.fillStyle=heat>.6?'#FFF6E8':'#F2ECDE';ctx.fillText(ch,x,y);}
-x+=cw;}}}
-,
-{id:'marquee',sec:'readouts',num:'09',name:'Marquee ticker',chip:'readout',h:400,
-desc:'One-line ticker for titles that will not fit. Mono caps, wide tracking, hard wrap without a fade: it should read like a readout, not a banner ad.',
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,y,R,0,7);ctx.fill();
+ctx.fillStyle=heat>.6?'#FFF6E8':'#F2ECDE';ctx.fillText(ch,cx,y);}}}},
+{id:'marquee',sec:'readouts',num:'09',name:'Marquee ticker',chip:'readout',h:400,grab:true,
+desc:'One-line ticker for titles that will not fit. Mono caps, wide tracking, hard wrap without a fade. Grab it and throw it: it keeps your flick, then eases back to speed.',
 ctl:[{k:'speed',label:'SPEED',min:20,max:200,step:5,val:80}],
-par:s=>'speed '+s.speed+'px/s · mono caps',
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+par:s=>'speed '+s.speed+'px/s · mono caps · drag to throw',
+init(s){s.off=0;s.fv=0;},
+release(s,P){s.fv=-P.vx*640;},
+draw(ctx,w,h,t,s,dt,P){
+if(P.down){s.off-=P.dx*640;P.dx=0;s.fv=0;}
+else{s.off+=(s.speed+s.fv)*dt;s.fv*=Math.exp(-dt*2.5);}
+ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
 const txt='NOW PLAYING · NINTH WAVE — HOLD · OCEAN EYES · ';
 ctx.font='400 26px "Space Mono",monospace';ctx.textBaseline='middle';
-const tw=ctx.measureText(txt).width;let x=-((t*s.speed)%tw);
+const tw=ctx.measureText(txt).width;
+const off=((s.off%tw)+tw)%tw;let x=-off;
 ctx.fillStyle='#F2ECDE';
 while(x<w){ctx.fillText(txt,x,h/2);x+=tw;}
 ctx.fillStyle='rgba(10,10,10,.7)';ctx.fillRect(0,0,26,h);ctx.fillRect(w-26,0,26,h);}},
-{id:'odo',sec:'readouts',num:'10',name:'Odometer',chip:'readout',h:400,
-desc:'Rolling counter for steps, focus minutes, anything that ticks up. Digits travel the short way with a quint-out settle, no linear spins.',
-ctl:[{btn:'TICK',fn:s=>{const cur=Math.floor(s.val);const nx=cur+1+Math.floor(Math.random()*9);
-s.from=cur;s.val=nx;s.t0=performance.now();}}],
-par:s=>'value '+String(Math.floor(s.val)).padStart(4,'0')+' · quint out 600ms',
-init(s){s.val=6204;s.from=6204;s.t0=-1e9;},
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const p=clamp((performance.now()-s.t0)/600,0,1),e=1-Math.pow(1-p,5);
-const disp=s.from+(Math.floor(s.val)-s.from)*e;
+{id:'odo',sec:'readouts',num:'10',name:'Odometer',chip:'readout',h:400,grab:true,
+desc:'Rolling counter for steps, focus minutes, anything that ticks up. Drag to spin the digits; they settle on a whole number with overshoot. Tap or TICK to advance.',
+ctl:[{btn:'TICK',fn:s=>{s.q0=s.v;s.q1=Math.floor(s.v)+1+Math.floor(Math.random()*9);s.qt=performance.now();s.mode='quint';}}],
+par:s=>'value '+String(Math.floor(s.v)).padStart(4,'0')+' · drag to spin · tap to tick',
+init(s){s.v=6204;s.sv=0;s.mode='idle';s.q0=6204;s.q1=6204;s.qt=-1e9;s.target=6204;},
+click(s){s.q0=s.v;s.q1=Math.floor(s.v)+1+Math.floor(Math.random()*9);s.qt=performance.now();s.mode='quint';},
+press(s,P){s.mode='drag';},
+release(s,P){s.target=Math.round(s.v);s.sv=P.vx*30;s.mode='spring';},
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+if(P.down){s.v+=P.dx*30;P.dx=0;}
+let disp=s.v;
+if(s.mode==='quint'){const p=clamp((performance.now()-s.qt)/600,0,1),e=easeOutQuint(p);
+disp=s.q0+(s.q1-s.q0)*e;
+if(p>=1){s.v=s.q1;s.mode='idle';}}
+else if(s.mode==='spring'){const k=170,c=2*Math.sqrt(k)*.5;
+s.sv+=((s.target-s.v)*k-s.sv*c)*dt;s.v+=s.sv*dt;
+if(Math.abs(s.target-s.v)<.02&&Math.abs(s.sv)<.6){s.v=s.target;s.mode='idle';}
+disp=s.v;}
 ctx.font='700 130px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
 const str=String(Math.floor(disp)).padStart(4,'0');const cw=ctx.measureText('8').width;
 const total=cw*4;let x=w/2-total/2+cw/2;
 for(let i=0;i<4;i++){ctx.fillStyle='#F2ECDE';ctx.fillText(str[i],x+i*cw,h/2);}
-if(p<1){ctx.fillStyle='rgba(255,92,48,'+(1-p)*.9+')';
-ctx.fillRect(w/2-total/2,h/2+58,total*(1-p),3);}
+if(s.mode!=='idle'){ctx.fillStyle='rgba(255,92,48,.9)';
+ctx.fillRect(w/2-total/2,h/2+58,total,3);}
 ctx.textAlign='left';}},
 {id:'wipe',sec:'readouts',num:'11',name:'Scan wipe',chip:'transition',h:400,
-desc:'Diagonal reveal with an orange scan edge. The one transition the cover gets; runs once per tap, then rests.',
+desc:'Diagonal reveal with an orange scan edge. The one transition the cover gets; runs once per tap, then rests. Hover to see where the edge would land.',
 ctl:[{btn:'RUN',fn:s=>{s.p=0;}}],
-par:s=>s.p<0?'idle · tap RUN':'p '+s.p.toFixed(2),
+par:s=>s.p<0?'idle · tap RUN · hover to preview':'p '+s.p.toFixed(2),
 init(s){s.p=-1;},
 click(s){s.p=0;},
-draw(ctx,w,h,t,s,dt){ctx.fillStyle='#121110';ctx.fillRect(0,0,w,h);
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#121110';ctx.fillRect(0,0,w,h);
 const lines=['01 OVERTURE','02 NINTH WAVE','03 HOLD','04 EBB','05 SOUND','06 RETURN'];
 ctx.font='400 24px "Space Mono",monospace';ctx.textBaseline='middle';
 lines.forEach((L,i)=>{ctx.fillStyle='#4A473F';ctx.fillText(L,64,84+i*44);});
+if(s.p<0&&P.hover){const ex=P.sx*w;
+const gr=ctx.createLinearGradient(ex-46,0,ex+46,0);
+gr.addColorStop(0,'rgba(255,92,48,0)');gr.addColorStop(.5,'rgba(255,92,48,.16)');gr.addColorStop(1,'rgba(255,92,48,0)');
+ctx.fillStyle=gr;ctx.fillRect(ex-46,0,92,h);}
 if(s.p>=0){s.p=Math.min(1,s.p+dt*1.1);
 const e=easeOutQuint(s.p);const edge=-80+e*(w+200);
 ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(edge,0);ctx.lineTo(edge-120,h);ctx.lineTo(0,h);ctx.closePath();ctx.clip();
@@ -272,78 +374,109 @@ const gr=ctx.createLinearGradient(edge,0,edge-120,h);
 gr.addColorStop(0,'rgba(255,92,48,.9)');gr.addColorStop(1,'rgba(255,92,48,0)');
 ctx.strokeStyle=gr;ctx.lineWidth=5;ctx.beginPath();
 ctx.moveTo(edge,0);ctx.lineTo(edge-120,h);ctx.stroke();
-if(s.p>=1&&t%3<1)s.p=-1;}}}
-,
-{id:'duotone',sec:'imgfx',num:'12',name:'Duotone',chip:'image',h:400,
-desc:'The Ink photo treatment: two inks, black to orange. Threshold sets where ground starts, gain sets how fast it climbs. Whites stay paper, never blown.',
+if(s.p>=1&&t%3<1)s.p=-1;}}});
+ATOMS.push(
+{id:'duotone',sec:'imgfx',num:'12',name:'Duotone',chip:'image',h:400,heavy:true,foff:0,grab:true,
+desc:'The Ink photo treatment: two inks, black to orange. Threshold sets where ground starts, gain sets how fast it climbs. Whites stay paper, never blown. Drag on the image to tune it; the sliders follow.',
 ctl:[{k:'lo',label:'THRESHOLD',min:.2,max:.9,step:.02,val:.45,fmt:v=>v.toFixed(2)},{k:'gain',label:'GAIN',min:.5,max:4,step:.05,val:2.6,fmt:v=>v.toFixed(1)}],
-par:s=>'lo '+s.lo.toFixed(2)+' · gain '+s.gain.toFixed(1)+' · inks #0A0A0A>#FF5C30',
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*1.6,y/80*1.6+31.7,t*.04,4);
+par:s=>'lo '+s.lo.toFixed(2)+' · gain '+s.gain.toFixed(1)+' · inks #0A0A0A>#FF5C30 · drag to tune',
+init(s){s.lo0=.45;s.gain0=2.6;},
+press(s,P){s.lo0=s.lo;s.gain0=s.gain;},
+move(s,P){this.setCtl('lo',clamp(s.lo0+P.dx*1.4,.2,.9));this.setCtl('gain',clamp(s.gain0+P.dy*8,.5,4));parText(this);},
+draw(ctx,w,h,t,s,dt,P){const LW=208,LH=130;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm(x/LW*1.6,y/LH*1.6+31.7,t*.04,4);
 return inkRamp((n-s.lo)*s.gain);});}},
 {id:'halftone',sec:'imgfx',num:'13',name:'Halftone',chip:'image',h:400,
-desc:'Photo as a dot field, same dot system as the clock. Dot pitch follows luminance; nothing else. This is how Dot Matrix swallows an image.',
+desc:'Photo as a dot field, same dot system as the clock. Dot pitch follows luminance; nothing else. This is how Dot Matrix swallows an image. The dots swell toward your cursor.',
 ctl:[{k:'cell',label:'PITCH',min:5,max:16,step:1,val:9},{k:'gain',label:'GAIN',min:.5,max:2,step:.05,val:1,fmt:v=>v.toFixed(2)}],
-par:s=>'cell '+s.cell+'px · dots #FAFAFA on #0A0A0A',
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const c=s.cell;ctx.fillStyle='#FAFAFA';
+par:s=>'cell '+s.cell+'px · dots #FAFAFA on #0A0A0A · hover to swell',
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const c=s.cell;const px=P.sx*w,py=P.sy*h;
 for(let y=c/2;y<h;y+=c)for(let x=c/2;x<w;x+=c){
 const n=fbm(x/640*2.2,y/400*2.2+41.3,t*.03,4);
-const v=clamp((n-.42)*1.9,0,1)*s.gain;
+let v=clamp((n-.42)*1.9,0,1)*s.gain;
+if(P.hover||P.down){const dd=Math.hypot(x-px,y-py)/130;v=clamp(v+Math.exp(-dd*dd*2)*(P.down?.75:.4),0,1);}
 const r=v*c*.55;
 if(r>.4){ctx.fillStyle=v>.8?'#FF5C30':'#FAFAFA';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}}},
 {id:'ascii',sec:'imgfx',num:'14',name:'ASCII field',chip:'image',h:400,
-desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Ink on black; the top of the ramp carries the accent.',
+desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Ink on black; the top of the ramp carries the accent. The ramp heats up around your cursor.',
 ctl:[{k:'cell',label:'DENSITY',min:8,max:20,step:1,val:12}],
-par:s=>'ramp " .:-=+*#%@" · cell '+s.cell+'px',
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const CH=' .:-=+*#%@';const c=s.cell;
+par:s=>'ramp " .:-=+*#%@" · cell '+s.cell+'px · hover to heat',
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const CH=' .:-=+*#%@';const c=s.cell;const px=P.sx*w,py=P.sy*h;
 ctx.font='400 '+(c+1)+'px "Space Mono",monospace';ctx.textBaseline='top';ctx.textAlign='center';
 for(let y=c/2;y<h;y+=c)for(let x=c/2;x<w;x+=c){
 const n=fbm(x/640*2.4,y/400*2.4+51.9,t*.02,4);
-const v=clamp((n-.4)*2,0,1);const idx=Math.min(9,Math.floor(v*9.99));
+let v=clamp((n-.4)*2,0,1);
+if(P.hover){const dd=Math.hypot(x-px,y-py)/140;v=clamp(v+Math.exp(-dd*dd*2)*.55,0,1);}
+const idx=Math.min(9,Math.floor(v*9.99));
 ctx.fillStyle=idx>=8?'#FF5C30':idx>=5?'#B9B3A6':'#57534A';
 ctx.fillText(CH[idx],x,y);}
 ctx.textAlign='left';}},
-{id:'scanlines',sec:'imgfx',num:'15',name:'Scanlines',chip:'image',h:400,
-desc:'CRT roll over a duotone. Lines every N px, drifting slowly. Use at low contrast or the cover reads as a TikTok filter.',
+{id:'scanlines',sec:'imgfx',num:'15',name:'Scanlines',chip:'image',h:400,heavy:true,foff:1,
+desc:'CRT roll over a duotone. Lines every N px, drifting slowly. Use at low contrast or the cover reads as a TikTok filter. The scan glows where your cursor sits.',
 ctl:[{k:'gap',label:'SPACING',min:3,max:14,step:1,val:7},{k:'roll',label:'ROLL',min:0,max:30,step:1,val:12}],
-par:s=>'gap '+s.gap+'px · roll '+s.roll+'px/s',
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*1.8,y/80*1.8+61.1,t*.04,4);
+par:s=>'gap '+s.gap+'px · roll '+s.roll+'px/s · cursor glows',
+draw(ctx,w,h,t,s,dt,P){const LW=208,LH=130;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm(x/LW*1.8,y/LH*1.8+61.1,t*.04,4);
 return inkRamp((n-.45)*2.4);});
 ctx.fillStyle='rgba(5,5,5,.55)';
 const off=(t*s.roll)%s.gap;
-for(let y=-s.gap+off;y<h;y+=s.gap)ctx.fillRect(0,y,w,Math.max(1,s.gap*.38));}},
-{id:'bloom',sec:'imgfx',num:'16',name:'Bloom pass',chip:'image',h:400,
-desc:'Soft glow on everything above the threshold. One blur pass in screen space, additive. This is the warm air over embers and heat words.',
+const psy=P.sy*h;
+for(let y=-s.gap+off;y<h;y+=s.gap){
+ctx.fillRect(0,y,w,Math.max(1,s.gap*.38));
+if(P.hover){const d=Math.abs(y-psy);if(d<90){ctx.fillStyle='rgba(255,92,48,'+((1-d/90)*.5).toFixed(3)+')';ctx.fillRect(0,y,w,Math.max(1,s.gap*.38));ctx.fillStyle='rgba(5,5,5,.55)';}}}}},
+{id:'bloom',sec:'imgfx',num:'16',name:'Bloom pass',chip:'image',h:400,heavy:true,foff:2,
+desc:'Soft glow on everything above the threshold. One blur pass in screen space, additive. This is the warm air over embers and heat words. Hover and the warm air follows you.',
 ctl:[{k:'glow',label:'GLOW',min:0,max:1,step:.05,val:.45,fmt:v=>v.toFixed(2)},{k:'radius',label:'RADIUS',min:2,max:24,step:1,val:10}],
-par:s=>'radius '+s.radius+'px · alpha '+s.glow.toFixed(2),
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
-const n=fbm(x/128*1.7,y/80*1.7+71.5,t*.05,4);
+par:s=>'radius '+s.radius+'px · alpha '+s.glow.toFixed(2)+' · cursor carries the glow',
+draw(ctx,w,h,t,s,dt,P){const LW=208,LH=130;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const n=fbm(x/LW*1.7,y/LH*1.7+71.5,t*.05,4);
 const v=clamp((n-.52)*3,0,1);return inkRamp(v*1.4);});
 ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.glow;
-ctx.filter='blur('+s.radius+'px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);
-ctx.restore();ctx.filter='none';}}
-,
-{id:'goo',sec:'goo',num:'17',name:'Metaball goo',chip:'motion',h:400,
-desc:'The editor wheels in miniature: blobs necking and leaning toward the active one, which heats through pink, blue, yellow into a red core while the far blobs stay grey. Tap to move the heat.',
+ctx.filter='blur('+s.radius+'px)';ctx.drawImage(this.field.cache['208_130'].c,0,0,w,h);
+ctx.restore();ctx.filter='none';
+if(P.hover){const px=P.sx*w,py=P.sy*h,R=130;
+const g=ctx.createRadialGradient(px,py,0,px,py,R);
+g.addColorStop(0,'rgba(255,120,60,'+Math.min(.5,s.glow*.55).toFixed(3)+')');g.addColorStop(1,'rgba(255,120,60,0)');
+ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;
+ctx.fillRect(px-R,py-R,R*2,R*2);ctx.restore();}}});
+ATOMS.push(
+{id:'goo',sec:'goo',num:'17',name:'Metaball goo',chip:'motion',h:400,grab:true,
+desc:'The editor wheels in miniature: blobs necking and leaning toward the active one, which heats through pink, blue, yellow into a red core while the far blobs stay grey. Grab a blob and drag it anywhere; it springs home with a bounce. Tap empty space to move the heat.',
 ctl:[{k:'tension',label:'TENSION',min:.05,max:1,step:.05,val:.5,fmt:v=>v.toFixed(2)},{k:'heat',label:'HEAT',min:.2,max:1,step:.05,val:1,fmt:v=>v.toFixed(2)}],
-par:s=>'4 blobs · tension '+s.tension.toFixed(2)+' · heat '+s.heat.toFixed(2)+' · tap to move',
-init(s){s.act=1;s.t0=0;},
-click(s){s.act=(s.act+1)%4;s.t0=performance.now();},
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,160,100,(x,y)=>{
-const px=x/160*w,py=y/100*h;
+par:s=>'4 blobs · tension '+s.tension.toFixed(2)+' · heat '+s.heat.toFixed(2)+' · grab a blob',
+init(s){s.act=1;s.t0=0;s.bx=[.22,.44,.66,.86].map(v=>v*640);s.by=[.62,.44,.5,.6].map(v=>v*400);
+s.vx=[0,0,0,0];s.vy=[0,0,0,0];s.drag=-1;},
+press(s,P){const px=P.x*640,py=P.y*400;let best=0,bd=1e9;
+for(let i=0;i<4;i++){const d=Math.hypot(s.bx[i]-px,s.by[i]-py);if(d<bd){bd=d;best=i;}}
+if(bd<95){s.drag=best;}else{s.drag=-1;s.act=(s.act+1)%4;s.t0=performance.now();}},
+release(s,P){if(s.drag>=0){s.vx[s.drag]+=P.vx*640*.9;s.vy[s.drag]+=P.vy*400*.9;}s.drag=-1;},
+draw(ctx,w,h,t,s,dt,P){
 const now=performance.now();const k=clamp((now-s.t0)/450,0,1),e=1-Math.pow(1-k,3);
-const anchors=[[.22,.62],[.44,.44],[.66,.5],[.86,.6]];
+const anchors=[[.22,.62],[.44,.44],[.66,.5],[.86,.6]].map(q=>[q[0]*w,q[1]*h]);
 const A=anchors[s.act];
+for(let i=0;i<4;i++){
+let tx,ty;
+if(i===s.drag){tx=P.x*w;ty=P.y*h;}
+else{const pull=(i===s.act?0:.12+s.tension*.4)*e;
+let bx=anchors[i][0]+(A[0]-anchors[i][0])*pull,by=anchors[i][1]+(A[1]-anchors[i][1])*pull;
+if(s.drag>=0){bx=bx+(s.bx[s.drag]-bx)*.5*s.tension;by=by+(s.by[s.drag]-by)*.5*s.tension;}
+tx=bx;ty=by;}
+const kk=i===s.drag?420:120;
+const cc=2*Math.sqrt(kk)*(i===s.drag?.9:.55);
+s.vx[i]+=((tx-s.bx[i])*kk-s.vx[i]*cc)*dt;s.vy[i]+=((ty-s.by[i])*kk-s.vy[i]*cc)*dt;
+s.bx[i]+=s.vx[i]*dt;s.by[i]+=s.vy[i]*dt;}
+const LW=200,LH=125;
+this.field.blit(ctx,w,h,LW,LH,(x,y)=>{
+const px=x/LW*w,py=y/LH*h;
 let f=0;
-for(let i=0;i<4;i++){const a=anchors[i];
-let bx=a[0]*w,by=a[1]*h;
-const pull=(i===s.act?0:.12+s.tension*.4)*e;
-bx=bx+(A[0]*w-bx)*pull;by=by+(A[1]*h-by)*pull;
-const r=(i===s.act?74:60)*(1+(i===s.act?.2*e:0));
-const dx=px-bx,dy=py-by;
+for(let i=0;i<4;i++){
+const r=(i===s.act||i===s.drag?74:60)*(1+(i===s.act?.2*e:0));
+const dx=px-s.bx[i],dy=py-s.by[i];
 f+=r*r/(dx*dx+dy*dy+1);}
 if(f<.55)return[26,25,22];
 const g=clamp((f-.55)*1.15,0,1)*s.heat;
@@ -352,42 +485,66 @@ if(g<.4)return[232,160,160];
 if(g<.62)return[111,168,220];
 if(g<.82)return[245,195,59];
 return[255,61,31];});}},
-{id:'wave',sec:'goo',num:'18',name:'Waveform',chip:'motion',h:400,
-desc:'Playback bars: thin strokes, orange up to the playhead, grey past it. Never filled blocks; the bar height carries the beat.',
+{id:'wave',sec:'goo',num:'18',name:'Waveform',chip:'motion',h:400,grab:true,
+desc:'Playback bars: thin strokes, orange up to the playhead, grey past it. Never filled blocks; the bar height carries the beat. Drag to scrub; the beat keeps moving from where you leave it.',
 ctl:[{k:'speed',label:'SPEED',min:.2,max:3,step:.05,val:1.2,fmt:v=>v.toFixed(2)}],
-par:s=>'26 bars · speed '+s.speed.toFixed(2)+' · accent to playhead',
-draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const n=26,bw=w/(n*1.6),gap=bw*.6,play=12;
+par:s=>'26 bars · speed '+s.speed.toFixed(2)+' · drag to scrub',
+init(s){s.pos=0;},
+draw(ctx,w,h,t,s,dt,P){
+const n=26;
+s.pos+=s.speed*dt*.9;
+const scrub=P.hover||P.down;
+if(scrub){const target=P.x*(n-1);s.pos+=(target-s.pos)*Math.min(1,dt*14);}
+s.pos=((s.pos%n)+n)%n;
+ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const bw=w/(n*1.6),gap=bw*.6,play=Math.round(s.pos)%n;
 for(let i=0;i<n;i++){
 const a=Math.abs(Math.sin(t*2.1*s.speed+i*.55));
 const b=.6+.4*Math.sin(t*.7*s.speed+i*1.3);
-const hh=(0.18+0.72*a*b)*(h*.5);
+let hh=(0.18+0.72*a*b)*(h*.5);
+if(scrub){const dd=Math.abs(i-s.pos);hh*=1+Math.exp(-dd*dd*.5)*.3;}
 const x=40+i*(bw+gap);const on=i<=play;
 ctx.strokeStyle=on?'#FF5C30':'#3A3833';ctx.lineWidth=bw;ctx.lineCap='round';
 ctx.beginPath();ctx.moveTo(x,h/2-hh);ctx.lineTo(x,h/2+hh);ctx.stroke();}}},
-{id:'spring',sec:'goo',num:'19',name:'Spring dot',chip:'motion',h:400,
-desc:'The one easing law: spring with settle. Tap anywhere and the dot throws itself there with overshoot, leaves a short trail, lands dead.',
+{id:'spring',sec:'goo',num:'19',name:'Spring dot',chip:'motion',h:400,grab:true,
+desc:'The one easing law: spring with settle. Grab the dot and throw it; it bounces off the walls, leaves a trail, and springs back home to land dead. Tap anywhere and it throws itself there.',
 ctl:[{k:'tension',label:'TENSION',min:60,max:260,step:10,val:150}],
-par:s=>'k '+s.tension+' · ζ .55 · tap the canvas',
-init(s){s.x=.3;s.y=.5;s.vx=0;s.vy=0;s.trail=[];},
-click(s,nx,ny){s.tx=nx;s.ty=ny;},
-draw(ctx,w,h,t,s,dt){if(s.tx===undefined){s.tx=.62;s.ty=.42;}
+par:s=>'k '+s.tension+' · ζ .42 · grab and throw it',
+init(s){s.x=.3;s.y=.5;s.vx=0;s.vy=0;s.trail=[];s.grab=false;},
+press(s,P){const px=P.x*640,py=P.y*400;
+if(Math.hypot(s.x*640-px,s.y*400-py)<46)s.grab=true;},
+release(s,P){if(s.grab){s.vx+=P.vx*640*1.1;s.vy+=P.vy*400*1.1;}s.grab=false;},
+click(s,nx,ny){if(!s.grab){s.tx=nx;s.ty=ny;}},
+draw(ctx,w,h,t,s,dt,P){
+if(s.tx===undefined){s.tx=.62;s.ty=.42;}
+const k=s.tension,c=2*Math.sqrt(k)*.42;
+if(s.grab){s.tx=P.x;s.ty=P.y;s.x+=(P.x-s.x)*Math.min(1,dt*26);s.y+=(P.y-s.y)*Math.min(1,dt*26);}
+else{s.vx+=((s.tx-s.x)*k-s.vx*c)*dt;s.vy+=((s.ty-s.y)*k-s.vy*c)*dt;
+s.x+=s.vx*dt;s.y+=s.vy*dt;}
+const rx=16/640,ry=16/400;
+if(s.x<rx){s.x=rx;s.vx=Math.abs(s.vx)*.78;}
+if(s.x>1-rx){s.x=1-rx;s.vx=-Math.abs(s.vx)*.78;}
+if(s.y<ry){s.y=ry;s.vy=Math.abs(s.vy)*.78;}
+if(s.y>1-ry){s.y=1-ry;s.vy=-Math.abs(s.vy)*.78;}
+s.trail.push([s.x,s.y]);if(s.trail.length>12)s.trail.shift();
 ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
-const k=s.tension,c=2*Math.sqrt(k)*.55;
-s.vx+=((s.tx-s.x)*k-s.vx*c)*dt;s.vy+=((s.ty-s.y)*k-s.vy*c)*dt;
-s.x+=s.vx*dt;s.y+=s.vy*dt;
-s.trail.push([s.x,s.y]);if(s.trail.length>10)s.trail.shift();
-s.trail.forEach((p,i)=>{ctx.globalAlpha=i/10*.25;
+s.trail.forEach((p,i)=>{ctx.globalAlpha=i/12*.25;
 ctx.fillStyle='#FF5C30';ctx.beginPath();ctx.arc(p[0]*w,p[1]*h,9,0,7);ctx.fill();});
 ctx.globalAlpha=1;ctx.beginPath();ctx.arc(s.x*w,s.y*h,13,0,7);
 ctx.fillStyle='#FF5C30';ctx.fill();
-ctx.beginPath();ctx.arc(s.x*w,s.y*h,26,0,7);ctx.strokeStyle='rgba(255,92,48,.35)';ctx.stroke();}}
-,
+ctx.beginPath();ctx.arc(s.x*w,s.y*h,26,0,7);ctx.strokeStyle='rgba(255,92,48,.35)';ctx.stroke();}});
+ATOMS.push(
 {id:'eco1',sec:'eco',num:'20',name:'Ink night face',chip:'ecosystem',h:704,
-desc:'A cover face assembled from atoms only: FBM ground, dot-matrix clock, battery dots, grain pass, dock pills. Nothing here is a mockup; every layer is a token above.',
+desc:'A cover face assembled from atoms only: FBM ground, dot-matrix clock, battery dots, grain pass, dock pills. Nothing here is a mockup; every layer is a token above. The dock pills press like real buttons.',
 ctl:[],
-par:()=>'atoms: fbm + dotclock + grain',
-draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,110,121,(x,y)=>{
+par:()=>'atoms: fbm + dotclock + grain · pills press',
+init(s){s.pi=-1;},
+press(s,P){const w=640,h=704,dw=118,gap=14,dy=h-150;
+for(let i=0;i<4;i++){const dx=44+i*(dw+gap);
+if(P.x*w>=dx&&P.x*w<=dx+dw&&P.y*h>=dy&&P.y*h<=dy+58){s.pi=i;return;}}
+s.pi=-1;},
+release(s){s.pi=-1;},
+draw(ctx,w,h,t,s,dt,P){this.field.blit(ctx,w,h,110,121,(x,y)=>{
 const n=fbm(x/110*2.6,y/121*2.6+3.7,t*.05,3);
 const v=clamp((n-.5)*1.1,0,1)*.34;
 const dg=10+v*70;return[dg,dg*.92,dg*.8];});
@@ -399,36 +556,43 @@ ctx.fillStyle='#8A857B';ctx.fillText('THU 19.11',44,52);
 ctx.textAlign='right';ctx.fillText('11°',w-44,52);ctx.textAlign='left';
 const DG={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001011001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111',':':'000010000010000'};
 const d=new Date();const str=((d.getHours()%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');
-const P=17,g=P*2.2;let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*P+g-P;tw-=g;
+const Pq=17,g=Pq*2.2;let tw=0;for(const ch of str)tw+=(ch===':'?2.4:4)*Pq+g-Pq;tw-=g;
 let x=(w-tw)/2;const y0=h*.22;
 for(const ch of str){ctx.fillStyle=ch===':'?'#FF5C30':'#F2ECDE';
-const m=DG[ch],cw=(ch===':'?2.4:4)*P;
-for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(m[r*3+c]==='1'){ctx.beginPath();ctx.arc(x+c*P+P/2,y0+r*P+P/2,P*.42,0,7);ctx.fill();}
-x+=cw+g;}
+if(ch===':'&&(t%1)>=.6)ctx.globalAlpha=.25;
+const m=DG[ch],cw=(ch===':'?2.4:4)*Pq;
+for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(m[r*3+c]==='1'){ctx.beginPath();ctx.arc(x+c*Pq+Pq/2,y0+r*Pq+Pq/2,Pq*.42,0,7);ctx.fill();}
+ctx.globalAlpha=1;x+=cw+g;}
 ctx.fillStyle='#8A857B';ctx.font='400 13px "Space Mono",monospace';
 ctx.fillText('BATT',44,h*.44);let bx=110;
 for(let i=0;i<8;i++){ctx.fillStyle=i<4?'#FF5C30':'#26241F';
 ctx.beginPath();ctx.arc(bx+i*20,h*.44-4,4.5,0,7);ctx.fill();bx+=8;}
 ctx.fillStyle='#57534A';ctx.fillText('DOCK 26U · LABELS 22U',44,h*.49);
 const dock=['ME','MAP','FIT','SET'];const dw=118,gap=14;
-dock.forEach((L,i)=>{const dx=44+i*(dw+gap),dy=h-150;
+dock.forEach((L,i)=>{let sc=1;
+if(i===s.pi)sc=.93;else if(P.hover){const dx=44+i*(dw+gap),dy=h-150;
+const mx=P.x*w,my=P.y*h;
+if(mx>=dx&&mx<=dx+dw&&my>=dy&&my<=dy+58)sc=.97;}
+const dx=44+i*(dw+gap)+(dw-dw*sc)/2,dy=h-150+(58-58*sc)/2,dw2=dw*sc,dh2=58*sc;
 ctx.fillStyle=i===0?'#FF5C30':'#EFE9DC';
-ctx.beginPath();ctx.roundRect(dx,dy,dw,58,29);ctx.fill();
+ctx.beginPath();ctx.roundRect(dx,dy,dw2,dh2,29*sc);ctx.fill();
 ctx.fillStyle=i===0?'#0A0A0A':'#141210';
-ctx.font='400 15px "Space Mono",monospace';ctx.textAlign='center';
-ctx.fillText(L,dx+dw/2,dy+37);ctx.textAlign='left';});
+ctx.font='400 '+Math.round(15*sc)+'px "Space Mono",monospace';ctx.textAlign='center';
+ctx.fillText(L,dx+dw2/2,dy+37*sc);ctx.textAlign='left';});
 ctx.fillStyle='rgba(250,250,250,.05)';
 for(let i=0;i<70;i++)ctx.fillRect(Math.random()*w,Math.random()*h,1,1);}},
 {id:'eco2',sec:'eco',num:'21',name:'Now playing card',chip:'ecosystem',h:704,
-desc:'The media card from atoms: duotone album crop, marquee title, waveform with playhead, orange play. The card is the atoms; nothing is drawn bespoke.',
+desc:'The media card from atoms: duotone album crop, marquee title, waveform with playhead, orange play. The card is the atoms; nothing is drawn bespoke. Scrub the waveform, press play.',
 ctl:[],
-par:()=>'atoms: duotone + marquee + waveform',
-draw(ctx,w,h,t,s){ctx.fillStyle='#131110';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
-this.field.blit(ctx,w,h,96,96,(x,y)=>{
-const n=fbm(x/96*2.2+83.1,y/96*2.2+3.3,t*.05,4);
+par:()=>'atoms: duotone + marquee + waveform · scrub, press',
+init(s){s.pp=0;},
+press(s,P){if(Math.hypot(P.x*640-(640-70),P.y*704-448)<40)s.pp=1;},
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#131110';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
+this.field.blit(ctx,w,h,160,160,(x,y)=>{
+const n=fbm(x/160*2.2+83.1,y/160*2.2+3.3,t*.05,4);
 return inkRamp(clamp((n-.42)*2.4,0,1));});
 ctx.save();ctx.beginPath();ctx.roundRect(44,44,260,260,14);ctx.clip();
-ctx.drawImage(this.field.cache['96_96'].c,44,44,260,260);ctx.restore();
+ctx.drawImage(this.field.cache['160_160'].c,44,44,260,260);ctx.restore();
 ctx.font='400 13px "Space Mono",monospace';ctx.fillStyle='#8A857B';
 ctx.fillText('NOW PLAYING',330,74);
 ctx.font='600 30px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
@@ -444,53 +608,48 @@ ctx.textAlign='right';ctx.fillText('03:20',w-44,384);ctx.textAlign='left';
 ctx.fillStyle='#26241F';ctx.beginPath();ctx.roundRect(44,370,w-88,3,2);ctx.fill();
 ctx.fillStyle='#FF5C30';ctx.beginPath();ctx.roundRect(44,370,(w-88)*.38,3,2);ctx.fill();
 ctx.beginPath();ctx.arc(44+(w-88)*.38,371,6,0,7);ctx.fill();
-ctx.beginPath();ctx.arc(70,448,30,0,7);ctx.fillStyle='#3A3833';ctx.fill();
-ctx.fillStyle='#8A857B';
-ctx.beginPath();ctx.moveTo(62,436);ctx.lineTo(62,460);ctx.lineTo(80,448);ctx.closePath();ctx.fill();
-ctx.beginPath();ctx.arc(w-70,448,34,0,7);ctx.fillStyle='#FF5C30';ctx.fill();
+s.pp*=Math.exp(-dt*4);
+const pr=34*(1+s.pp*.14);
+if(P.hover&&Math.hypot(P.x*640-(w-70),P.y*704-448)<44){
+ctx.save();ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(w-70,448,pr+10,0,7);ctx.fillStyle='#FF5C30';ctx.fill();ctx.restore();}
+ctx.beginPath();ctx.arc(w-70,448,pr,0,7);ctx.fillStyle='#FF5C30';ctx.fill();
 ctx.fillStyle='#0A0A0A';
 ctx.fillRect(w-80,436,6,24);ctx.fillRect(w-66,436,6,24);
 const n=26,bw=(w-88)/(n*1.6),gap=bw*.6;
+const overWf=P.hover&&Math.abs(P.y*704-(h-96))<90;
+const play=overWf?clamp(Math.round(P.x*(w-88)/(bw+gap)),0,25):9;
 for(let i=0;i<n;i++){const a=Math.abs(Math.sin(t*2.1+i*.55));
 const b=.6+.4*Math.sin(t*.7+i*1.3);
-const hh=(0.18+0.72*a*b)*90;const x=44+i*(bw+gap);const on=i<=9;
+let hh=(0.18+0.72*a*b)*90;
+if(overWf){const dd=Math.abs(i-play);hh*=1+Math.exp(-dd*dd*.5)*.3;}
+const x=44+i*(bw+gap);const on=i<=play;
 ctx.strokeStyle=on?'#FF5C30':'#3A3833';ctx.lineWidth=bw;
 ctx.beginPath();ctx.moveTo(x,h-96-hh);ctx.lineTo(x,h-96+hh);ctx.stroke();}}},
 {id:'eco3',sec:'eco',num:'22',name:'Glance card',chip:'ecosystem',h:704,
-desc:'The night-glance card: halftone sun, tabular temp, NEXT readout. Every value here is a live atom pushed into a composition.',
+desc:'The night-glance card: halftone sun, tabular temp, NEXT readout. Every value here is a live atom pushed into a composition. The sun drifts after your cursor and settles home.',
 ctl:[],
-par:()=>'atoms: halftone + tabular numerals',
-draw(ctx,w,h,t,s){ctx.fillStyle='#0F0E0C';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
+par:()=>'atoms: halftone + tabular numerals · sun follows',
+init(s){s.px=150;s.py=170;s.vx=0;s.vy=0;},
+draw(ctx,w,h,t,s,dt,P){ctx.fillStyle='#0F0E0C';ctx.beginPath();ctx.roundRect(0,0,w,h,20);ctx.fill();
+let tx=150,ty=170;
+if(P.hover){tx=P.x*640;ty=P.y*704;}
+const k=30,c=2*Math.sqrt(k)*.8;
+s.vx+=((tx-s.px)*k-s.vx*c)*dt;s.vy+=((ty-s.py)*k-s.vy*c)*dt;
+s.px+=s.vx*dt;s.py+=s.vy*dt;
+const cx=s.px,cy=s.py,R=76,cell=15;
 ctx.fillStyle='#FAFAFA';
-const cx=150,cy=170,R=76,cell=15;
 for(let y=cy-R;y<=cy+R;y+=cell)for(let x=cx-R;x<=cx+R;x+=cell){
 const d=Math.hypot(x-cx,y-cy);if(d>R)continue;
 const v=clamp(1.15-d/R,0,1);
 const r=v*cell*.55;if(r>.4){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}
-ctx.font='700 92px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
-ctx.fillText('11°',270,150);
+ctx.font='700 92px Inter,sans-serif';ctx.fillStyle='#F2ECDE';ctx.textBaseline='alphabetic';
+ctx.fillText('11\u00b0',cx+R+40,190);
 ctx.font='400 15px "Space Mono",monospace';ctx.fillStyle='#8A857B';
-ctx.fillText('COVINGTON',274,186);
-ctx.strokeStyle='#26241F';ctx.beginPath();ctx.moveTo(44,300);ctx.lineTo(w-44,300);ctx.stroke();
-ctx.fillStyle='#8A857B';ctx.font='400 14px "Space Mono",monospace';
-ctx.fillText('REMINDERS',44,340);
-ctx.font='600 26px Inter,sans-serif';ctx.fillStyle='#F2ECDE';
-ctx.fillText('Remember the sea.',44,380);
-ctx.font='400 13px "Space Mono",monospace';ctx.fillStyle='#57534A';
-ctx.fillText('pinned · 09:12',44,406);
-ctx.fillStyle='#FF5C30';ctx.beginPath();ctx.roundRect(w-104,336,58,32,16);ctx.fill();
-ctx.fillStyle='#0A0A0A';ctx.beginPath();ctx.arc(w-88,352,8,0,7);ctx.fill();
-ctx.fillStyle='#FF5C30';ctx.beginPath();ctx.arc(w-72,352,8,0,7);ctx.fill();
-ctx.strokeStyle='#26241F';ctx.beginPath();ctx.moveTo(44,470);ctx.lineTo(w-44,470);ctx.stroke();
-ctx.fillStyle='#F2ECDE';ctx.font='400 17px "Space Mono",monospace';
-ctx.fillText('NEXT > CLASS 6:00 PM',44,516);
-ctx.fillStyle='#57534A';ctx.fillText('02:14 / 03:20',44,548);
-ctx.fillStyle='#26241F';ctx.beginPath();ctx.roundRect(44,568,w-88,4,2);ctx.fill();
-ctx.fillStyle='#FF5C30';ctx.beginPath();ctx.roundRect(44,568,(w-88)*.44,4,2);ctx.fill();
-ctx.fillStyle='#57534A';ctx.font='400 12px "Space Mono",monospace';
-ctx.fillText('BATT ●●●●○○○○',44,h-70);
-ctx.textAlign='right';ctx.fillText('THU 19.11.2026',w-44,h-70);ctx.textAlign='left';}}
-);
+ctx.fillText('FEELS 9\u00b0 \u00b7 H 64%',cx+R+40,222);
+ctx.font='400 14px "Space Mono",monospace';ctx.fillStyle='#57534A';
+ctx.fillText('Remember the sea.',44,470);
+ctx.fillStyle='#F2ECDE';
+ctx.fillText('NEXT > CLASS 6:00 PM',44,506);}});
 ATOMS.forEach(addAtom);
 </script>
 </body>
