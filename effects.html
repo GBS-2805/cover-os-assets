@@ -72,6 +72,7 @@ footer{max-width:1180px;margin:64px auto 0;border-top:1px solid var(--frame);pad
 <section><div class="shead"><span class="snum">03</span><h2>Image FX</h2><span class="sright">how a photo becomes a cover asset</span></div><div class="grid" id="s-imgfx"></div></section>
 <section><div class="shead"><span class="snum">04</span><h2>Goo &amp; motion</h2><span class="sright">springs, never linear</span></div><div class="grid" id="s-goo"></div></section>
 <section><div class="shead"><span class="snum">05</span><h2>Ecosystems</h2><span class="sright">compositions built only from the atoms above</span></div><div class="grid" id="s-eco"></div></section>
+<section><div class="shead"><span class="snum">06</span><h2>Bencho imports</h2><span class="sright">41 free blocks, MIT &middot; bencho.dev &mdash; rebuilt on these tokens, for fun</span></div><div class="grid" id="s-bencho"></div></section>
 </main>
 <footer>COVER OS EFFECTS &amp; ATOMS V1 &middot; COMPANION TO ASSET PACK V1 &middot; TOKENS ARE THE CONTRACT, WIRING IS FREEBUFF'S &middot; REVISIONS EDIT THIS FILE IN PLACE</footer>
 <script>
@@ -135,7 +136,7 @@ parText(a);});
 const cv=$('c-'+a.id);
 if(a.click)cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
 a.click(a.state,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);parText(a);});
-a.cv=cv;a.ctx=cv.getContext('2d');a.field=a.field||new Field();
+a.cv=cv;a.ctx=cv.getContext('2d');a.field=a.field||new Field();if(a.bind)a.bind(a);
 if(a.init)a.init(a.state);
 REG.push(a);io.observe(cv);parText(a);}
 function parText(a){$('par-'+a.id).textContent=a.par(a.state);}
@@ -533,6 +534,125 @@ ctx.fillStyle=ACC.hex;ctx.beginPath();ctx.roundRect(44,568,(w-88)*.44,4,2);ctx.f
 ctx.fillStyle='#57534A';ctx.font='400 12px "Space Mono",monospace';
 ctx.fillText('BATT ●●●●○○○○',44,h-70);
 ctx.textAlign='right';ctx.fillText('THU 19.11.2026',w-44,h-70);ctx.textAlign='left';}}
+);
+/* ── Bencho sounds ── synthesised with the Web Audio API, ported from bencho.dev/sounds (MIT) */
+let ACX=null;
+function play(notes){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();
+const t0=ACX.currentTime+.005;notes.forEach(n=>{const at=t0+(n.at||0)/1000,end=at+n.ms/1000,vol=n.gain||.05;
+const g=ACX.createGain();g.connect(ACX.destination);
+if(n.atk){g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+n.atk/1000);}else g.gain.setValueAtTime(vol,at);
+g.gain.exponentialRampToValueAtTime(.0001,end);
+if(n.noise){const len=Math.ceil(ACX.sampleRate*n.ms/1000),buf=ACX.createBuffer(1,len,ACX.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+const src=ACX.createBufferSource();src.buffer=buf;const f=ACX.createBiquadFilter();f.type=n.noise;f.frequency.value=n.hz;if(n.q)f.Q.value=n.q;
+src.connect(f);f.connect(g);src.start(at);src.stop(end);}
+else{const o=ACX.createOscillator();o.type=n.wave||'sine';o.frequency.setValueAtTime(n.hz,at);
+if(n.to)o.frequency.exponentialRampToValueAtTime(n.to,at+(n.glide||n.ms)/1000);
+const f=ACX.createBiquadFilter();f.type='lowpass';f.frequency.value=n.cut||12000;
+o.connect(f);f.connect(g);o.start(at);o.stop(end);}});}catch(e){}}
+const TICK=[{hz:196,to:130,ms:150,gain:.07,wave:'sine',cut:900}];
+const GLINT=[{hz:2270,to:2080,ms:30,gain:.04,atk:1,glide:10},{hz:3370,to:3100,ms:26,gain:.032,atk:1},{hz:4200,ms:18,gain:.04,noise:'bandpass',q:1.2,atk:1},{hz:520,to:420,ms:30,gain:.0096,atk:1}];
+ATOMS.push(
+{id:'like',sec:'bencho',num:'23',name:'Like burst',chip:'bencho',h:280,
+desc:'Bencho Like, rebuilt on these tokens: the disc blooms where the heart was, hollows into a ring, seven pairs of dots burst off it and the count rolls one place at a time. Tap the heart.',
+par:s=>(s.liked?'liked · ':'')+'count '+s.count.toLocaleString('en-US')+' · wheel 420ms',
+init(s){s.liked=0;s.count=1284;s.prev=1284;s.t0=-1e9;},
+click(s){s.prev=s.count;s.liked=s.liked?0:1;s.count+=s.liked?1:-1;s.t0=performance.now();play(s.liked?GLINT:TICK);},
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const now=performance.now();const e=clamp((now-s.t0)/420,0,1);
+const cx=w/2,cy=h/2-16,sz=44;
+if(s.liked===1&&s.t0>0){
+ctx.globalAlpha=(1-e)*.9;ctx.strokeStyle=ACC.hex;ctx.lineWidth=3-2*e;
+ctx.beginPath();ctx.arc(cx,cy,sz*.75+40*e,0,7);ctx.stroke();ctx.globalAlpha=1;
+const dist=44+96*(1-Math.pow(1-e,3));
+for(let i=0;i<7;i++){const base=i*Math.PI*2/7-Math.PI/2;
+for(let p=0;p<2;p++){const a=base+(p?.17:-.17);
+const dx=Math.cos(a)*dist,dy=Math.sin(a)*dist;
+ctx.globalAlpha=1-e;ctx.fillStyle=p?ACC.hex:'#F2ECDE';
+ctx.beginPath();ctx.arc(cx+dx,cy+dy,3.4*(1-e*.5),0,7);ctx.fill();}}
+ctx.globalAlpha=1;}
+const back=1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2);
+const sc=s.liked?back:1-.18*(1-e)*(s.t0>0?1:0);
+ctx.save();ctx.translate(cx,cy);ctx.scale(sc,sc);
+ctx.beginPath();ctx.moveTo(0,sz*.36);
+ctx.bezierCurveTo(sz*.58,-sz*.04,sz*.36,-sz*.46,0,-sz*.16);
+ctx.bezierCurveTo(-sz*.36,-sz*.46,-sz*.58,-sz*.04,0,sz*.36);
+if(s.liked){ctx.fillStyle=ACC.hex;ctx.fill();}
+else{ctx.strokeStyle='#F2ECDE';ctx.lineWidth=3;ctx.stroke();}
+ctx.restore();
+const fmtN=n=>n.toLocaleString('en-US');
+const A=fmtN(s.prev).split(''),B=fmtN(s.count).split('');const up=s.count>s.prev;
+ctx.font='700 30px "Space Mono",monospace';ctx.textBaseline='middle';ctx.textAlign='center';
+const cw=ctx.measureText('0').width+2,H=34,cy2=h/2+64;
+if(A.length!==B.length){s.prev=s.count;}
+const total=B.length*cw;let x=cx-total/2+cw/2;
+for(let i=0;i<B.length;i++){
+if(A[i]===B[i]){ctx.fillStyle='#F2ECDE';ctx.fillText(B[i],x,cy2);}
+else{const place=B.length-1-i;const e2=clamp((now-s.t0-place*40)/420,0,1);
+ctx.save();ctx.beginPath();ctx.rect(x-cw/2-1,cy2-H/2-3,cw+2,H+6);ctx.clip();
+const off=(1-Math.pow(1-e2,3))*H;ctx.fillStyle='#F2ECDE';
+if(up){ctx.fillText(B[i],x,cy2-H/2+off);ctx.globalAlpha=1-e2;ctx.fillText(A[i],x,cy2+H/2+off);}
+else{ctx.fillText(B[i],x,cy2+H/2-off);ctx.globalAlpha=1-e2;ctx.fillText(A[i],x,cy2-H/2-off);}
+ctx.globalAlpha=1;ctx.restore();}
+x+=cw;}
+ctx.textAlign='left';}},
+{id:'dball',sec:'bencho',num:'24',name:'Drag ball',chip:'bencho',h:280,
+desc:'Bencho Drag ball: the ball is pinned to your finger with no lag at all, a straggler chases a beat behind, and the goo between them stretches into a tail. Let go and it springs home.',
+par:s=>s.drag?'dragging · goo move':'idle · drag the ball',
+init(s){s.x=.5;s.y=.5;s.sx=.5;s.sy=.5;s.drag=0;},
+bind(a){const cv=a.cv,st=a.state;cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
+st.drag=1;st.x=clamp((e.clientX-r.left)/r.width,.08,.92);st.y=clamp((e.clientY-r.top)/r.height,.14,.86);
+try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(!st.drag)return;const r=cv.getBoundingClientRect();
+st.x=clamp((e.clientX-r.left)/r.width,.08,.92);st.y=clamp((e.clientY-r.top)/r.height,.14,.86);});
+const up=()=>{if(st.drag){st.drag=0;play(TICK);}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);},
+draw(ctx,w,h,t,s,dt){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+if(!s.drag){const k=1-Math.exp(-dt*7);s.x+=(.5-s.x)*k;s.y+=(.5-s.y)*k;}
+const c=1-Math.exp(-dt*10);s.sx+=(s.x-s.sx)*c;s.sy+=(s.y-s.sy)*c;
+const A=ACC.rgb.split(',').map(Number);
+this.field.blit(ctx,w,h,160,70,(x,y)=>{const px=x/160*w,py=y/70*h;
+const r1=s.drag?40:34,r2=28;let f=0;
+const d1x=px-s.x*w,d1y=py-s.y*h;f+=r1*r1/(d1x*d1x+d1y*d1y+1);
+const d2x=px-s.sx*w,d2y=py-s.sy*h;f+=r2*r2/(d2x*d2x+d2y*d2y+1);
+if(f<.55)return[26,25,22];
+const g=clamp((f-.55)*1.15,0,1);
+if(g<.45)return[242,236,222];
+return s.drag?[A[0],A[1],A[2]]:[242,236,222];});}},
+{id:'slide',sec:'bencho',num:'25',name:'Slide to confirm',chip:'bencho',h:280,
+desc:'Bencho Slide confirm: the knob drags the whole track, a short release springs back, and past the mark the track fills, ticks and resets.',
+par:s=>s.done?'confirmed · tick · resets':'drag the knob past the mark',
+init(s){s.k=0;s.done=0;s.t0=-1e9;s.k0=0;s.spring=0;s.drag=0;},
+bind(a){const cv=a.cv,st=a.state;cv.style.touchAction='none';
+const geom=r=>{const w=cv.width,h=cv.height;const tw=w-140,th=64,tx=70,ty=h/2-32,K=tw-56;
+return{tw,th,tx,ty,K,kx:tx+st.k*K,ky:ty+th/2};};
+cv.addEventListener('pointerdown',e=>{if(st.done)return;const r=cv.getBoundingClientRect(),g=geom(r);
+const px=e.clientX-r.left,py=e.clientY-r.top;
+if(Math.hypot(px-g.kx,py-g.ky)<34){st.drag=1;st.off=px-g.kx;try{cv.setPointerCapture(e.pointerId);}catch(err){}}});
+cv.addEventListener('pointermove',e=>{if(!st.drag)return;const r=cv.getBoundingClientRect(),g=geom(r);
+st.k=clamp((e.clientX-r.left-st.off-g.tx)/g.K,0,1);st.spring=0;});
+const up=()=>{if(!st.drag)return;st.drag=0;
+if(st.k>=.92){st.done=1;st.t0=performance.now();st.spring=0;play(TICK);}
+else{st.k0=st.k;st.t0=performance.now();st.spring=1;}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);},
+draw(ctx,w,h,t,s){ctx.fillStyle='#0A0A0A';ctx.fillRect(0,0,w,h);
+const now=performance.now();
+if(s.done&&now-s.t0>900){s.done=0;s.k=0;s.spring=0;}
+if(s.spring&&!s.drag){const e=clamp((now-s.t0)/300,0,1);s.k=s.k0*Math.pow(1-e,5);if(e>=1){s.spring=0;s.k=0;}}
+const tw=w-140,th=64,tx=70,ty=h/2-32,K=tw-56,kx=tx+s.k*K,ky=ty+th/2;
+ctx.beginPath();ctx.roundRect(tx,ty,tw,th,32);
+if(s.done){const e=clamp((now-s.t0)/240,0,1);
+ctx.fillStyle=ACC.hex;ctx.globalAlpha=.25+.75*e;ctx.fill();ctx.globalAlpha=1;}
+else{ctx.fillStyle='#131311';ctx.fill();ctx.strokeStyle='#26241F';ctx.lineWidth=2;ctx.stroke();}
+ctx.font='700 11px "Space Mono",monospace';ctx.textBaseline='middle';
+if(!s.done){ctx.fillStyle='#8A857B';ctx.globalAlpha=1-s.k*1.4;
+ctx.textAlign='center';ctx.fillText('S L I D E   T O   C O N F I R M',tx+tw/2+22,ky);ctx.globalAlpha=1;ctx.textAlign='left';}
+ctx.beginPath();ctx.arc(kx,ky,26,0,7);
+ctx.fillStyle=s.done?ACC.hex:'#F2ECDE';ctx.fill();
+ctx.strokeStyle='#0A0A0A';ctx.lineWidth=3.4;ctx.lineCap='round';ctx.lineJoin='round';
+if(s.done){ctx.beginPath();ctx.moveTo(kx-9,ky);ctx.lineTo(kx-2,ky+8);ctx.lineTo(kx+10,ky-7);ctx.stroke();}
+else{ctx.beginPath();ctx.moveTo(kx-6,ky-8);ctx.lineTo(kx+4,ky);ctx.lineTo(kx-6,ky+8);ctx.stroke();}}}
 );
 ATOMS.forEach(addAtom);
 </script>
