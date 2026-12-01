@@ -73,6 +73,7 @@ return L(L(L(h3f(xi,yi,zi),h3f(xi+1,yi,zi),u),L(h3f(xi,yi+1,zi),h3f(xi+1,yi+1,zi
 L(L(h3f(xi,yi,zi+1),h3f(xi+1,yi,zi+1),u),L(h3f(xi,yi+1,zi+1),h3f(xi+1,yi+1,zi+1),u),v),w);}
 function fbm(x,y,z,o){let a=.5,f=1,s=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);f*=2;a*=.5;}return s;}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+function easeOutQuint(x){return 1-Math.pow(1-x,5);}
 function inkRamp(v){v=clamp(v,0,1);return[10+v*245,10+v*82,10+v*38];}
 function Field(){this.cache={};}
 Field.prototype.blit=function(ctx,w,h,lw,lh,pixel,smooth){const k=lw+'_'+lh;let o=this.cache[k];
@@ -102,7 +103,7 @@ el.querySelectorAll('[data-btn]').forEach(b=>{b.addEventListener('click',()=>{
 (a.ctl||[]).find(c=>c.btn===b.dataset.btn).fn(a.state);});});
 el.querySelector('[data-cp]').addEventListener('click',ev=>{
 const json=JSON.stringify(a.json?a.json(a.state):{atom:a.id,params:a.state});
-const bt=ev.currentTarget;try{navigator.clipboard.writeText(json);}catch(e){}
+const bt=ev.currentTarget;try{navigator.clipboard.writeText(json).catch(function(){});}catch(e){}
 const t=bt.textContent;bt.textContent='COPIED';setTimeout(()=>bt.textContent=t,1100);});
 const cv=$('c-'+a.id);
 if(a.click)cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
@@ -113,7 +114,7 @@ REG.push(a);io.observe(cv);parText(a);}
 function parText(a){$('par-'+a.id).textContent=a.par(a.state);}
 let last=0;
 function loop(ms){requestAnimationFrame(loop);if(ms-last<33)return;const dt=Math.min(.05,(ms-last)/1000);last=ms;
-const t=ms/1000;vis.forEach(a=>a.draw(a.ctx,a.cv.width,a.cv.height,t,a.state,dt));}
+const t=ms/1000;vis.forEach(a=>{try{a.draw(a.ctx,a.cv.width,a.cv.height,t,a.state,dt);}catch(e){console.warn('atom',a.id,e);}});}
 requestAnimationFrame(loop);
 const ATOMS=[];
 ATOMS.push(
@@ -123,7 +124,10 @@ ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},
 par:s=>'scale '+s.scale.toFixed(1)+' · drift '+s.drift.toFixed(2)+' · octaves 3',
 draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
 let n=fbm(x/128*s.scale,y/80*s.scale*.85+3.7,t*s.drift*.07,3);
-return inkRamp(clamp((n-.35)*1.9,0,1));});}},
+const c=inkRamp(clamp((n-.35)*1.9,0,1));
+const gx=x/128-.5+.35*Math.sin(t*.11),gy=y/80-.5+.35*Math.cos(t*.085);
+const g=Math.min(.55,Math.max(0,1-Math.hypot(gx,gy)*2.6)*Math.max(0,n-.55)*2.2);
+return[c[0]+g*(255-c[0]),c[1]+g*(92-c[1]),c[2]+g*(30-c[2])];});}},
 {id:'turb',sec:'grounds',num:'02',name:'Turbulence',chip:'ground',h:400,
 desc:'Ridged noise: the same field with its valleys folded up. Sharp dark veins, good under glassy UI cards.',
 ctl:[{k:'scale',label:'SCALE',min:.5,max:6,step:.1,val:2.8,fmt:v=>v.toFixed(1)},{k:'contrast',label:'CONTRAST',min:.5,max:4,step:.05,val:2,fmt:v=>v.toFixed(1)}],
@@ -131,15 +135,17 @@ par:s=>'scale '+s.scale.toFixed(1)+' · contrast '+s.contrast.toFixed(1)+' · ri
 draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
 const n=fbm(x/128*s.scale,y/80*s.scale+7.3,t*.06,4);
 const r=1-Math.abs(n*2-1);
-return inkRamp(Math.pow(clamp(r,0,1),2.2)*s.contrast);});}},
+return inkRamp(Math.pow(clamp(r,0,1),2.2)*s.contrast);});
+ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22*Math.min(1,s.contrast/2);
+ctx.filter='blur(9px)';ctx.drawImage(this.field.cache['128_80'].c,0,0,w,h);ctx.restore();ctx.filter='none';}},
 {id:'dents',sec:'grounds',num:'03',name:'Dents',chip:'ground',h:400,
 desc:'Noise pushed through a steep power. Craters and highlights only, most of the frame stays ground. Reads pressed, not painted.',
-ctl:[{k:'depth',label:'DEPTH',min:1,max:6,step:.1,val:2.6,fmt:v=>v.toFixed(1)},{k:'scale',label:'SCALE',min:.5,max:5,step:.1,val:3.1,fmt:v=>v.toFixed(1)}],
+ctl:[{k:'depth',label:'DEPTH',min:1,max:6,step:.1,val:2.2,fmt:v=>v.toFixed(1)},{k:'scale',label:'SCALE',min:.5,max:5,step:.1,val:3.1,fmt:v=>v.toFixed(1)}],
 par:s=>'depth '+s.depth.toFixed(1)+' · scale '+s.scale.toFixed(1),
 draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
 const n=fbm(x/128*s.scale,y/80*s.scale+11.9,t*.05,3);
-const v=Math.pow(clamp((n-.52)*2.4,0,1),s.depth);
-return inkRamp(v*1.6);});}},
+const v=Math.pow(clamp((n-.44)*2.0,0,1),s.depth);
+return inkRamp(v*1.7);});}},
 {id:'mod',sec:'grounds',num:'04',name:'Mod bands',chip:'ground',h:400,
 desc:'Noise modulated by a slow sine. Horizontal pressure bands, like a contour scan. Pitch changes the band spacing.',
 ctl:[{k:'pitch',label:'PITCH',min:.2,max:2.5,step:.05,val:.8,fmt:v=>v.toFixed(2)},{k:'drift',label:'DRIFT',min:0,max:3,step:.05,val:.8,fmt:v=>v.toFixed(2)}],
@@ -147,7 +153,8 @@ par:s=>'pitch '+s.pitch.toFixed(2)+' · drift '+s.drift.toFixed(2),
 draw(ctx,w,h,t,s){this.field.blit(ctx,w,h,128,80,(x,y)=>{
 const n=fbm(x/128*2.4,y/80*2.4+21.1,t*s.drift*.05,3);
 const m=n+.4*Math.sin(y/80*40*s.pitch+n*7+t*s.drift*1.6);
-return inkRamp((m-.42)*1.7);});}},
+const v=clamp((m-.42)*1.7,0,1);const c=inkRamp(v);
+const a=Math.max(0,v-.8)*3;return[c[0]+a*(255-c[0]),c[1]+a*(92-c[1]),c[2]+a*(30-c[2])];});}},
 {id:'embers',sec:'grounds',num:'05',name:'Ember drift',chip:'ground',h:400,
 desc:'Sparse particles rising on black. The only ground that moves as objects, not fields. Keep them few or it reads as rain.',
 ctl:[{k:'density',label:'DENSITY',min:20,max:140,step:1,val:70},{k:'wind',label:'WIND',min:-1,max:1,step:.05,val:.2,fmt:v=>v.toFixed(2)}],
@@ -169,14 +176,14 @@ ctx.restore();ctx.globalAlpha=1;}},
 desc:'Animated monochrome speckle, the finish pass on every piece. Amount is what you see, size keeps it fine at cover pixel density.',
 ctl:[{k:'amount',label:'AMOUNT',min:4,max:60,step:1,val:24},{k:'size',label:'SIZE',min:1,max:3,step:1,val:1}],
 par:s=>'amount '+s.amount+' · size '+s.size+'px',
-draw(ctx,w,h,t,s){const lw=160,lh=100;
-const key='g'+s.size;const o=this.field.cache[key]||(this.field.cache[key]=(()=>{const c=document.createElement('canvas');c.width=lw;c.height=lh;return c;})());
-const ox=o.getContext('2d'),img=ox.createImageData(lw,lh),d=img.data;let i=0;
+draw(ctx,w,h,t,s){const lw=Math.max(20,Math.round(160/s.size)),lh=Math.max(13,Math.round(100/s.size));
+const key='g'+s.size;const o=this.field.cache[key]||(this.field.cache[key]=(()=>{const c=document.createElement('canvas');c.width=lw;c.height=lh;const x=c.getContext('2d');return{c:c,x:x,img:x.createImageData(lw,lh)};})());
+const d=o.img.data;let i=0;
 for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){
 const v=(Math.random()*2-1)*s.amount*2.2;
 d[i++]=clamp(26+v,0,255);d[i++]=clamp(25+v*.96,0,255);d[i++]=clamp(21+v*.9,0,255);d[i++]=255;}
-ox.putImageData(img,0,0);ctx.imageSmoothingEnabled=false;
-ctx.drawImage(o,0,0,lw*s.size,lh*s.size,0,0,w,h);}});ATOMS.push(
+o.x.putImageData(o.img,0,0);ctx.imageSmoothingEnabled=false;
+ctx.drawImage(o.c,0,0,w,h);}});ATOMS.push(
 {id:'dotclock',sec:'readouts',num:'07',name:'Dot matrix clock',chip:'readout',h:400,
 desc:'The Dot Matrix clock as an atom: a 3×5 dot glyph set, pitch as the only knob. Colon holds the single accent.',
 ctl:[{k:'pitch',label:'PITCH',min:8,max:20,step:1,val:13}],
@@ -261,7 +268,9 @@ ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(edge,0);ctx.lineTo(edge-12
 ctx.fillStyle='#1A1917';ctx.fillRect(0,0,w,h);
 lines.forEach((L,i)=>{ctx.fillStyle=i===2?'#FF5C30':'#F2ECDE';ctx.fillText(L,64,84+i*44);});
 ctx.restore();
-ctx.strokeStyle='#FF5C30';ctx.lineWidth=3;ctx.beginPath();
+const gr=ctx.createLinearGradient(edge,0,edge-120,h);
+gr.addColorStop(0,'rgba(255,92,48,.9)');gr.addColorStop(1,'rgba(255,92,48,0)');
+ctx.strokeStyle=gr;ctx.lineWidth=5;ctx.beginPath();
 ctx.moveTo(edge,0);ctx.lineTo(edge-120,h);ctx.stroke();
 if(s.p>=1&&t%3<1)s.p=-1;}}}
 ,
@@ -282,7 +291,7 @@ for(let y=c/2;y<h;y+=c)for(let x=c/2;x<w;x+=c){
 const n=fbm(x/640*2.2,y/400*2.2+41.3,t*.03,4);
 const v=clamp((n-.42)*1.9,0,1)*s.gain;
 const r=v*c*.55;
-if(r>.4){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}}},
+if(r>.4){ctx.fillStyle=v>.8?'#FF5C30':'#FAFAFA';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}}}},
 {id:'ascii',sec:'imgfx',num:'14',name:'ASCII field',chip:'image',h:400,
 desc:'Image resolved to a character ramp, the way the industrial catalogue reads. Ink on black; the top of the ramp carries the accent.',
 ctl:[{k:'cell',label:'DENSITY',min:8,max:20,step:1,val:12}],
