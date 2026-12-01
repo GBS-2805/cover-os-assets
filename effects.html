@@ -100,14 +100,14 @@ const v=+inp.value;a.state[inp.dataset.k]=v;
 const f=(a.ctl||[]).find(c=>c.k===inp.dataset.k);
 el.querySelector('[data-v="'+inp.dataset.k+'"]').textContent=f.fmt?f.fmt(v):v;parText(a);});});
 el.querySelectorAll('[data-btn]').forEach(b=>{b.addEventListener('click',()=>{
-(a.ctl||[]).find(c=>c.btn===b.dataset.btn).fn(a.state);});});
+(a.ctl||[]).find(c=>c.btn===b.dataset.btn).fn(a.state);parText(a);});});
 el.querySelector('[data-cp]').addEventListener('click',ev=>{
 const json=JSON.stringify(a.json?a.json(a.state):{atom:a.id,params:a.state});
 const bt=ev.currentTarget;try{navigator.clipboard.writeText(json).catch(function(){});}catch(e){}
 const t=bt.textContent;bt.textContent='COPIED';setTimeout(()=>bt.textContent=t,1100);});
 const cv=$('c-'+a.id);
 if(a.click)cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();
-a.click(a.state,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);});
+a.click(a.state,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);parText(a);});
 a.cv=cv;a.ctx=cv.getContext('2d');a.field=a.field||new Field();
 if(a.init)a.init(a.state);
 REG.push(a);io.observe(cv);parText(a);}
